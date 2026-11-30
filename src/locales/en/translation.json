@@ -31,7 +31,9 @@
     "noHelpUsed": "none",
     "helpStage": "help stage {{stage}}",
     "unnamedObstacle": "Obstacle {{number}}",
-    "highlightHint": "Hover to highlight the obstacle on the map"
+    "highlightHint": "Hover to highlight the obstacle on the map",
+    "expandDetails": "Show description",
+    "collapseDetails": "Hide description"
   },
   "categoryDescriptions": {
     "sea": "Crossing the sea is dangerous and expensive. Refugees may pay smugglers large sums for places on overcrowded, unseaworthy boats and can be abandoned at sea; many drown. While some coast guards rescue people, others have intercepted or pushed them back, exposing them to further danger or detention.",

@@ -31,7 +31,9 @@
     "noHelpUsed": "keine",
     "helpStage": "Hilfsstufe {{stage}}",
     "unnamedObstacle": "Hindernis {{number}}",
-    "highlightHint": "Darüberfahren hebt das Hindernis auf der Karte hervor"
+    "highlightHint": "Darüberfahren hebt das Hindernis auf der Karte hervor",
+    "expandDetails": "Beschreibung anzeigen",
+    "collapseDetails": "Beschreibung ausblenden"
   },
   "categoryDescriptions": {
     "sea": "Eine Meeresüberquerung ist gefährlich und teuer. Geflüchtete zahlen Schleppern oft hohe Summen für Plätze auf überfüllten, seeuntüchtigen Booten und werden manchmal auf See zurückgelassen; viele ertrinken. Während manche Küstenwachen Menschen retten, haben andere sie abgefangen oder zurückgedrängt und damit weiterer Gefahr oder Haft ausgesetzt.",

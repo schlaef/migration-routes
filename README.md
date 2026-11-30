@@ -48,7 +48,8 @@ The report records which help stage was used, so teachers can take it into accou
   - Stage 1: *Border crossing points* (UNHCR) and *European Union*, each with an explanation and a source link.
   - Stage 2: *Known refugee routes (IOM 2026)*, unlocked once a stage 1 layer has been used. The region
     (central, eastern, western Mediterranean) is pre-selected from the starting point.
-- **Analysis panel** with route length, number of obstacles and countries crossed, and three tabs:
+- **Analysis panel** built with Esri Calcite components, with the key figures (countries crossed, route length,
+  number of obstacles) side by side and three tabs:
   - **Refugee perspective:** narratives about the realities of the journey and reflection questions.
   - **Obstacles** (per category, category names translated): what each danger means for people on the move, a note on **the phone as a resource**
     (where it helps and where it fails, addressing the prejudice "they all have a phone"), **images** and **videos**
@@ -262,7 +263,8 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. After a 
 │       ├── AnalysisPanel.jsx    # Side panel with metrics and tabs
 │       ├── RouteHelp.jsx        # Starting point and help stages
 │       ├── CategoryVideo.jsx    # Click-to-load video with content warning
-│       ├── ObstacleList.jsx     # Compact, expandable obstacle list with map highlight on hover
+│       ├── ObstacleList.jsx     # Compact obstacle list (calcite-list), expandable, map highlight on hover
+│       ├── useCalciteEvent.js   # Hook for Calcite custom events (calciteSelectChange, …)
 │       ├── WorkRoutes.jsx       # "Film & literature" tab
 │       └── GuideModal.jsx       # Educational guide
 └── tests/                       # Node test runner (npm test)

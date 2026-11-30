@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import useCalciteEvent from "./useCalciteEvent.js";
 import { useTranslation } from "react-i18next";
 import { STARTING_POINTS } from "../starting-points.js";
 import {
@@ -15,6 +16,39 @@ const sourceLinks = {
   iom: "https://dtm.iom.int/"
 };
 
+function LayerCheckbox({ checked, disabled, label, describedBy, onChange }) {
+  const ref = useRef(null);
+  useCalciteEvent(ref, "calciteCheckboxChange", (event) => onChange(event.target.checked));
+  return (
+    <calcite-label layout="inline" style={{ fontWeight: 600, marginBottom: 0 }}>
+      <calcite-checkbox
+        ref={ref}
+        checked={checked ? true : undefined}
+        disabled={disabled ? true : undefined}
+        aria-describedby={describedBy}
+      />
+      {label}
+    </calcite-label>
+  );
+}
+
+function RegionSelect({ value, label, onChange, t }) {
+  const ref = useRef(null);
+  useCalciteEvent(ref, "calciteSelectChange", (event) => onChange(event.target.value));
+  return (
+    <calcite-label style={{ marginBottom: 0 }}>
+      {label}
+      <calcite-select ref={ref} scale="s" label={label} value={value}>
+        {IOM_REGIONS.map((region) => (
+          <calcite-option key={region} value={region} selected={region === value ? true : undefined}>
+            {t(`routeHelp.iomRegions.${region}`)}
+          </calcite-option>
+        ))}
+      </calcite-select>
+    </calcite-label>
+  );
+}
+
 export default function RouteHelp({
   visibility,
   availability,
@@ -25,6 +59,10 @@ export default function RouteHelp({
 }) {
   const { t } = useTranslation();
   const [startingPoint, setStartingPoint] = useState("");
+  const startSelectRef = useRef(null);
+  useCalciteEvent(startSelectRef, "calciteSelectChange", (event) => {
+    if (event.target.value) chooseStartingPoint(event.target.value);
+  });
   const allowed = getAllowedReferenceLayers(helpLevel);
   const stages = [...new Set(allowed.map((key) => HELP_STAGES[key]))].sort();
 
@@ -44,16 +82,13 @@ export default function RouteHelp({
 
     return (
       <div key={key} style={{ marginBottom: "0.75rem" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontWeight: "600" }}>
-          <input
-            type="checkbox"
-            checked={Boolean(visibility[key])}
-            disabled={!availability?.[key] || locked}
-            onChange={(event) => onVisibilityChange(key, event.target.checked)}
-            aria-describedby={`route-help-${key}`}
-          />
-          {t(`routeHelp.${key}Title`)}
-        </label>
+        <LayerCheckbox
+          checked={Boolean(visibility[key])}
+          disabled={!availability?.[key] || locked}
+          label={t(`routeHelp.${key}Title`)}
+          describedBy={`route-help-${key}`}
+          onChange={(checked) => onVisibilityChange(key, checked)}
+        />
         {locked ? (
           <p id={`route-help-${key}`} style={{ margin: "0.3rem 0 0", color: "var(--calcite-color-text-2)" }}>
             {t("routeHelp.locked")}
@@ -65,19 +100,12 @@ export default function RouteHelp({
         )}
         {key === "iom" && !locked && visibility.iom && (
           <div style={{ margin: "0.5rem 0 0" }}>
-            <label htmlFor="route-help-iom-region" style={{ display: "block", fontWeight: "600", marginBottom: "0.25rem" }}>
-              {t("routeHelp.iomRegion")}
-            </label>
-            <select
-              id="route-help-iom-region"
+            <RegionSelect
               value={visibility.iomRegion || "all"}
-              onChange={(event) => onVisibilityChange("iomRegion", event.target.value)}
-              style={{ width: "100%", padding: "0.35rem", font: "inherit" }}
-            >
-              {IOM_REGIONS.map((region) => (
-                <option key={region} value={region}>{t(`routeHelp.iomRegions.${region}`)}</option>
-              ))}
-            </select>
+              label={t("routeHelp.iomRegion")}
+              onChange={(region) => onVisibilityChange("iomRegion", region)}
+              t={t}
+            />
             {visibility.iomRegion && visibility.iomRegion !== "all" && (
               <p style={{ margin: "0.4rem 0 0" }}>{t(`routeHelp.iomRegionDescriptions.${visibility.iomRegion}`)}</p>
             )}
@@ -98,30 +126,32 @@ export default function RouteHelp({
   return (
     <>
     <div style={{ marginBottom: "1rem", fontSize: "0.85rem", lineHeight: "1.5" }}>
-      <label htmlFor="route-starting-point" style={{ display: "block", fontWeight: "600", marginBottom: "0.3rem" }}>
-        {t("routeHelp.startingPoint")}
-      </label>
       <p id="route-starting-point-description" style={{ margin: "0 0 0.5rem" }}>
+        <strong style={{ display: "block" }}>{t("routeHelp.startingPoint")}</strong>
         {t("routeHelp.startingPointDescription")}
       </p>
       <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-        <select
-          id="route-starting-point"
+        <calcite-select
+          ref={startSelectRef}
+          scale="s"
+          label={t("routeHelp.startingPoint")}
           aria-describedby="route-starting-point-description"
-          value={startingPoint}
-          disabled={!availability}
-          onChange={(event) => chooseStartingPoint(event.target.value)}
-          style={{ flex: "1 1 auto", minWidth: 0, padding: "0.35rem", font: "inherit" }}
+          disabled={!availability ? true : undefined}
+          style={{ flex: "1 1 auto", minWidth: 0 }}
         >
-          <option value="" disabled>{t("routeHelp.chooseStartingPoint")}</option>
+          <calcite-option value="" disabled selected={startingPoint === "" ? true : undefined}>
+            {t("routeHelp.chooseStartingPoint")}
+          </calcite-option>
           {["africa", "east"].map((region) => (
-            <optgroup key={region} label={t(`startingPoints.${region}`)}>
+            <calcite-option-group key={region} label={t(`startingPoints.${region}`)}>
               {STARTING_POINTS.filter((point) => point.region === region).map((point) => (
-                <option key={point.id} value={point.id}>{t(`startingPoints.${point.id}`)}</option>
+                <calcite-option key={point.id} value={point.id} selected={startingPoint === point.id ? true : undefined}>
+                  {t(`startingPoints.${point.id}`)}
+                </calcite-option>
               ))}
-            </optgroup>
+            </calcite-option-group>
           ))}
-        </select>
+        </calcite-select>
         <calcite-action
           icon="locate"
           text={t("routeHelp.recenter")}
@@ -132,11 +162,8 @@ export default function RouteHelp({
       </div>
     </div>
     {allowed.length > 0 && (
-    <details style={{ marginBottom: "1rem", borderBottom: "1px solid var(--calcite-color-border-3)", paddingBottom: "0.75rem" }}>
-      <summary style={{ cursor: "pointer", fontWeight: "600", fontSize: "0.9rem" }}>
-        {t("routeHelp.title")}
-      </summary>
-      <div style={{ fontSize: "0.85rem", lineHeight: "1.5", paddingTop: "0.6rem" }}>
+    <calcite-block collapsible heading={t("routeHelp.title")} icon-start="layers" style={{ marginBottom: "1rem" }}>
+      <div style={{ fontSize: "0.85rem", lineHeight: "1.5" }}>
         <p style={{ margin: "0 0 0.75rem" }}>{t("routeHelp.introduction")}</p>
         {stages.map((stage) => (
           <section key={stage} aria-labelledby={`route-help-stage-${stage}`}>
@@ -151,7 +178,7 @@ export default function RouteHelp({
         ))}
         {!availability && <p style={{ margin: 0 }}>{t("routeHelp.loading")}</p>}
       </div>
-    </details>
+    </calcite-block>
     )}
     </>
   );

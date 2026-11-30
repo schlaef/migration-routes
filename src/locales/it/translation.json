@@ -31,7 +31,9 @@
     "noHelpUsed": "nessuno",
     "helpStage": "livello di aiuto {{stage}}",
     "unnamedObstacle": "Ostacolo {{number}}",
-    "highlightHint": "Passa sopra per evidenziare l'ostacolo sulla mappa"
+    "highlightHint": "Passa sopra per evidenziare l'ostacolo sulla mappa",
+    "expandDetails": "Mostra la descrizione",
+    "collapseDetails": "Nascondi la descrizione"
   },
   "categoryDescriptions": {
     "sea": "Attraversare il mare è pericoloso e costoso. I rifugiati possono pagare ai trafficanti somme elevate per un posto su imbarcazioni sovraffollate e inadatte alla navigazione e possono essere abbandonati in mare; molti annegano. Alcune guardie costiere salvano le persone, altre le hanno intercettate o respinte, esponendole a ulteriori pericoli o alla detenzione.",

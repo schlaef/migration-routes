@@ -29,7 +29,6 @@ export default function AnalysisPanel({
   onShowWorkRoute
 }) {
   const { t, i18n } = useTranslation();
-  const [activeTab, setActiveTab] = useState("perspective");
   const [workRouteId, setWorkRouteId] = useState(null);
   const showWorkRoutes = config.showWorkRoutes !== false;
 
@@ -75,11 +74,6 @@ export default function AnalysisPanel({
     Object.keys(HELP_STAGES)
       .filter((key) => help?.[key])
       .map((key) => t(`routeHelp.${key}Title`));
-
-  const changeTab = (tab) => {
-    onObstacleHover?.(null);
-    setActiveTab(tab);
-  };
 
   return (
     <calcite-panel
@@ -202,20 +196,28 @@ export default function AnalysisPanel({
             */}
 
             {/* Scaffolding used while drawing */}
-            <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--calcite-color-text-2)" }}>
-              <strong>{t("analysis.helpUsed")}</strong>{" "}
-              {getHelpUsedLabels(analysis.helpUsed).join(", ") || t("analysis.noHelpUsed")}
-              {getHighestHelpStage(analysis.helpUsed) > 0 &&
-                ` (${t("analysis.helpStage", { stage: getHighestHelpStage(analysis.helpUsed) })})`}
-            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.3rem", fontSize: "0.8rem" }}>
+              <strong>{t("analysis.helpUsed")}</strong>
+              {getHelpUsedLabels(analysis.helpUsed).length === 0 ? (
+                <calcite-chip scale="s" appearance="outline">{t("analysis.noHelpUsed")}</calcite-chip>
+              ) : (
+                getHelpUsedLabels(analysis.helpUsed).map((label) => (
+                  <calcite-chip key={label} scale="s" icon="layers">{label}</calcite-chip>
+                ))
+              )}
+              {getHighestHelpStage(analysis.helpUsed) > 0 && (
+                <span style={{ color: "var(--calcite-color-text-2)" }}>
+                  ({t("analysis.helpStage", { stage: getHighestHelpStage(analysis.helpUsed) })})
+                </span>
+              )}
+            </div>
 
             {/* Key figures: compact, side by side */}
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                gap: "0.4rem",
-                textAlign: "center"
+                gap: "0.4rem"
               }}
             >
               {[
@@ -232,75 +234,37 @@ export default function AnalysisPanel({
                 },
                 { key: "obstacles", value: analysis.obstacleCount, label: t("analysis.obstacles") }
               ].map((metric) => (
-                <div
+                <calcite-tile
                   key={metric.key}
+                  heading={String(metric.value)}
+                  description={metric.label}
                   title={metric.title}
-                  style={{
-                    backgroundColor: "var(--calcite-color-foreground-2, #f3f3f3)",
-                    padding: "0.4rem 0.3rem",
-                    borderRadius: "6px"
-                  }}
-                >
-                  <div style={{ fontSize: "1.1rem", fontWeight: "bold", lineHeight: 1.2, color: "var(--calcite-color-text-1)" }}>
-                    {metric.value}
-                  </div>
-                  <div style={{ fontSize: "0.7rem", lineHeight: 1.25, color: "var(--calcite-color-text-2)" }}>{metric.label}</div>
-                </div>
+                  alignment="center"
+                  scale="s"
+                />
               ))}
             </div>
 
-            {/* Navigation Tabs */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", borderBottom: "1px solid var(--calcite-color-border-2, #e0e0e0)", paddingBottom: "0.5rem" }}>
-              <calcite-button
-                appearance={activeTab === "perspective" ? "solid" : "outline"}
-                kind={activeTab === "perspective" ? "brand" : "neutral"}
-                scale="s"
-                onClick={() => changeTab("perspective")}
-              >
-                {t("analysis.perspectiveTab")}
-              </calcite-button>
-              <calcite-button
-                appearance={activeTab === "categories" ? "solid" : "outline"}
-                kind={activeTab === "categories" ? "brand" : "neutral"}
-                scale="s"
-                onClick={() => changeTab("categories")}
-              >
-                {t("analysis.categoriesTab")}
-              </calcite-button>
-              {showWorkRoutes && (
-                <calcite-button
-                  appearance={activeTab === "works" ? "solid" : "outline"}
-                  kind={activeTab === "works" ? "brand" : "neutral"}
-                  scale="s"
-                  onClick={() => changeTab("works")}
-                >
-                  {t("workRoutes.tab")}
-                </calcite-button>
-              )}
-            </div>
+            {/* Tabs (Calcite manages the selected tab) */}
+            <calcite-tabs layout="inline" scale="s">
+              <calcite-tab-nav slot="title-group">
+                <calcite-tab-title selected tab="perspective">{t("analysis.perspectiveTab")}</calcite-tab-title>
+                <calcite-tab-title tab="categories">{t("analysis.categoriesTab")}</calcite-tab-title>
+                {showWorkRoutes && <calcite-tab-title tab="works">{t("workRoutes.tab")}</calcite-tab-title>}
+              </calcite-tab-nav>
 
             {/* Tab 1: Refugee Perspective & Reflection */}
-            {activeTab === "perspective" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <calcite-tab tab="perspective">
+              <div style={{ display: "flex", flexDirection: "column", gap: "1rem", paddingTop: "0.75rem" }}>
                 <div>
                   <h4 style={{ margin: "0 0 0.5rem 0", fontSize: "0.95rem" }}>
                     {t("analysis.realitiesHeading")}
                   </h4>
                   <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                     {narratives.map((item, idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          backgroundColor: "var(--calcite-color-foreground-2, #f8f9fa)",
-                          padding: "0.75rem",
-                          borderRadius: "6px",
-                          borderLeft: "4px solid var(--calcite-color-border-2)",
-                          fontSize: "0.85rem",
-                          lineHeight: "1.45"
-                        }}
-                      >
-                        {item}
-                      </div>
+                      <calcite-notice key={idx} open kind="neutral" scale="s" icon="information" width="full">
+                        <div slot="message" style={{ lineHeight: "1.45" }}>{item}</div>
+                      </calcite-notice>
                     ))}
                   </div>
                 </div>
@@ -320,21 +284,11 @@ export default function AnalysisPanel({
                   </div>
                 </div>
               </div>
-            )}
+            </calcite-tab>
 
-            {/* Tab 3: Comparison with routes from film and literature */}
-            {activeTab === "works" && showWorkRoutes && (
-              <WorkRoutes
-                analysis={analysis}
-                selectedId={workRouteId}
-                onSelect={setWorkRouteId}
-                showVideos={config.showVideos !== false}
-              />
-            )}
-
-            {/* Tab 2: Categories, with the obstacles of each category */}
-            {activeTab === "categories" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            {/* Tab 2: Obstacles, grouped by category */}
+            <calcite-tab tab="categories">
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", paddingTop: "0.75rem" }}>
                 {analysis.perspectiveFeedback?.categories?.length > 0 ? (
                   <p style={{ margin: 0, fontSize: "0.85rem", lineHeight: "1.5" }}>{t("phone.introduction")}</p>
                 ) : (
@@ -386,7 +340,22 @@ export default function AnalysisPanel({
                   </calcite-card>
                 ))}
               </div>
+            </calcite-tab>
+
+            {/* Tab 3: Comparison with routes from film and literature */}
+            {showWorkRoutes && (
+              <calcite-tab tab="works">
+                <div style={{ paddingTop: "0.75rem" }}>
+                  <WorkRoutes
+                    analysis={analysis}
+                    selectedId={workRouteId}
+                    onSelect={setWorkRouteId}
+                    showVideos={config.showVideos !== false}
+                  />
+                </div>
+              </calcite-tab>
             )}
+            </calcite-tabs>
           </div>
         )}
       </div>
