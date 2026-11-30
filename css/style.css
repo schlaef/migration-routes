@@ -968,3 +968,21 @@ html, body {
     right: 8px;
   }
 }
+
+/* ==========================================================================
+   Calcite shell: header bar with background, separated from the map
+   ========================================================================== */
+calcite-shell {
+  /* Shown in the gap between header, map and analysis panel. */
+  background-color: var(--calcite-color-background);
+}
+
+calcite-navigation[slot="header"] {
+  --calcite-navigation-background-color: var(--calcite-color-foreground-1);
+  background-color: var(--calcite-color-foreground-1);
+  border-bottom: 1px solid var(--calcite-color-border-3);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 2;
+}
