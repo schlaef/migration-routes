@@ -57,7 +57,8 @@
       "miles": "mi",
       "meters": "m",
       "nautical-miles": "NM"
-    }
+    },
+    "corridorTooltip": "The drawn route is evaluated in a corridor {{width}} {{unit}} wide ({{distance}} {{unit}} on each side)."
   },
   "routeHelp": {
     "title": "Need help imagining a route?",
@@ -74,8 +75,6 @@
     "euSource": "Read the EU asylum and migration management regulation",
     "loading": "Loading map layers...",
     "unavailable": "This layer is not available in the current map.",
-    "stage1": "Stage 1: Orientation",
-    "stage2": "Stage 2: Real refugee routes",
     "locked": "First switch on a stage 1 layer. If you still need more input afterwards, you can show real routes here.",
     "iomTitle": "Known refugee routes (IOM 2026)",
     "iomDescription": "This layer shows land and sea routes around the Mediterranean documented by the International Organization for Migration (IOM). The lines are simplified: people on the move often deviate because borders close, smugglers decide the way or controls increase. Compare your route with these paths, but don't simply copy them.",
@@ -91,7 +90,13 @@
       "central": "From West and East Africa across the Sahara (e.g. via Niger, Chad or Sudan) to Libya or Tunisia, then across the sea to Italy or Malta. The crossing is considered one of the deadliest sea routes in the world.",
       "eastern": "From countries such as Syria, Afghanistan, Iraq or Iran via Türkiye to Greece, Bulgaria or Cyprus, on foot over land or by boat across the Aegean, often continuing through the Balkans.",
       "western": "From West and North Africa via Morocco or Algeria to Spain, across the Strait of Gibraltar, the Alboran Sea or the border fences of Ceuta and Melilla."
-    }
+    },
+    "stageLabel": "Stage {{stage}}",
+    "stageNames": {
+      "1": "Orientation",
+      "2": "Real refugee routes"
+    },
+    "collapse": "Collapse help"
   },
   "startingPoints": {
     "africa": "Africa",
@@ -115,13 +120,8 @@
     "yemen": "Yemen"
   },
   "guide": {
-    "title": "How to Analyze a Migration Route",
-    "sketch": "<strong>Draw a route:</strong> Click <em>Draw a route</em> on the map and trace a route from an origin (e.g., Syria, Afghanistan, Libya) toward a European destination.",
-    "analyze": "<strong>Run the analysis:</strong> Click <em>Analyze route</em> in the header.",
-    "perspective": "<strong>Take the Perspective of Refugees:</strong> Consider the documented obstacles and reflection questions to understand the challenges and uncertainties of forced displacement. Every journey to safety carries risks, regardless of the obstacles recorded here.",
     "purposeTitle": "Pedagogical Purpose",
-    "purpose": "Refugees fleeing persecution and war face information asymmetry: militarized border fences, pushbacks, maritime perils, and deportation camps are not clearly marked on ordinary maps. By simulating routes against unseen obstacles, students experience the daunting uncertainty faced by displaced persons.",
-    "readGuide": "Read Educational Guide"
+    "purpose": "Refugees fleeing persecution and war face information asymmetry: militarized border fences, pushbacks, maritime perils, and deportation camps are not clearly marked on ordinary maps. By simulating routes against unseen obstacles, students experience the daunting uncertainty faced by displaced persons."
   },
   "guideModal": {
     "title": "Refugee Migration Routes — Educational Guide",
@@ -513,5 +513,24 @@
     "health": "Health",
     "terrain": "Terrain",
     "general": "Other obstacles"
+  },
+  "steps": {
+    "label": "Steps",
+    "start": {
+      "title": "Starting point",
+      "hint": "Choose a country as the starting point below. The map shows its approximate location. You can also skip this step."
+    },
+    "draw": {
+      "title": "Draw route",
+      "hint": "Click \"Draw a route\" on the map, set points and finish the route with a double-click. You can still pan and zoom the map while drawing."
+    },
+    "analyze": {
+      "title": "Analyse",
+      "hint": "Click \"Analyze route\" at the top. The app checks which obstacles lie along your route."
+    },
+    "evaluate": {
+      "title": "Evaluate",
+      "hint": "Read the results in the tabs below, answer the reflection questions and compare your route with film and literature."
+    }
   }
 }

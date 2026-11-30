@@ -57,7 +57,8 @@
       "miles": "mi",
       "meters": "m",
       "nautical-miles": "NM"
-    }
+    },
+    "corridorTooltip": "L'itinéraire dessiné est évalué dans un corridor de {{width}} {{unit}} de large ({{distance}} {{unit}} de chaque côté)."
   },
   "routeHelp": {
     "title": "Tu as du mal à imaginer un itinéraire ?",
@@ -74,8 +75,6 @@
     "euSource": "Lire le règlement de l'UE relatif à la gestion de l'asile et de la migration",
     "loading": "Chargement des couches de la carte...",
     "unavailable": "Cette couche n'est pas disponible dans la carte actuelle.",
-    "stage1": "Niveau 1 : Orientation",
-    "stage2": "Niveau 2 : Routes réelles",
     "locked": "Active d'abord une aide du niveau 1. Si tu as encore besoin d'idées ensuite, tu peux afficher ici des routes réelles.",
     "iomTitle": "Routes migratoires connues (OIM 2026)",
     "iomDescription": "Cette couche montre les routes terrestres et maritimes autour de la Méditerranée documentées par l'Organisation internationale pour les migrations (OIM). Les lignes sont simplifiées : les personnes en fuite s'en écartent souvent parce que des frontières ferment, que des passeurs décident du chemin ou que les contrôles se renforcent. Compare ton itinéraire avec ces routes, mais ne te contente pas de les recopier.",
@@ -91,7 +90,13 @@
       "central": "De l'Afrique de l'Ouest et de l'Est à travers le Sahara (par exemple via le Niger, le Tchad ou le Soudan) jusqu'en Libye ou en Tunisie, puis par la mer vers l'Italie ou Malte. Cette traversée est considérée comme l'une des routes maritimes les plus meurtrières au monde.",
       "eastern": "De pays comme la Syrie, l'Afghanistan, l'Irak ou l'Iran, via la Turquie, vers la Grèce, la Bulgarie ou Chypre, à pied par voie terrestre ou en bateau à travers la mer Égée, souvent avec une suite par les Balkans.",
       "western": "De l'Afrique de l'Ouest et du Nord via le Maroc ou l'Algérie vers l'Espagne, par le détroit de Gibraltar, la mer d'Alboran ou les clôtures frontalières de Ceuta et Melilla."
-    }
+    },
+    "stageLabel": "Niveau {{stage}}",
+    "stageNames": {
+      "1": "Orientation",
+      "2": "Routes réelles"
+    },
+    "collapse": "Réduire l'aide"
   },
   "startingPoints": {
     "africa": "Afrique",
@@ -115,13 +120,8 @@
     "yemen": "Yémen"
   },
   "guide": {
-    "title": "Comment analyser un itinéraire migratoire",
-    "sketch": "<strong>Dessine un itinéraire :</strong> clique sur <em>Dessiner un itinéraire</em> sur la carte et trace un itinéraire depuis un pays d'origine (par exemple la Syrie, l'Afghanistan, la Libye) vers une destination en Europe.",
-    "analyze": "<strong>Lance l'analyse :</strong> clique sur <em>Analyser l'itinéraire</em> dans l'en-tête.",
-    "perspective": "<strong>Adopte le point de vue des personnes réfugiées :</strong> examine les obstacles documentés et les questions de réflexion pour comprendre les difficultés et les incertitudes de l'exil. Chaque voyage vers la sécurité comporte des risques, indépendamment des obstacles enregistrés ici.",
     "purposeTitle": "Objectif pédagogique",
-    "purpose": "Les personnes qui fuient les persécutions et la guerre ne disposent pas des mêmes informations que les autres : clôtures frontalières militarisées, refoulements, dangers en mer et camps de détention ne figurent pas clairement sur les cartes ordinaires. En simulant des itinéraires face à des obstacles invisibles, les élèves font l'expérience de l'incertitude pesante que vivent les personnes déplacées.",
-    "readGuide": "Lire le guide pédagogique"
+    "purpose": "Les personnes qui fuient les persécutions et la guerre ne disposent pas des mêmes informations que les autres : clôtures frontalières militarisées, refoulements, dangers en mer et camps de détention ne figurent pas clairement sur les cartes ordinaires. En simulant des itinéraires face à des obstacles invisibles, les élèves font l'expérience de l'incertitude pesante que vivent les personnes déplacées."
   },
   "guideModal": {
     "title": "Routes migratoires des personnes réfugiées — Guide pédagogique",
@@ -513,5 +513,24 @@
     "health": "Santé",
     "terrain": "Terrain",
     "general": "Autres obstacles"
+  },
+  "steps": {
+    "label": "Étapes",
+    "start": {
+      "title": "Point de départ",
+      "hint": "Choisis ci-dessous un pays comme point de départ. La carte t'en montre la position approximative. Tu peux aussi sauter cette étape."
+    },
+    "draw": {
+      "title": "Dessiner",
+      "hint": "Clique sur « Dessiner un itinéraire » sur la carte, place des points et termine l'itinéraire par un double-clic. Tu peux toujours déplacer la carte et zoomer pendant le dessin."
+    },
+    "analyze": {
+      "title": "Analyser",
+      "hint": "Clique en haut sur « Analyser l'itinéraire ». L'application vérifie quels obstacles se trouvent le long de ton itinéraire."
+    },
+    "evaluate": {
+      "title": "Évaluer",
+      "hint": "Lis les résultats dans les onglets ci-dessous, réponds aux questions de réflexion et compare ton itinéraire avec le cinéma et la littérature."
+    }
   }
 }
