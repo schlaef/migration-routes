@@ -43,7 +43,28 @@
             }
         }
     ],
-    "mountain": [],
+    "mountain": [
+        {
+            "url": "https://live.staticflickr.com/8265/8707593226_82c9778d5c_b.jpg",
+            "title": "Bosnian Refugees, Tuzla Region",
+            "author": "Dale Cruse",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.de",
+            "sourceUrl": "https://www.flickr.com/photos/dalecruse/8707593226/",
+            "caption": {
+                "de": "Ein Vater und sein Kind gehen auf einer verschneiten Strasse, Plastiktüten in der Hand. Kälte und Schnee machen den Weg durch die Berge gefährlich, besonders mit wenig Gepäck und ungeeigneter Kleidung.",
+                "fr": "Un père et son enfant marchent sur une route enneigée, des sacs en plastique à la main. Le froid et la neige rendent le chemin à travers les montagnes dangereux, surtout avec peu d'affaires et des vêtements inadaptés.",
+                "it": "Un padre e suo figlio camminano su una strada innevata, con sacchetti di plastica in mano. Il freddo e la neve rendono pericoloso il cammino in montagna, soprattutto con pochi bagagli e abiti inadatti.",
+                "en": "A father and his child walk along a snow-covered road, plastic bags in hand. Cold and snow make the way through the mountains dangerous, especially with little luggage and unsuitable clothing."
+            },
+            "alt": {
+                "de": "Ein Mann und ein Kind gehen auf einer verschneiten Strasse, beide tragen Plastiktüten",
+                "fr": "Un homme et un enfant marchent sur une route enneigée, tous deux portent des sacs en plastique",
+                "it": "Un uomo e un bambino camminano su una strada innevata, entrambi con sacchetti di plastica",
+                "en": "A man and a child walking on a snow-covered road, both carrying plastic bags"
+            }
+        }
+    ],
     "detention": [],
     "border": [
         {
