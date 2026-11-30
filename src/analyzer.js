@@ -63,6 +63,18 @@ export function ensureObstacleLayerHidden(layer) {
   }
 }
 
+// Languages with their own description field in the obstacle layer (Description_<language>).
+export const DESCRIPTION_LANGUAGES = ["de", "fr", "it", "en"];
+
+/**
+ * Description of an obstacle in the given language: the language field (Description_<language>)
+ * if filled, otherwise the general description field.
+ */
+export function getLocalizedDescription(obstacle, language = "en") {
+  const base = String(language || "").toLowerCase().split("-")[0];
+  return obstacle?.descriptions?.[base] || obstacle?.description || "";
+}
+
 /**
  * Extracts normalized obstacle attributes (title, description, weight, category)
  * with robust fallback field detection if field names vary.
@@ -97,6 +109,14 @@ export function extractObstacleAttributes(featureOrAttributes, config = DEFAULT_
     attrs.notes ||
     // Empty: obstacles without a description are shown without an expandable section.
     "";
+
+  // Descriptions per language, e.g. Description_de, Description_fr, Description_it, Description_en.
+  const descriptions = Object.fromEntries(
+    DESCRIPTION_LANGUAGES.map((language) => [
+      language,
+      attrs[`${descField}_${language}`] || attrs[`Description_${language}`] || attrs[`description_${language}`] || ""
+    ]).filter(([, text]) => text)
+  );
 
   // Weight / Difficulty extraction with fallbacks
   const weightField = config?.weightField || "weight";
@@ -139,6 +159,7 @@ export function extractObstacleAttributes(featureOrAttributes, config = DEFAULT_
     id: attrs.id || attrs.OBJECTID || attrs.objectid || Math.random().toString(36).substring(2, 9),
     title: String(title),
     description: String(description),
+    descriptions,
     weight: Math.round(weight * 10) / 10,
     category: String(category),
     perspectiveNote: String(perspectiveNote)

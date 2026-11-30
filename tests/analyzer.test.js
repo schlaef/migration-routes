@@ -12,6 +12,7 @@ import {
   getCategoryDescriptionKey,
   generateRefugeePerspectiveFeedback,
   getNarrativeKey,
+  getLocalizedDescription,
   summarizeRouteAnalysis
 } from "../src/analyzer.js";
 import { DEFAULT_CONFIG } from "../src/config.js";
@@ -344,4 +345,16 @@ test("category values naming the same danger are grouped together", () => {
   assert.equal(desert.count, 2);
   assert.deepEqual(desert.obstacles.map((o) => o.title), ["A", "B"]);
   assert.equal(getNarrativeKey("categoryDescriptions.health"), null);
+});
+
+test("descriptions per language are read from Description_<language> fields", () => {
+  const obstacle = extractObstacleAttributes(
+    { attributes: { Name: "Alps", Description: "Allgemein", Description_fr: "Les Alpes", Description_de: "Die Alpen" } },
+    DEFAULT_CONFIG
+  );
+  assert.deepEqual(obstacle.descriptions, { de: "Die Alpen", fr: "Les Alpes" });
+  assert.equal(getLocalizedDescription(obstacle, "fr"), "Les Alpes");
+  assert.equal(getLocalizedDescription(obstacle, "de-CH"), "Die Alpen");
+  assert.equal(getLocalizedDescription(obstacle, "it"), "Allgemein", "falls back to the general description");
+  assert.equal(getLocalizedDescription({ description: "" }, "en"), "");
 });

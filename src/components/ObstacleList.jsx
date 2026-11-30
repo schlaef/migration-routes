@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { getLocalizedDescription } from "../analyzer.js";
 
 // Same colours as the obstacle highlight on the map (see highlightObstacle in MapContainer.jsx),
 // so the row and the map marking visibly belong together.
@@ -12,7 +13,7 @@ const HIGHLIGHT_EDGE = "rgb(255, 190, 0)";
  * on the map; the row is tinted in the map's highlight colour and its map pin turns yellow.
  */
 export default function ObstacleList({ obstacles, onObstacleHover, getPerspective }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeKey, setActiveKey] = useState(null);
   const [openKeys, setOpenKeys] = useState(() => new Set());
   const toggle = (key) =>
@@ -28,7 +29,8 @@ export default function ObstacleList({ obstacles, onObstacleHover, getPerspectiv
     <calcite-list label={t("analysis.obstacles")} selection-mode="none" scale="s" style={{ marginTop: "0.5rem" }}>
       {obstacles.map((obstacle, index) => {
         const perspective = obstacle.perspectiveNote ? getPerspective(obstacle) : "";
-        const hasDetails = Boolean(obstacle.description || perspective);
+        const description = getLocalizedDescription(obstacle, i18n.resolvedLanguage);
+        const hasDetails = Boolean(description || perspective);
         const name = obstacle.title || t("analysis.unnamedObstacle", { number: index + 1 });
         const key = obstacle.id || `${name}-${index}`;
         const active = activeKey === key;
@@ -78,8 +80,8 @@ export default function ObstacleList({ obstacles, onObstacleHover, getPerspectiv
             )}
             {hasDetails && open && (
               <div slot="content-bottom" style={{ fontSize: "0.8rem", lineHeight: "1.45", padding: "0 0.75rem 0.5rem" }}>
-                {obstacle.description && (
-                  <p style={{ margin: 0, color: "var(--calcite-color-text-2)" }}>{obstacle.description}</p>
+                {description && (
+                  <p style={{ margin: 0, color: "var(--calcite-color-text-2)" }}>{description}</p>
                 )}
                 {perspective && (
                   <p style={{ margin: "0.25rem 0 0", fontStyle: "italic", color: "var(--calcite-color-text-2)" }}>
