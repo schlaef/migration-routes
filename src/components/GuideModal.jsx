@@ -29,6 +29,10 @@ export default function GuideModal({ open, onClose, onOpenLegal }) {
       width-scale="l"
     >
       <div style={{ display: "flex", flexDirection: "column", gap: "1rem", lineHeight: "1.5" }}>
+        <calcite-notice open kind="brand" icon="lightbulb" width="full">
+          <div slot="title">{t("guide.purposeTitle")}</div>
+          <div slot="message">{t("guide.purpose")}</div>
+        </calcite-notice>
         <div>
           <h3 style={{ margin: "0 0 0.5rem 0", fontSize: "1.1rem" }}>
             {t("guideModal.perspectiveHeading")}

@@ -59,6 +59,12 @@ export default function RouteHelp({
 }) {
   const { t } = useTranslation();
   const [startingPoint, setStartingPoint] = useState("");
+  // Help block open state: controlled, so it can also be closed from the button at its bottom.
+  const [helpOpen, setHelpOpen] = useState(false);
+  const helpBlockRef = useRef(null);
+  useCalciteEvent(helpBlockRef, "calciteBlockToggle", (event) => setHelpOpen(Boolean(event.target.expanded)));
+  const stageLocked = (stage) =>
+    Object.keys(HELP_STAGES).some((key) => HELP_STAGES[key] === stage && !isStageUnlocked(key, usedHelp));
   const startSelectRef = useRef(null);
   useCalciteEvent(startSelectRef, "calciteSelectChange", (event) => {
     if (event.target.value) chooseStartingPoint(event.target.value);
@@ -162,21 +168,48 @@ export default function RouteHelp({
       </div>
     </div>
     {allowed.length > 0 && (
-    <calcite-block collapsible heading={t("routeHelp.title")} icon-start="layers" style={{ marginBottom: "1rem" }}>
+    <calcite-block
+      ref={helpBlockRef}
+      collapsible
+      expanded={helpOpen}
+      heading={t("routeHelp.title")}
+      icon-start="lightbulb"
+      style={{
+        marginBottom: "1rem",
+        // Accent: a help box, set apart from the results by a brand-coloured edge and a light tint.
+        borderInlineStart: "4px solid var(--calcite-color-brand)",
+        backgroundColor: "rgba(0, 122, 194, 0.06)",
+        "--calcite-block-header-background-color": "transparent",
+        "--calcite-block-icon-color": "var(--calcite-color-brand)",
+        "--calcite-block-heading-text-color": "var(--calcite-color-text-1)"
+      }}
+    >
       <div style={{ fontSize: "0.85rem", lineHeight: "1.5" }}>
         <p style={{ margin: "0 0 0.75rem" }}>{t("routeHelp.introduction")}</p>
         {stages.map((stage) => (
           <section key={stage} aria-labelledby={`route-help-stage-${stage}`}>
             <h3
               id={`route-help-stage-${stage}`}
-              style={{ fontSize: "0.85rem", margin: "0.75rem 0 0.5rem", color: "var(--calcite-color-text-2)" }}
+              style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem", margin: "0.9rem 0 0.5rem" }}
             >
-              {t(`routeHelp.stage${stage}`)}
+              <calcite-chip
+                scale="s"
+                kind={stageLocked(stage) ? "neutral" : "brand"}
+                icon={stageLocked(stage) ? "lock" : undefined}
+              >
+                {t("routeHelp.stageLabel", { stage })}
+              </calcite-chip>
+              {t(`routeHelp.stageNames.${stage}`)}
             </h3>
             {allowed.filter((key) => HELP_STAGES[key] === stage).map(renderLayer)}
           </section>
         ))}
         {!availability && <p style={{ margin: 0 }}>{t("routeHelp.loading")}</p>}
+        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "0.5rem" }}>
+          <calcite-button appearance="transparent" kind="neutral" scale="s" icon-start="chevron-up" onClick={() => setHelpOpen(false)}>
+            {t("routeHelp.collapse")}
+          </calcite-button>
+        </div>
       </div>
     </calcite-block>
     )}

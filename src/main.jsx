@@ -42,6 +42,8 @@ import "@esri/calcite-components/components/calcite-list-item";
 import "@esri/calcite-components/components/calcite-block";
 import "@esri/calcite-components/components/calcite-checkbox";
 import "@esri/calcite-components/components/calcite-option-group";
+import "@esri/calcite-components/components/calcite-stepper";
+import "@esri/calcite-components/components/calcite-stepper-item";
 
 // ArcGIS Map Components custom elements registration
 import "@arcgis/map-components/components/arcgis-map";

@@ -532,9 +532,17 @@ const MapContainer = forwardRef(function MapContainer(
           {t("drawing.draw")}
         </calcite-button>
 
-        <calcite-chip scale="s" value="buffer-info" icon="extent">
+        <calcite-chip id="corridor-chip" scale="s" value="buffer-info" icon="extent" tabIndex={0}>
           {t("drawing.corridor", { distance: config.bufferDistance, unit: t(`drawing.unitsShort.${config.bufferUnit}`) })}
         </calcite-chip>
+        {/* The buffer is applied on each side of the route, so the corridor is twice as wide. */}
+        <calcite-tooltip reference-element="corridor-chip" placement="bottom">
+          {t("drawing.corridorTooltip", {
+            width: config.bufferDistance * 2,
+            distance: config.bufferDistance,
+            unit: t(`drawing.unitsShort.${config.bufferUnit}`)
+          })}
+        </calcite-tooltip>
       </div>
 
       {sketching && (

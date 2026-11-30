@@ -25,6 +25,7 @@ export default function App() {
   // The map needs WebGL2; without it, show fixes instead of an empty map.
   const [webgl2Available] = useState(() => supportsWebGL2());
   const [routeCount, setRouteCount] = useState(0);
+  const [startingPointId, setStartingPointId] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -144,7 +145,12 @@ export default function App() {
           referenceLayerAvailability={referenceLayerAvailability}
           helpLevel={helpLevel}
           usedHelp={usedHelp}
-          onStartingPointChange={(id) => mapContainerRef.current?.goToStartingPoint(id)}
+          onStartingPointChange={(id) => {
+            setStartingPointId(id);
+            mapContainerRef.current?.goToStartingPoint(id);
+          }}
+          routeCount={routeCount}
+          startingPointId={startingPointId}
           onReferenceLayerChange={handleReferenceLayerChange}
           onShowWorkRoute={handleShowWorkRoute}
         />

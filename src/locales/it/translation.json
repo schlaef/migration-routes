@@ -57,7 +57,8 @@
       "miles": "mi",
       "meters": "m",
       "nautical-miles": "NM"
-    }
+    },
+    "corridorTooltip": "Il percorso disegnato viene valutato in un corridoio largo {{width}} {{unit}} ({{distance}} {{unit}} per lato)."
   },
   "routeHelp": {
     "title": "Hai difficoltà a immaginare un percorso?",
@@ -74,8 +75,6 @@
     "euSource": "Leggi il regolamento UE sulla gestione dell'asilo e della migrazione",
     "loading": "Caricamento dei livelli della mappa...",
     "unavailable": "Questo livello non è disponibile nella mappa attuale.",
-    "stage1": "Livello 1: Orientamento",
-    "stage2": "Livello 2: Percorsi reali",
     "locked": "Attiva prima un aiuto del livello 1. Se poi ti serve ancora un input, qui puoi mostrare i percorsi reali.",
     "iomTitle": "Percorsi migratori noti (OIM 2026)",
     "iomDescription": "Questo livello mostra i percorsi terrestri e marittimi intorno al Mediterraneo documentati dall'Organizzazione internazionale per le migrazioni (OIM). Le linee sono semplificate: le persone in fuga spesso deviano perché i confini vengono chiusi, i trafficanti decidono la via o i controlli aumentano. Confronta il tuo percorso con queste vie, ma non limitarti a copiarle.",
@@ -91,7 +90,13 @@
       "central": "Dall'Africa occidentale e orientale attraverso il Sahara (ad esempio via Niger, Ciad o Sudan) fino in Libia o Tunisia, e da lì via mare verso l'Italia o Malta. La traversata è considerata una delle rotte marittime più mortali al mondo.",
       "eastern": "Da paesi come Siria, Afghanistan, Iraq o Iran attraverso la Turchia verso la Grecia, la Bulgaria o Cipro, a piedi via terra o in barca attraverso l'Egeo, spesso proseguendo lungo i Balcani.",
       "western": "Dall'Africa occidentale e settentrionale attraverso il Marocco o l'Algeria verso la Spagna, passando per lo Stretto di Gibilterra, il Mare di Alborán o le recinzioni di Ceuta e Melilla."
-    }
+    },
+    "stageLabel": "Livello {{stage}}",
+    "stageNames": {
+      "1": "Orientamento",
+      "2": "Percorsi reali"
+    },
+    "collapse": "Chiudi l'aiuto"
   },
   "startingPoints": {
     "africa": "Africa",
@@ -115,13 +120,8 @@
     "yemen": "Yemen"
   },
   "guide": {
-    "title": "Come analizzare un percorso migratorio",
-    "sketch": "<strong>Disegna un percorso:</strong> clicca su <em>Disegna un percorso</em> sulla mappa e traccia un percorso da un paese d'origine (ad esempio Siria, Afghanistan, Libia) verso una destinazione in Europa.",
-    "analyze": "<strong>Avvia l'analisi:</strong> clicca su <em>Analizza il percorso</em> nell'intestazione.",
-    "perspective": "<strong>Assumi la prospettiva dei rifugiati:</strong> considera gli ostacoli documentati e le domande di riflessione per comprendere le difficoltà e le incertezze della fuga. Ogni viaggio verso la sicurezza comporta rischi, indipendentemente dagli ostacoli registrati qui.",
     "purposeTitle": "Obiettivo didattico",
-    "purpose": "Chi fugge da persecuzioni e guerre non dispone delle stesse informazioni degli altri: recinzioni di frontiera militarizzate, respingimenti, pericoli in mare e campi di detenzione non sono indicati chiaramente sulle mappe comuni. Simulando percorsi con ostacoli invisibili, gli studenti sperimentano l'incertezza opprimente vissuta dalle persone in fuga.",
-    "readGuide": "Leggi la guida didattica"
+    "purpose": "Chi fugge da persecuzioni e guerre non dispone delle stesse informazioni degli altri: recinzioni di frontiera militarizzate, respingimenti, pericoli in mare e campi di detenzione non sono indicati chiaramente sulle mappe comuni. Simulando percorsi con ostacoli invisibili, gli studenti sperimentano l'incertezza opprimente vissuta dalle persone in fuga."
   },
   "guideModal": {
     "title": "Percorsi migratori dei rifugiati — Guida didattica",
@@ -513,5 +513,24 @@
     "health": "Salute",
     "terrain": "Terreno",
     "general": "Altri ostacoli"
+  },
+  "steps": {
+    "label": "Passaggi",
+    "start": {
+      "title": "Partenza",
+      "hint": "Scegli qui sotto un paese come punto di partenza. La mappa ti mostra la sua posizione approssimativa. Puoi anche saltare questo passaggio."
+    },
+    "draw": {
+      "title": "Disegnare",
+      "hint": "Clicca su «Disegna un percorso» sulla mappa, aggiungi punti e termina il percorso con un doppio clic. Mentre disegni puoi continuare a spostare e ingrandire la mappa."
+    },
+    "analyze": {
+      "title": "Analizzare",
+      "hint": "Clicca in alto su «Analizza il percorso». L'app verifica quali ostacoli si trovano lungo il tuo percorso."
+    },
+    "evaluate": {
+      "title": "Valutare",
+      "hint": "Leggi i risultati nelle schede qui sotto, rispondi alle domande di riflessione e confronta il tuo percorso con film e letteratura."
+    }
   }
 }

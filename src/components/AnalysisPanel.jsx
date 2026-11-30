@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import categoryImages from "../assets/media/manifest.json";
 import { getCategoryImages } from "../category-images.js";
 import categoryVideos from "../assets/media/videos.json";
@@ -7,6 +7,7 @@ import { getCategoryVideos, localizeText } from "../category-videos.js";
 import LicenceNotice from "./LicenceNotice.jsx";
 import CategoryVideo from "./CategoryVideo.jsx";
 import WorkRoutes from "./WorkRoutes.jsx";
+import ProgressSteps from "./ProgressSteps.jsx";
 import PhoneNote, { getPhoneCategory } from "./PhoneNote.jsx";
 import ObstacleList from "./ObstacleList.jsx";
 import { getWorkRoute } from "../work-routes.js";
@@ -26,7 +27,9 @@ export default function AnalysisPanel({
   usedHelp,
   onReferenceLayerChange,
   onStartingPointChange,
-  onShowWorkRoute
+  onShowWorkRoute,
+  routeCount = 0,
+  startingPointId = null
 }) {
   const { t, i18n } = useTranslation();
   const [workRouteId, setWorkRouteId] = useState(null);
@@ -120,6 +123,12 @@ export default function AnalysisPanel({
           />
         )}
 
+        <ProgressSteps
+          startingPointChosen={Boolean(startingPointId)}
+          routeCount={routeCount}
+          hasAnalysis={Boolean(analysis)}
+        />
+
         <RouteHelp
           visibility={referenceLayers}
           availability={referenceLayerAvailability}
@@ -128,42 +137,6 @@ export default function AnalysisPanel({
           onVisibilityChange={onReferenceLayerChange}
           onStartingPointChange={onStartingPointChange}
         />
-
-        {!analysis && !analyzing && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            <calcite-notice open icon="compass" kind="brand">
-              <div slot="title">{t("guide.title")}</div>
-              <div slot="message">
-                <ol style={{ paddingLeft: "1.2rem", margin: "0.5rem 0 0 0" }}>
-                  <li style={{ marginBottom: "0.4rem" }}>
-                    <Trans i18nKey="guide.sketch" components={{ strong: <strong />, em: <em /> }} />
-                  </li>
-                  <li style={{ marginBottom: "0.4rem" }}>
-                    <Trans i18nKey="guide.analyze" components={{ strong: <strong />, em: <em /> }} />
-                  </li>
-                  <li>
-                    <Trans i18nKey="guide.perspective" components={{ strong: <strong /> }} />
-                  </li>
-                </ol>
-              </div>
-            </calcite-notice>
-
-            <calcite-card style={{ marginTop: "0.5rem" }}>
-              <div slot="heading" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <calcite-icon icon="lightbulb" scale="s" />
-                <span>{t("guide.purposeTitle")}</span>
-              </div>
-              <p style={{ color: "var(--calcite-color-text-2)", fontSize: "0.9rem", lineHeight: "1.5" }}>
-                {t("guide.purpose")}
-              </p>
-              <div slot="footer-end">
-                <calcite-button appearance="transparent" scale="s" onClick={onOpenGuide}>
-                  {t("guide.readGuide")}
-                </calcite-button>
-              </div>
-            </calcite-card>
-          </div>
-        )}
 
         {analysis && !analyzing && (
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
