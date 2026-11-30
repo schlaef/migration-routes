@@ -8,20 +8,41 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:20151030_Syrians_and_Iraq_refugees_arrive_at_Skala_Sykamias_Lesvos_Greece_1.jpg",
             "caption": {
-                "de": "Geflüchtete aus Syrien und dem Irak kommen am 30. Oktober 2015 nach der Überfahrt aus der Türkei in Skala Sykamias auf Lesbos (Griechenland) an. Freiwillige Rettungsschwimmer:innen von Proactiva Open Arms helfen ihnen.",
-                "fr": "Des réfugié·e·s de Syrie et d'Irak arrivent le 30 octobre 2015 à Skala Sykamias, sur l'île de Lesbos (Grèce), après la traversée depuis la Turquie. Des sauveteurs bénévoles de Proactiva Open Arms les aident.",
-                "it": "Rifugiati dalla Siria e dall'Iraq arrivano il 30 ottobre 2015 a Skala Sykamias, sull'isola di Lesbo (Grecia), dopo la traversata dalla Turchia. Soccorritori volontari di Proactiva Open Arms li aiutano.",
-                "en": "Refugees from Syria and Iraq arrive at Skala Sykamias on Lesbos (Greece) on 30 October 2015 after the crossing from Türkiye. Volunteer lifeguards from Proactiva Open Arms help them."
+                "de": "Geflüchtete kommen nach der Überfahrt in einem Schlauchboot an der Küste an. Freiwillige Helfer:innen unterstützen sie beim Aussteigen.",
+                "fr": "Des réfugié·e·s arrivent sur la côte après la traversée en canot pneumatique. Des bénévoles les aident à débarquer.",
+                "it": "Rifugiati arrivano sulla costa dopo la traversata in gommone. Volontari li aiutano a scendere.",
+                "en": "Refugees reach the coast after crossing in an inflatable boat. Volunteers help them get ashore."
             },
             "alt": {
-                "de": "Ein Schlauchboot mit Geflüchteten an der Küste von Lesbos, Helfer:innen in Rettungswesten",
-                "fr": "Un canot pneumatique avec des réfugié·e·s sur la côte de Lesbos, des secouristes en gilets de sauvetage",
-                "it": "Un gommone con rifugiati sulla costa di Lesbo, soccorritori con giubbotti di salvataggio",
-                "en": "An inflatable boat with refugees on the coast of Lesbos, helpers in life jackets"
+                "de": "Ein Schlauchboot mit Geflüchteten an einer Küste, Helfer:innen in Rettungswesten",
+                "fr": "Un canot pneumatique avec des réfugié·e·s sur une côte, des secouristes en gilets de sauvetage",
+                "it": "Un gommone con rifugiati su una costa, soccorritori con giubbotti di salvataggio",
+                "en": "An inflatable boat with refugees on a coast, helpers in life jackets"
             }
         }
     ],
-    "desert": [],
+    "desert": [
+        {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Tawila_refugees_setting_up_shelter.jpg/960px-Tawila_refugees_setting_up_shelter.jpg",
+            "title": "Tawila refugees setting up shelter",
+            "author": "Mohamed Elgoni for UNOCHA",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.de",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tawila_refugees_setting_up_shelter.jpg",
+            "caption": {
+                "de": "Geflüchtete bauen in einer trockenen, staubigen Ebene notdürftige Unterkünfte. Schatten, Wasser und Schutz vor Hitze fehlen.",
+                "fr": "Des personnes déplacées montent des abris de fortune dans une plaine sèche et poussiéreuse. Il manque d'ombre, d'eau et de protection contre la chaleur.",
+                "it": "Persone in fuga montano ripari di fortuna in una pianura arida e polverosa. Mancano ombra, acqua e protezione dal caldo.",
+                "en": "Displaced people set up makeshift shelters on a dry, dusty plain. There is little shade, water or protection from the heat."
+            },
+            "alt": {
+                "de": "Menschen errichten auf trockenem, sandigem Boden einfache Unterkünfte aus Stangen und Planen",
+                "fr": "Des personnes montent des abris simples en perches et bâches sur un sol sec et sablonneux",
+                "it": "Persone montano ripari semplici con pali e teloni su un terreno arido e sabbioso",
+                "en": "People putting up simple shelters made of poles and sheets on dry, sandy ground"
+            }
+        }
+    ],
     "mountain": [],
     "detention": [],
     "border": [],

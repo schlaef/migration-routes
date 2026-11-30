@@ -24,7 +24,7 @@ Example entry in `sea` (replace every example value):
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Example_boat.jpg",
-  "caption": { "de": "Rettung von Migrant:innen im Mittelmeer", "en": "Rescue of migrants in the Mediterranean" },
+  "caption": { "de": "Rettung von Menschen aus einem Boot auf dem Meer", "en": "Rescue of people from a boat at sea" },
   "changes": ""
 }
 ```
@@ -37,7 +37,7 @@ Example entry in `sea` (replace every example value):
 | `license` | yes | Licence with version, e.g. `CC BY 4.0`, `CC BY-SA 4.0`, `CC0 1.0`, `Public domain`. |
 | `licenseUrl` | yes, except CC0/public domain | Link to the licence text. |
 | `sourceUrl` | yes | Page where the image was found (on Commons: the file description page). |
-| `caption` | no | What the image shows; plain text or per language (`{ "de": "…", "en": "…" }`). The caption should not imply that the image shows a specific mapped obstacle. |
+| `caption` | no | What the image shows; plain text or per language (`{ "de": "…", "en": "…" }`). Images stand for the whole category (e.g. "mountains"), not for a single obstacle: describe the situation shown **without place names, dates or countries**, so the image is not read as showing a specific mapped obstacle (e.g. the Atlas or the Carpathians). The licence notice keeps the original title of the file. |
 | `alt` | no | Text alternative for screen readers (defaults to the caption). |
 | `changes` | if changed | What was changed, e.g. a crop. Linked images are usually unchanged. |
 

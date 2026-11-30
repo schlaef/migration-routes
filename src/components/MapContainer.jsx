@@ -503,7 +503,7 @@ const MapContainer = forwardRef(function MapContainer(
         item-id={config.webmapId}
         style={{ width: "100%", height: "100%", display: "block" }}
       >
-        <arcgis-zoom position="top-left" />
+        <arcgis-zoom slot="top-left" />
         <arcgis-basemap-toggle slot="bottom-right" next-basemap="satellite" />
         <arcgis-scale-bar slot="bottom-left" />
       </arcgis-map>
