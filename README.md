@@ -54,7 +54,7 @@ The report records which help stage was used, so teachers can take it into accou
     (where it helps and where it fails, addressing the prejudice "they all have a phone"), **images** and **videos**
     (videos load from YouTube only after a click, via `youtube-nocookie.com`, with a content warning), and a
     compact list of the obstacles found in the corridor: names only, expandable (arrow) where a description
-    exists; hovering over one highlights it on the map (pointer cursor).
+    exists; hovering over one highlights it on the map, and the row is tinted in the same yellow as the map highlight with a map pin icon.
   - **Film & literature:** shows the route of *Io Capitano* (Matteo Garrone, 2023) or *Nel mare ci sono i
     coccodrilli* (Fabio Geda, 2010) on the map with numbered stations, compares its dangers with the student's
     route and asks questions about the work. Each work has a trailer with a guiding question (click to load).
