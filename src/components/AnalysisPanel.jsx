@@ -85,7 +85,8 @@ export default function AnalysisPanel({
         analysis
           ? t("analysis.description", {
               count: analysis.obstacleCount,
-              distance: config.bufferDistance,
+              // Corridor width: the buffer applies on each side of the route.
+              distance: config.bufferDistance * 2,
               unit: t(`units.${config.bufferUnit}`)
             })
           : t("analysis.subtitle")
@@ -267,7 +268,8 @@ export default function AnalysisPanel({
                 ) : (
                   <p style={{ margin: 0, color: "var(--calcite-color-text-2)", fontStyle: "italic" }}>
                     {t("analysis.noObstacles", {
-                      distance: config.bufferDistance,
+                      // Corridor width: the buffer applies on each side of the route.
+                      distance: config.bufferDistance * 2,
                       unit: t(`units.${config.bufferUnit}`)
                     })}
                   </p>

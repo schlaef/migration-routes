@@ -50,8 +50,8 @@ The report records which help stage was used, so teachers can take it into accou
     (central, eastern, western Mediterranean) is pre-selected from the starting point.
 - **Step indicator** at the top of the panel (starting point → draw route → analyse → evaluate) that follows
   the app state automatically and shows one short hint for the current step.
-- **Corridor info:** the chip "Corridor: 30 km" on the map has a tooltip explaining that the route is evaluated
-  in a corridor of twice that width (the buffer applies on each side).
+- **Corridor info:** the chip on the map shows the full corridor width (default 60 km); its tooltip explains that
+  the buffer of 30 km applies on each side of the route.
 - **Analysis panel** built with Esri Calcite components, with the key figures (countries crossed, route length,
   number of obstacles) side by side and three tabs:
   - **Refugee perspective:** narratives about the realities of the journey and reflection questions.
@@ -110,7 +110,7 @@ Append these to the app URL to prepare a link for a class:
 | `videos` | `on` / `off` | Show videos in the categories tab (e.g. where YouTube is blocked) |
 | `back` | URL-encoded http(s) address | Shows a back button in the header that leads to the calling app (e.g. a learning platform). Remembered for the browser tab, never saved in the settings. |
 | `backLabel` | text (max. 40 characters) | Label of the back button (default: "Back" in the current language) |
-| `buffer` | number, e.g. `50` | Corridor width around the route |
+| `buffer` | number, e.g. `50` | Buffer distance on each side of the route; the corridor is twice as wide (default 30 → 60 km) |
 | `unit` | `kilometers`, `miles`, `meters`, `nautical-miles` | Unit of the corridor width |
 
 Examples:
