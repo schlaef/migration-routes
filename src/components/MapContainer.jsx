@@ -38,7 +38,6 @@ const MapContainer = forwardRef(function MapContainer(
   const sketchRef = useRef(null);
   const routesLayerRef = useRef(null);
   const bufferLayerRef = useRef(null);
-  const highlightLayerRef = useRef(null);
   const hoverLayerRef = useRef(null);
   const workRouteLayerRef = useRef(null);
   const workRouteLabelLayerRef = useRef(null);
@@ -154,7 +153,6 @@ const MapContainer = forwardRef(function MapContainer(
       sketchRef.current?.cancel();
       if (routesLayerRef.current) routesLayerRef.current.removeAll();
       if (bufferLayerRef.current) bufferLayerRef.current.removeAll();
-      if (highlightLayerRef.current) highlightLayerRef.current.removeAll();
       if (hoverLayerRef.current) hoverLayerRef.current.removeAll();
       if (workRouteLayerRef.current) workRouteLayerRef.current.removeAll();
       if (workRouteLabelLayerRef.current) workRouteLabelLayerRef.current.removeAll();
@@ -291,39 +289,8 @@ const MapContainer = forwardRef(function MapContainer(
         { prefiltered: Boolean(obstacleLayer?.queryFeatures) }
       );
 
-      // 5. Highlight intersected obstacles
-      if (highlightLayerRef.current) {
-        highlightLayerRef.current.removeAll();
-        for (const obs of intersected) {
-          const highlightGraphic = new Graphic({
-            geometry: obs.geometry,
-            symbol: new SimpleMarkerSymbol({
-              style: "diamond",
-              color: [229, 62, 62, 0.9],
-              size: 14,
-              outline: {
-                color: [255, 255, 255, 1],
-                width: 2
-              }
-            }),
-            attributes: {
-              title: obs.title,
-              category: obs.category,
-              weight: obs.weight,
-              description: obs.description
-            },
-            popupTemplate: {
-              title: "{title}",
-              content: `
-                <p><strong>Category:</strong> {category}</p>
-                <p><strong>Difficulty Weight:</strong> {weight}</p>
-                <p>{description}</p>
-              `
-            }
-          });
-          highlightLayerRef.current.add(highlightGraphic);
-        }
-      }
+      // 5. Intersected obstacles are deliberately not drawn on the map: they stay invisible and
+      //    are only highlighted while the student hovers over them in the obstacle list.
 
       // 6. Calculate total length in km
       let totalLengthKm = 0;
@@ -449,15 +416,6 @@ const MapContainer = forwardRef(function MapContainer(
       });
       view.map.add(bufferLayer);
       bufferLayerRef.current = bufferLayer;
-
-      // 3. Highlight layer for intersected obstacles
-      const highlightLayer = new GraphicsLayer({
-        id: "intersected-obstacles-highlight",
-        title: "Intersected Obstacles (Analysis)",
-        listMode: "show"
-      });
-      view.map.add(highlightLayer);
-      highlightLayerRef.current = highlightLayer;
 
       if (hoverLayer && hoverMap) hoverMap.remove(hoverLayer);
       hoverLayer = new GraphicsLayer({

@@ -68,9 +68,7 @@ export const DEFAULT_CONFIG = {
     route: "#ff8c00", // Warm orange for sketched migration route
     routeWidth: 3,
     bufferFill: "rgba(255, 140, 0, 0.18)", // Semi-transparent buffer zone
-    bufferOutline: "rgba(255, 140, 0, 0.65)",
-    obstacleHighlight: "#e53e3e", // Red highlight for triggered obstacles
-    obstacleHighlightFill: "rgba(229, 62, 62, 0.4)"
+    bufferOutline: "rgba(255, 140, 0, 0.65)"
   }
 };
 
