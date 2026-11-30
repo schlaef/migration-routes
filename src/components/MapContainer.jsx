@@ -505,7 +505,7 @@ const MapContainer = forwardRef(function MapContainer(
       >
         <arcgis-zoom position="top-left" />
         <arcgis-basemap-toggle slot="bottom-right" next-basemap="satellite" />
-        <arcgis-scale-bar position="bottom-left" />
+        <arcgis-scale-bar slot="bottom-left" />
       </arcgis-map>
 
       {/* Floating on-map toolbar for quick sketching & buffer indicator */}
