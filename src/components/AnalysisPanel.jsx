@@ -276,14 +276,6 @@ export default function AnalysisPanel({
                 {t("analysis.perspectiveTab")}
               </calcite-button>
               <calcite-button
-                appearance={activeTab === "obstacles" ? "solid" : "outline"}
-                kind={activeTab === "obstacles" ? "brand" : "neutral"}
-                scale="s"
-                onClick={() => changeTab("obstacles")}
-              >
-                {t("analysis.obstacles")} ({analysis.obstacleCount})
-              </calcite-button>
-              <calcite-button
                 appearance={activeTab === "categories" ? "solid" : "outline"}
                 kind={activeTab === "categories" ? "brand" : "neutral"}
                 scale="s"
@@ -346,69 +338,7 @@ export default function AnalysisPanel({
               </div>
             )}
 
-            {/* Tab 2: Obstacles List */}
-            {activeTab === "obstacles" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                {analysis.obstacles.length === 0 ? (
-                  <p style={{ color: "var(--calcite-color-text-2)", fontStyle: "italic" }}>
-                    {t("analysis.noObstacles", {
-                      distance: config.bufferDistance,
-                      unit: t(`units.${config.bufferUnit}`)
-                    })}
-                  </p>
-                ) : (
-                  analysis.obstacles.map((obs, idx) => (
-                    <calcite-card
-                      key={obs.id || idx}
-                      tabIndex={0}
-                      onMouseEnter={() => onObstacleHover?.(obs)}
-                      onMouseLeave={() => onObstacleHover?.(null)}
-                      onFocus={() => onObstacleHover?.(obs)}
-                      onBlur={() => onObstacleHover?.(null)}
-                      style={{ width: "100%" }}
-                    >
-                      <div
-                        slot="heading"
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          fontSize: "0.9rem",
-                          fontWeight: "600"
-                        }}
-                      >
-                        <span>{obs.title}</span>
-                      </div>
-                      <div slot="description" style={{ display: "flex", gap: "0.3rem", marginTop: "0.2rem" }}>
-                        <calcite-chip scale="s" kind="brand">
-                          {obs.category}
-                        </calcite-chip>
-                      </div>
-                      <p style={{ fontSize: "0.85rem", margin: "0.5rem 0 0.25rem 0", lineHeight: "1.4" }}>
-                        {obs.description}
-                      </p>
-                      {obs.perspectiveNote && (
-                        <div
-                          style={{
-                            marginTop: "0.4rem",
-                            fontSize: "0.8rem",
-                            fontStyle: "italic",
-                            color: "var(--calcite-color-text-2)",
-                            backgroundColor: "var(--calcite-color-foreground-2, #f5f5f5)",
-                            padding: "0.4rem",
-                            borderRadius: "4px"
-                          }}
-                        >
-                          <strong>{t("analysis.perspective")}</strong> {getObstaclePerspective(obs)}
-                        </div>
-                      )}
-                    </calcite-card>
-                  ))
-                )}
-              </div>
-            )}
-
-            {/* Tab 4: Comparison with routes from film and literature */}
+            {/* Tab 3: Comparison with routes from film and literature */}
             {activeTab === "works" && showWorkRoutes && (
               <WorkRoutes
                 analysis={analysis}
@@ -418,11 +348,18 @@ export default function AnalysisPanel({
               />
             )}
 
-            {/* Tab 3: Categories Summary */}
+            {/* Tab 2: Categories, with the obstacles of each category */}
             {activeTab === "categories" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                {analysis.perspectiveFeedback?.categories?.length > 0 && (
+                {analysis.perspectiveFeedback?.categories?.length > 0 ? (
                   <p style={{ margin: 0, fontSize: "0.85rem", lineHeight: "1.5" }}>{t("phone.introduction")}</p>
+                ) : (
+                  <p style={{ margin: 0, color: "var(--calcite-color-text-2)", fontStyle: "italic" }}>
+                    {t("analysis.noObstacles", {
+                      distance: config.bufferDistance,
+                      unit: t(`units.${config.bufferUnit}`)
+                    })}
+                  </p>
                 )}
                 {analysis.perspectiveFeedback?.categories?.map((cat, idx) => (
                   <calcite-card key={idx} style={{ width: "100%" }}>
@@ -460,7 +397,7 @@ export default function AnalysisPanel({
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem", marginTop: "0.5rem" }}>
                       {cat.obstacles.map((o, oIdx) => (
                         <div
-                          key={oIdx}
+                          key={o.id || oIdx}
                           tabIndex={0}
                           onMouseEnter={() => onObstacleHover?.(o)}
                           onMouseLeave={() => onObstacleHover?.(null)}
@@ -468,13 +405,20 @@ export default function AnalysisPanel({
                           onBlur={() => onObstacleHover?.(null)}
                           style={{
                             fontSize: "0.8rem",
-                            display: "flex",
-                            justifyContent: "space-between",
-                            padding: "0.2rem 0",
-                            borderBottom: "1px solid #f0f0f0"
+                            lineHeight: "1.45",
+                            padding: "0.35rem 0",
+                            borderBottom: "1px solid var(--calcite-color-border-3, #f0f0f0)"
                           }}
                         >
-                          <span>{o.title}</span>
+                          <span style={{ fontWeight: 600 }}>{o.title}</span>
+                          {o.description && (
+                            <span style={{ display: "block", color: "var(--calcite-color-text-2)" }}>{o.description}</span>
+                          )}
+                          {o.perspectiveNote && (
+                            <span style={{ display: "block", fontStyle: "italic", color: "var(--calcite-color-text-2)", marginTop: "0.2rem" }}>
+                              <strong>{t("analysis.perspective")}</strong> {getObstaclePerspective(o)}
+                            </span>
+                          )}
                         </div>
                       ))}
                     </div>
