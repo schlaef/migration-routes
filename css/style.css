@@ -986,3 +986,24 @@ calcite-navigation[slot="header"] {
   position: relative;
   z-index: 2;
 }
+
+/* ==========================================================================
+   Analysis tabs: make the active tab clearly visible
+   ========================================================================== */
+.analysis-tabs calcite-tab-title {
+  --calcite-tab-background-color: var(--calcite-color-foreground-2);
+  --calcite-tab-background-color-hover: var(--calcite-color-foreground-3);
+  --calcite-tab-text-color: var(--calcite-color-text-2);
+  --calcite-tab-icon-color-start: var(--calcite-color-text-3);
+  --calcite-tab-accent-color-press: var(--calcite-color-brand);
+}
+
+.analysis-tabs calcite-tab-title[selected] {
+  --calcite-tab-background-color: var(--calcite-color-foreground-1);
+  --calcite-tab-background-color-hover: var(--calcite-color-foreground-1);
+  --calcite-tab-text-color: var(--calcite-color-brand);
+  --calcite-tab-text-color-press: var(--calcite-color-brand);
+  --calcite-tab-icon-color-start: var(--calcite-color-brand);
+  --calcite-tab-icon-color-start-press: var(--calcite-color-brand);
+  font-weight: var(--calcite-font-weight-semibold, 600);
+}

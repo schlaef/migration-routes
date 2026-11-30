@@ -229,11 +229,11 @@ export default function AnalysisPanel({
             </div>
 
             {/* Tabs (Calcite manages the selected tab) */}
-            <calcite-tabs layout="inline" scale="s">
+            <calcite-tabs className="analysis-tabs" layout="inline" bordered scale="m">
               <calcite-tab-nav slot="title-group">
-                <calcite-tab-title selected tab="categories">{t("analysis.categoriesTab")}</calcite-tab-title>
-                {showWorkRoutes && <calcite-tab-title tab="works">{t("workRoutes.tab")}</calcite-tab-title>}
-                <calcite-tab-title tab="reflection">{t("reflection.tab")}</calcite-tab-title>
+                <calcite-tab-title selected tab="categories" icon-start="exclamation-mark-triangle">{t("analysis.categoriesTab")}</calcite-tab-title>
+                {showWorkRoutes && <calcite-tab-title tab="works" icon-start="video">{t("workRoutes.tab")}</calcite-tab-title>}
+                <calcite-tab-title tab="reflection" icon-start="speech-bubbles">{t("reflection.tab")}</calcite-tab-title>
               </calcite-tab-nav>
 
             {/* Tab 1: Dangers on the route, grouped by category (concrete experience first) */}
