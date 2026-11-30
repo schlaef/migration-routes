@@ -978,8 +978,10 @@ calcite-shell {
 }
 
 calcite-navigation[slot="header"] {
-  --calcite-navigation-background-color: var(--calcite-color-foreground-1);
-  background-color: var(--calcite-color-foreground-1);
+  /* Subtle blue-grey tint, so the header stands out from the white panels. */
+  --app-header-background: #eaf0f6;
+  --calcite-navigation-background-color: var(--app-header-background);
+  background-color: var(--app-header-background);
   border-bottom: 1px solid var(--calcite-color-border-3);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   margin-bottom: 4px;
