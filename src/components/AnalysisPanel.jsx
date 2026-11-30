@@ -209,61 +209,44 @@ export default function AnalysisPanel({
                 ` (${t("analysis.helpStage", { stage: getHighestHelpStage(analysis.helpUsed) })})`}
             </p>
 
-            {/* Quick Metrics Grid */}
+            {/* Key figures: compact, side by side */}
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                gap: "0.5rem",
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                gap: "0.4rem",
                 textAlign: "center"
               }}
             >
-              <div
-                style={{
-                  backgroundColor: "var(--calcite-color-foreground-2, #f3f3f3)",
-                  padding: "0.75rem",
-                  borderRadius: "6px"
-                }}
-              >
-                <div style={{ fontSize: "1.4rem", fontWeight: "bold", color: "var(--calcite-color-text-1)" }}>
-                  {analysis.obstacleCount}
+              {[
+                {
+                  key: "countries",
+                  value: analysis.routeMetrics?.countryCount ?? "–",
+                  label: t("analysis.countriesCrossed"),
+                  title: analysis.routeMetrics?.countryCount == null ? t("analysis.countryCountUnavailable") : undefined
+                },
+                {
+                  key: "length",
+                  value: analysis.routeMetrics?.totalLengthKm != null ? `${Math.round(analysis.routeMetrics.totalLengthKm)} km` : "–",
+                  label: t("analysis.routeLength")
+                },
+                { key: "obstacles", value: analysis.obstacleCount, label: t("analysis.obstacles") }
+              ].map((metric) => (
+                <div
+                  key={metric.key}
+                  title={metric.title}
+                  style={{
+                    backgroundColor: "var(--calcite-color-foreground-2, #f3f3f3)",
+                    padding: "0.4rem 0.3rem",
+                    borderRadius: "6px"
+                  }}
+                >
+                  <div style={{ fontSize: "1.1rem", fontWeight: "bold", lineHeight: 1.2, color: "var(--calcite-color-text-1)" }}>
+                    {metric.value}
+                  </div>
+                  <div style={{ fontSize: "0.7rem", lineHeight: 1.25, color: "var(--calcite-color-text-2)" }}>{metric.label}</div>
                 </div>
-                <div style={{ fontSize: "0.75rem", color: "var(--calcite-color-text-2)" }}>
-                  {t("analysis.obstacles")}
-                </div>
-              </div>
-
-              <div
-                style={{
-                  backgroundColor: "var(--calcite-color-foreground-2, #f3f3f3)",
-                  padding: "0.75rem",
-                  borderRadius: "6px"
-                }}
-              >
-                <div style={{ fontSize: "1.4rem", fontWeight: "bold", color: "var(--calcite-color-text-1)" }}>
-                  {analysis.routeMetrics?.totalLengthKm != null
-                    ? `${analysis.routeMetrics.totalLengthKm} km`
-                    : "-"}
-                </div>
-                <div style={{ fontSize: "0.75rem", color: "var(--calcite-color-text-2)" }}>
-                  {t("analysis.routeLength")}
-                </div>
-              </div>
-
-              <div
-                style={{
-                  backgroundColor: "var(--calcite-color-foreground-2, #f3f3f3)",
-                  padding: "0.75rem",
-                  borderRadius: "6px"
-                }}
-              >
-                <div style={{ fontSize: "1.4rem", fontWeight: "bold", color: "var(--calcite-color-text-1)" }}>
-                  {analysis.routeMetrics?.countryCount ?? t("analysis.countryCountUnavailable")}
-                </div>
-                <div style={{ fontSize: "0.75rem", color: "var(--calcite-color-text-2)" }}>
-                  {t("analysis.countriesCrossed")}
-                </div>
-              </div>
+              ))}
             </div>
 
             {/* Navigation Tabs */}
