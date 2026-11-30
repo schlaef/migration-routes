@@ -63,11 +63,11 @@ export function ensureObstacleLayerHidden(layer) {
   }
 }
 
-// Languages with their own description field in the obstacle layer (Description_<language>).
+// Languages with their own description field in the obstacle layer (desc_<language>, e.g. desc_fr; German uses Description).
 export const DESCRIPTION_LANGUAGES = ["de", "fr", "it", "en"];
 
 /**
- * Description of an obstacle in the given language: the language field (Description_<language>)
+ * Description of an obstacle in the given language: the language field (desc_<language>)
  * if filled, otherwise the general description field.
  */
 export function getLocalizedDescription(obstacle, language = "en") {
@@ -110,11 +110,11 @@ export function extractObstacleAttributes(featureOrAttributes, config = DEFAULT_
     // Empty: obstacles without a description are shown without an expandable section.
     "";
 
-  // Descriptions per language, e.g. Description_de, Description_fr, Description_it, Description_en.
+  // Descriptions per language: desc_fr, desc_it, desc_en (German is in Description); Description_<language> is accepted too.
   const descriptions = Object.fromEntries(
     DESCRIPTION_LANGUAGES.map((language) => [
       language,
-      attrs[`${descField}_${language}`] || attrs[`Description_${language}`] || attrs[`description_${language}`] || ""
+      attrs[`desc_${language}`] || attrs[`${descField}_${language}`] || attrs[`Description_${language}`] || attrs[`description_${language}`] || ""
     ]).filter(([, text]) => text)
   );
 

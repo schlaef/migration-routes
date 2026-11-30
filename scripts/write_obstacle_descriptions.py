@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Write the per-language descriptions from data/obstacle-descriptions.json into the obstacle layer.
 
-The layer needs the text fields Description_de, Description_fr, Description_it and Description_en
-(add them on the item page: Daten -> Felder -> Feld hinzufügen). The German text is also written
-into the field Description, which the app uses as fallback.
+German goes into the field Description, the other languages into desc_fr, desc_it and desc_en
+(text fields, length 256; add them on the item page: Daten -> Felder -> Feld hinzufügen).
 
 Usage:
     python3 scripts/write_obstacle_descriptions.py            # dry run: show what would change
@@ -19,7 +18,7 @@ import urllib.parse
 import urllib.request
 
 DEFAULT_LAYER = "https://services4.arcgis.com/9hSTcaT2vUglUGs4/arcgis/rest/services/MigrationRoutes/FeatureServer/0"
-LANGUAGES = ["de", "fr", "it", "en"]
+FIELDS = {"de": "Description", "fr": "desc_fr", "it": "desc_it", "en": "desc_en"}
 DATA_FILE = pathlib.Path(__file__).resolve().parent.parent / "data" / "obstacle-descriptions.json"
 BATCH_SIZE = 50
 
@@ -46,17 +45,17 @@ def main():
     features = json.loads(DATA_FILE.read_text(encoding="utf-8"))["features"]
     layer = request(args.layer, token=args.token)
     fields = {field["name"]: field for field in layer["fields"]}
-    missing = [f"Description_{lang}" for lang in LANGUAGES if f"Description_{lang}" not in fields]
+    missing = [name for name in FIELDS.values() if name not in fields]
     if missing:
         raise SystemExit("Missing fields in the layer: " + ", ".join(missing) + ". Add them first (type String).")
-    for name in ["Description"] + [f"Description_{lang}" for lang in LANGUAGES]:
-        longest = max(len(entry[name.split("_")[-1]] if "_" in name else entry["de"]) for entry in features.values())
+    for lang, name in FIELDS.items():
+        longest = max(len(entry[lang]) for entry in features.values())
         if fields[name].get("length") and longest > fields[name]["length"]:
             raise SystemExit(f"Field {name} is too short ({fields[name]['length']}) for texts of {longest} characters.")
 
     current = request(f"{args.layer}/query", {
         "where": "1=1", "returnGeometry": "false",
-        "outFields": "OBJECTID,Name,Description," + ",".join(f"Description_{lang}" for lang in LANGUAGES)
+        "outFields": "OBJECTID,Name," + ",".join(FIELDS.values())
     }, args.token)["features"]
     existing = {row["attributes"]["OBJECTID"]: row["attributes"] for row in current}
 
@@ -66,7 +65,7 @@ def main():
         if oid not in existing:
             print(f"! OBJECTID {oid} ({entry['name']}) is not in the layer - skipped")
             continue
-        wanted = {"Description": entry["de"], **{f"Description_{lang}": entry[lang] for lang in LANGUAGES}}
+        wanted = {name: entry[lang] for lang, name in FIELDS.items()}
         changed = {key: value for key, value in wanted.items() if existing[oid].get(key) != value}
         if changed:
             updates.append({"attributes": {"OBJECTID": oid, **changed}})

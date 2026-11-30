@@ -358,3 +358,14 @@ test("descriptions per language are read from Description_<language> fields", ()
   assert.equal(getLocalizedDescription(obstacle, "it"), "Allgemein", "falls back to the general description");
   assert.equal(getLocalizedDescription({ description: "" }, "en"), "");
 });
+
+test("descriptions per language are read from desc_<language> fields, German from Description", () => {
+  const obstacle = extractObstacleAttributes(
+    { attributes: { Name: "Alps", Description: "Die Alpen", desc_fr: "Les Alpes", desc_it: "Le Alpi", desc_en: "The Alps" } },
+    DEFAULT_CONFIG
+  );
+  assert.equal(getLocalizedDescription(obstacle, "de"), "Die Alpen");
+  assert.equal(getLocalizedDescription(obstacle, "fr"), "Les Alpes");
+  assert.equal(getLocalizedDescription(obstacle, "it"), "Le Alpi");
+  assert.equal(getLocalizedDescription(obstacle, "en"), "The Alps");
+});
