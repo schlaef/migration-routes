@@ -48,12 +48,12 @@ The report records which help stage was used, so teachers can take it into accou
   - Stage 1: *Border crossing points* (UNHCR) and *European Union*, each with an explanation and a source link.
   - Stage 2: *Known refugee routes (IOM 2026)*, unlocked once a stage 1 layer has been used. The region
     (central, eastern, western Mediterranean) is pre-selected from the starting point.
-- **Analysis panel** with route length, number of obstacles and countries crossed, and four tabs:
+- **Analysis panel** with route length, number of obstacles and countries crossed, and three tabs:
   - **Refugee perspective:** narratives about the realities of the journey and reflection questions.
-  - **Obstacles:** the obstacles found in the corridor; hovering over one highlights it on the map.
   - **Categories:** what each danger means for people on the move, a note on **the phone as a resource**
     (where it helps and where it fails, addressing the prejudice "they all have a phone"), **images** and **videos**
-    (videos load from YouTube only after a click, via `youtube-nocookie.com`, with a content warning).
+    (videos load from YouTube only after a click, via `youtube-nocookie.com`, with a content warning), and the
+    obstacles found in the corridor with their description; hovering over one highlights it on the map.
   - **Film & literature:** shows the route of *Io Capitano* (Matteo Garrone, 2023) or *Nel mare ci sono i
     coccodrilli* (Fabio Geda, 2010) on the map with numbered stations, compares its dangers with the student's
     route and asks questions about the work. Each work has a trailer with a guiding question (click to load).
