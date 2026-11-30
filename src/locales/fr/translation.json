@@ -31,7 +31,9 @@
     "noHelpUsed": "aucune",
     "helpStage": "niveau d'aide {{stage}}",
     "unnamedObstacle": "Obstacle {{number}}",
-    "highlightHint": "Survoler pour mettre l'obstacle en évidence sur la carte"
+    "highlightHint": "Survoler pour mettre l'obstacle en évidence sur la carte",
+    "expandDetails": "Afficher la description",
+    "collapseDetails": "Masquer la description"
   },
   "categoryDescriptions": {
     "sea": "Traverser la mer est dangereux et coûteux. Les personnes réfugiées paient parfois de grosses sommes à des passeurs pour une place sur des embarcations surchargées et en mauvais état, et peuvent être abandonnées en mer ; beaucoup se noient. Certains garde-côtes portent secours, d'autres interceptent ou refoulent les embarcations, exposant les personnes à d'autres dangers ou à la détention.",

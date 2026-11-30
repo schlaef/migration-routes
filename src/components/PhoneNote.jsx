@@ -16,26 +16,16 @@ export default function PhoneNote({ descriptionKey }) {
   const base = `phone.categories.${category}`;
 
   return (
-    <div
-      style={{
-        margin: "0.5rem 0",
-        padding: "0.6rem 0.75rem",
-        borderLeft: "3px solid var(--calcite-color-brand)",
-        backgroundColor: "var(--calcite-color-foreground-2, #f8f9fa)",
-        fontSize: "0.8rem",
-        lineHeight: "1.5"
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", fontWeight: "600", marginBottom: "0.3rem" }}>
-        <calcite-icon icon="mobile" scale="s" aria-hidden="true" />
-        {t("phone.heading")}
+    <calcite-notice open kind="brand" icon="mobile" scale="s" width="full" style={{ margin: "0.5rem 0" }}>
+      <div slot="title">{t("phone.heading")}</div>
+      <div slot="message" style={{ lineHeight: "1.5" }}>
+        <p style={{ margin: "0 0 0.25rem" }}>
+          <strong>{t("phone.helps")}</strong> {t(`${base}.helps`)}
+        </p>
+        <p style={{ margin: 0 }}>
+          <strong>{t("phone.fails")}</strong> {t(`${base}.fails`)}
+        </p>
       </div>
-      <p style={{ margin: "0 0 0.25rem" }}>
-        <strong>{t("phone.helps")}</strong> {t(`${base}.helps`)}
-      </p>
-      <p style={{ margin: 0 }}>
-        <strong>{t("phone.fails")}</strong> {t(`${base}.fails`)}
-      </p>
-    </div>
+    </calcite-notice>
   );
 }
