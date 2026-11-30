@@ -7,7 +7,8 @@ import { getCategoryVideos, localizeText } from "../category-videos.js";
 import LicenceNotice from "./LicenceNotice.jsx";
 import CategoryVideo from "./CategoryVideo.jsx";
 import WorkRoutes from "./WorkRoutes.jsx";
-import PhoneNote from "./PhoneNote.jsx";
+import PhoneNote, { getPhoneCategory } from "./PhoneNote.jsx";
+import ObstacleList from "./ObstacleList.jsx";
 import { getWorkRoute } from "../work-routes.js";
 import RouteHelp from "./RouteHelp.jsx";
 import { HELP_STAGES, getHighestHelpStage } from "../reference-layers.js";
@@ -364,7 +365,7 @@ export default function AnalysisPanel({
                 {analysis.perspectiveFeedback?.categories?.map((cat, idx) => (
                   <calcite-card key={idx} style={{ width: "100%" }}>
                     <div slot="heading" style={{ fontSize: "0.9rem", fontWeight: "600" }}>
-                      {cat.name}
+                      {t(`categoryNames.${getPhoneCategory(cat.descriptionKey)}`, { defaultValue: cat.name })}
                     </div>
                     <div slot="description">
                       {t("analysis.categorySummary", { count: cat.count })}
@@ -394,34 +395,11 @@ export default function AnalysisPanel({
                       getCategoryVideos(cat.descriptionKey, categoryVideos).map((video, vIdx) => (
                         <CategoryVideo key={`${video.videoId}-${video.start ?? 0}-${vIdx}`} video={video} />
                       ))}
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem", marginTop: "0.5rem" }}>
-                      {cat.obstacles.map((o, oIdx) => (
-                        <div
-                          key={o.id || oIdx}
-                          tabIndex={0}
-                          onMouseEnter={() => onObstacleHover?.(o)}
-                          onMouseLeave={() => onObstacleHover?.(null)}
-                          onFocus={() => onObstacleHover?.(o)}
-                          onBlur={() => onObstacleHover?.(null)}
-                          style={{
-                            fontSize: "0.8rem",
-                            lineHeight: "1.45",
-                            padding: "0.35rem 0",
-                            borderBottom: "1px solid var(--calcite-color-border-3, #f0f0f0)"
-                          }}
-                        >
-                          <span style={{ fontWeight: 600 }}>{o.title}</span>
-                          {o.description && (
-                            <span style={{ display: "block", color: "var(--calcite-color-text-2)" }}>{o.description}</span>
-                          )}
-                          {o.perspectiveNote && (
-                            <span style={{ display: "block", fontStyle: "italic", color: "var(--calcite-color-text-2)", marginTop: "0.2rem" }}>
-                              <strong>{t("analysis.perspective")}</strong> {getObstaclePerspective(o)}
-                            </span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
+                    <ObstacleList
+                      obstacles={cat.obstacles}
+                      onObstacleHover={onObstacleHover}
+                      getPerspective={getObstaclePerspective}
+                    />
                   </calcite-card>
                 ))}
               </div>

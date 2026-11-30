@@ -81,7 +81,8 @@ export function extractObstacleAttributes(featureOrAttributes, config = DEFAULT_
     attrs.Name ||
     attrs.obstacle_name ||
     attrs.label ||
-    "Obstacle";
+    // Empty: the app shows a translated placeholder ("Obstacle 1", ...) for unnamed obstacles.
+    "";
 
   // Description extraction with fallbacks
   const descField = config?.descriptionField || "description";
@@ -94,7 +95,8 @@ export function extractObstacleAttributes(featureOrAttributes, config = DEFAULT_
     attrs.details ||
     attrs.info ||
     attrs.notes ||
-    "No detailed description available.";
+    // Empty: obstacles without a description are shown without an expandable section.
+    "";
 
   // Weight / Difficulty extraction with fallbacks
   const weightField = config?.weightField || "weight";

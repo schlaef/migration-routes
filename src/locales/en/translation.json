@@ -17,7 +17,7 @@
     "countryCountUnavailable": "Unavailable",
     "corridorWidth": "Corridor Width",
     "perspectiveTab": "Refugee Perspective",
-    "categoriesTab": "Categories",
+    "categoriesTab": "Obstacles",
     "realitiesHeading": "The Realities of the Journey",
     "reflectionHeading": "Reflection Questions for Students",
     "questionNumber": "Q{{number}}:",
@@ -29,7 +29,9 @@
     "categorySummary_other": "{{count}} obstacles",
     "helpUsed": "Help used:",
     "noHelpUsed": "none",
-    "helpStage": "help stage {{stage}}"
+    "helpStage": "help stage {{stage}}",
+    "unnamedObstacle": "Obstacle {{number}}",
+    "highlightHint": "Hover to highlight the obstacle on the map"
   },
   "categoryDescriptions": {
     "sea": "Crossing the sea is dangerous and expensive. Refugees may pay smugglers large sums for places on overcrowded, unseaworthy boats and can be abandoned at sea; many drown. While some coast guards rescue people, others have intercepted or pushed them back, exposing them to further danger or detention.",
@@ -498,5 +500,16 @@
         ]
       }
     }
+  },
+  "categoryNames": {
+    "sea": "Sea",
+    "desert": "Desert",
+    "mountain": "Mountains",
+    "border": "Border",
+    "detention": "Detention and camps",
+    "exploitation": "Exploitation and smugglers",
+    "health": "Health",
+    "terrain": "Terrain",
+    "general": "Other obstacles"
   }
 }

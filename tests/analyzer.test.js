@@ -288,8 +288,8 @@ test("extractObstacleAttributes handles missing or invalid values gracefully", (
   };
   const extracted = extractObstacleAttributes(raw, DEFAULT_CONFIG);
   assert.equal(extracted.weight, 1); // Defaults to 1
-  assert.equal(extracted.title, "Obstacle"); // Default title
-  assert.equal(extracted.description, "No detailed description available.");
+  assert.equal(extracted.title, ""); // No title: the app shows a translated placeholder
+  assert.equal(extracted.description, ""); // No description: nothing to expand
 });
 
 test("bufferRouteGeometries throws error when no geometries provided", () => {
