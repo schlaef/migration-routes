@@ -2,36 +2,34 @@
   "analysis": {
     "title": "Routenanalyse und Rückmeldung",
     "subtitle": "Perspektiven auf Fluchtwege",
-    "description_one": "{{count}} Hindernis analysiert ({{distance}}-{{unit}}-Korridor)",
-    "description_other": "{{count}} Hindernisse analysiert ({{distance}}-{{unit}}-Korridor)",
+    "description_one": "{{count}} Gefahr gefunden ({{distance}}-{{unit}}-Korridor)",
+    "description_other": "{{count}} Gefahren gefunden ({{distance}}-{{unit}}-Korridor)",
     "language": "Sprache",
     "closePanel": "Fenster schließen",
     "collapsePanel": "Analysefenster einklappen",
-    "loading": "Korridor und darin liegende, nicht sichtbare Routenhindernisse werden analysiert ...",
+    "loading": "Korridor und darin liegende, nicht sichtbare Gefahren werden analysiert ...",
     "complete": "Analyse abgeschlossen",
     "riskSummary": "{{level}} — Gesamtschwierigkeit: {{weight}}",
-    "obstacles": "Hindernisse",
+    "obstacles": "Gefahren",
     "cumulativeWeight": "Gesamtschwierigkeit",
     "routeLength": "Routenlänge",
     "countriesCrossed": "Durchquerte Länder",
     "countryCountUnavailable": "Nicht verfügbar",
     "corridorWidth": "Korridorbreite",
-    "perspectiveTab": "Perspektive Geflüchteter",
-    "categoriesTab": "Hindernisse",
-    "realitiesHeading": "Die Realität des Fluchtwegs",
+    "categoriesTab": "Gefahren",
     "reflectionHeading": "Fragen zur Reflexion",
     "questionNumber": "Frage {{number}}:",
-    "noObstacles": "Im {{distance}}-{{unit}}-Korridor wurden keine Hindernisse gefunden.",
+    "noObstacles": "Im {{distance}}-{{unit}}-Korridor wurden keine Gefahren gefunden.",
     "weight": "Gewichtung: {{weight}}",
     "perspective": "Perspektive:",
     "linkToResource": "Link zur Quelle",
-    "categorySummary_one": "{{count}} Hindernis",
-    "categorySummary_other": "{{count}} Hindernisse",
+    "categorySummary_one": "{{count}} Gefahr",
+    "categorySummary_other": "{{count}} Gefahren",
     "helpUsed": "Verwendete Hilfen:",
     "noHelpUsed": "keine",
     "helpStage": "Hilfsstufe {{stage}}",
-    "unnamedObstacle": "Hindernis {{number}}",
-    "highlightHint": "Darüberfahren hebt das Hindernis auf der Karte hervor",
+    "unnamedObstacle": "Gefahr {{number}}",
+    "highlightHint": "Darüberfahren hebt die Gefahr auf der Karte hervor",
     "expandDetails": "Beschreibung anzeigen",
     "collapseDetails": "Beschreibung ausblenden"
   },
@@ -44,7 +42,7 @@
     "exploitation": "Ohne sichere und legale Wege sind Geflüchtete möglicherweise auf Schlepper oder Menschenhändler angewiesen, die hohe Zahlungen verlangen, Familien bedrohen, Dokumente einziehen oder Menschen ausbeuten und misshandeln.",
     "health": "Fehlender Zugang zu sauberem Wasser, Nahrung, Medikamenten und medizinischer Versorgung macht Krankheiten und Verletzungen gefährlicher, besonders für Kinder, ältere Menschen und chronisch Kranke.",
     "terrain": "Schwieriges Gelände, Hitze, Kälte, Flüsse und abgelegene Gebiete können Erschöpfung und Verletzungen verursachen. Geflüchteten fehlen möglicherweise Ausrüstung, Unterkunft sowie Zugang zu Rettung und medizinischer Versorgung.",
-    "general": "Dieses Hindernis kann eine Reise verzögern oder Geflüchtete zusätzlicher Gefahr, Erschöpfung und Ungewissheit aussetzen. Die Auswirkungen hängen von den Bedingungen und den verfügbaren Mitteln ab."
+    "general": "Diese Gefahr kann eine Reise verzögern oder Geflüchtete zusätzlichen Risiken, Erschöpfung und Ungewissheit aussetzen. Die Auswirkungen hängen von den Bedingungen und den verfügbaren Mitteln ab."
   },
   "drawing": {
     "instructions": "Klicke Punkte an, mit Doppelklick beendest du die Route. Du kannst die Karte beim Zeichnen weiterhin verschieben und zoomen.",
@@ -127,8 +125,8 @@
     "title": "Fluchtrouten — Pädagogischer Leitfaden",
     "perspectiveHeading": "Die Perspektive Geflüchteter einnehmen",
     "perspectiveDescription": "Diese pädagogische Simulation soll Lernenden ermöglichen, sich in die Lage von Geflüchteten und Vertriebenen zu versetzen, die vor Krieg, Gewalt, Menschenrechtsverletzungen oder den Folgen der Klimakrise im Nahen Osten, in Nordafrika, Subsahara-Afrika und Zentralasien fliehen.",
-    "invisibleHeading": "Warum sind Hindernisse auf der Karte unsichtbar?",
-    "invisibleDescription": "In der Realität verfügen Geflüchtete nicht über vollständige Informationen. Militarisierte Grenzzäune, Wärmebildkameras, gewaltsame Zurückweisungen und maritime Abfangzonen sind bewusst schwer erkennbar oder verändern sich ständig. Weil der Layer <code>route-obstacles</code> auf der Karte ausgeblendet ist, müssen Lernende Routen anhand der Geografie und eigener Annahmen planen – so wie Vertriebene auf informelle Netzwerke, mündliche Informationen oder Schleuser angewiesen sein können.",
+    "invisibleHeading": "Warum sind die Gefahren auf der Karte unsichtbar?",
+    "invisibleDescription": "In der Realität verfügen Geflüchtete nicht über vollständige Informationen. Militarisierte Grenzzäune, Wärmebildkameras, gewaltsame Zurückweisungen und maritime Abfangzonen sind bewusst schwer erkennbar oder verändern sich ständig. Weil der Layer mit den Gefahren auf der Karte ausgeblendet ist, müssen Lernende Routen anhand der Geografie und eigener Annahmen planen – so wie Vertriebene auf informelle Netzwerke, mündliche Informationen oder Schleuser angewiesen sein können.",
     "corridorsHeading": "Wichtige Fluchtrouten nach Europa",
     "centralMediterraneanTitle": "Zentrale Mittelmeerroute",
     "centralMediterraneanDescription": "Die Route führt von Libyen oder Tunesien in Richtung Lampedusa, Sizilien oder Malta. Die Internationale Organisation für Migration (IOM) dokumentiert sie als tödlichste maritime Migrationsroute der Welt. Tausende Menschen ertrinken; zudem kommt es zu Motorausfällen und Abfangaktionen der libyschen Küstenwache, die zu willkürlicher Inhaftierung führen können.",
@@ -153,8 +151,8 @@
       "critical": "Akute Gefahr"
     },
     "descriptions": {
-      "minimal": "Im Korridor wurden keine wesentlichen dokumentierten Hindernisse festgestellt. Unerwartete Kontrollpunkte oder veränderte Grenzkontrollen sind dennoch möglich.",
-      "low": "Geringe Konzentration größerer dokumentierter Hindernisse. Geflüchtete sind dennoch körperlicher Erschöpfung, unsicherem Aufenthaltsstatus und unerwarteten Grenzänderungen ausgesetzt.",
+      "minimal": "Im Korridor wurden keine wesentlichen dokumentierten Gefahren festgestellt. Unerwartete Kontrollpunkte oder veränderte Grenzkontrollen sind dennoch möglich.",
+      "low": "Geringe Konzentration größerer dokumentierter Gefahren. Geflüchtete sind dennoch körperlicher Erschöpfung, unsicherem Aufenthaltsstatus und unerwarteten Grenzänderungen ausgesetzt.",
       "moderate": "Erhebliche Barrieren wurden festgestellt. Die Route führt durch gefährliches Gelände, aktive Grenzblockaden oder riskante Transitgebiete, die gefährliche Umwege erfordern können.",
       "high": "Schwere Gefahren sind vorhanden. Mehrere lebensbedrohliche Risiken wie offene See, militarisierte Grenzen oder Wüstenkorridore stehen mit dokumentierten humanitären Krisen und Menschenrechtsverletzungen in Verbindung.",
       "critical": "Extreme, mehrstufige Gefahr. Der Korridor führt über einige der gefährlichsten Kontroll- und Übergangspunkte auf Fluchtrouten nach Europa. Es besteht ein sehr hohes Risiko für Tod, Gewalt oder langfristige Inhaftierung."
@@ -187,7 +185,7 @@
     "1": "Warum könnte sich eine Familie auf der Flucht vor einem Konflikt gezwungen sehen, diesen gefährlichen Weg zu nehmen?",
     "2": "Wie beeinflusst das Fehlen sicherer und legaler Asylwege die Entscheidungen von Geflüchteten?",
     "3": "Wohin könnten Fluchtrouten führen, wenn eine Grenze oder ein Seeweg stark blockiert ist?",
-    "4": "Welche psychischen und körperlichen Folgen hätte es für Erwachsene oder Kinder, diesen Hindernissen zu begegnen?"
+    "4": "Welche psychischen und körperlichen Folgen hätte es für Erwachsene oder Kinder, diesen Gefahren ausgesetzt zu sein?"
   },
   "units": {
     "kilometers": "Kilometer",
@@ -346,10 +344,10 @@
   },
   "header": {
     "title": "Fluchtrouten-Analyse",
-    "subtitle": "Die unsichtbaren Hindernisse auf dem Weg nach Europa",
+    "subtitle": "Die unsichtbaren Gefahren auf dem Weg nach Europa",
     "analyze": "Route analysieren",
     "analyzing": "Wird analysiert ...",
-    "analyzeTooltip": "Den Korridor der Route auf Hindernisse prüfen",
+    "analyzeTooltip": "Den Korridor der Route auf Gefahren prüfen",
     "analyzeDisabledTooltip": "Zeichne zuerst eine Route auf der Karte",
     "clear": "Löschen",
     "clearTooltip": "Alle Routen und die Analyse löschen",
@@ -365,7 +363,7 @@
     "notReady": "Die Karte ist noch nicht bereit. Warte einen Moment und versuche es erneut.",
     "noRoute": "Zeichne zuerst mindestens eine Route auf der Karte.",
     "bufferFailed": "Der Korridor der Route konnte nicht berechnet werden ({{detail}}).",
-    "queryFailed": "Der Hindernis-Layer konnte nicht abgefragt werden ({{detail}}).",
+    "queryFailed": "Der Layer mit den Gefahren konnte nicht abgefragt werden ({{detail}}).",
     "analysisFailed": "Die Route konnte nicht analysiert werden."
   },
   "phone": {
@@ -424,7 +422,7 @@
     "videosHeading": "Eingebundene Videos",
     "videosText": "Die Videos werden von YouTube eingebunden, nicht kopiert. Sie sind nicht Teil des frei lizenzierten Materials; es gelten die Bedingungen der jeweiligen Rechteinhaber:innen und von YouTube.",
     "dataHeading": "Karten und Geodaten",
-    "dataText": "Die Karte und die Hindernisse beruhen auf Daten Dritter. Es gelten die Bedingungen der jeweiligen Quelle.",
+    "dataText": "Die Karte und die Gefahren beruhen auf Daten Dritter. Es gelten die Bedingungen der jeweiligen Quelle.",
     "softwareHeading": "Software",
     "imprintHeading": "Impressum",
     "licences": {
@@ -435,7 +433,7 @@
       "embedded": "eingebettet, Bedingungen der Rechteinhaber:innen und von YouTube"
     },
     "changes": {
-      "obstacles": "Auszug, als Hindernisse übernommen",
+      "obstacles": "Auszug, als Gefahren übernommen",
       "iom": "zusammengeführt und vereinfacht",
       "bvmn": "zu Zonen pro Grenze zusammengefasst, ohne Personendaten"
     },
@@ -512,7 +510,7 @@
     "exploitation": "Ausbeutung und Schlepper",
     "health": "Gesundheit",
     "terrain": "Gelände",
-    "general": "Weitere Hindernisse"
+    "general": "Weitere Gefahren"
   },
   "steps": {
     "label": "Arbeitsschritte",
@@ -526,11 +524,18 @@
     },
     "analyze": {
       "title": "Analysieren",
-      "hint": "Klicke oben auf «Route analysieren». Die App prüft, welche Hindernisse entlang deiner Route liegen."
+      "hint": "Klicke oben auf «Route analysieren». Die App prüft, welche Gefahren entlang deiner Route liegen."
     },
     "evaluate": {
       "title": "Auswerten",
       "hint": "Lies die Ergebnisse in den Tabs unten, beantworte die Fragen zur Reflexion und vergleiche deine Route mit Film und Literatur."
     }
+  },
+  "reflection": {
+    "tab": "Reflexion",
+    "routeQuestion": "Deine Route führte durch diese Gefahren: {{dangers}}. Welche davon hättest du vor dem Zeichnen am stärksten unterschätzt, und warum?",
+    "noDangerQuestion": "Deine Route hat keine der hier erfassten Gefahren berührt. Welche Gefahren könnten auf diesem Weg trotzdem lauern, die keine Karte zeigt?",
+    "worksQuestion": "Vergleiche deine Route mit der von Seydou (Io Capitano) oder Enaiatollah (Nel mare ci sono i coccodrilli): Wo hast du dich anders entschieden, und warum?",
+    "phoneQuestion": "Wofür hättest du unterwegs ein Handy gebraucht? Hat sich deine Sicht auf den Satz «Wer ein Handy hat, kann nicht arm sein» verändert?"
   }
 }

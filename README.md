@@ -53,16 +53,19 @@ The report records which help stage was used, so teachers can take it into accou
 - **Corridor info:** the chip on the map shows the full corridor width (default 60 km); its tooltip explains that
   the buffer of 30 km applies on each side of the route.
 - **Analysis panel** built with Esri Calcite components, with the key figures (countries crossed, route length,
-  number of obstacles) side by side and three tabs:
-  - **Refugee perspective:** narratives about the realities of the journey and reflection questions.
-  - **Obstacles** (per category, category names translated): what each danger means for people on the move, a note on **the phone as a resource**
-    (where it helps and where it fails, addressing the prejudice "they all have a phone"), **images** and **videos**
-    (videos load from YouTube only after a click, via `youtube-nocookie.com`, with a content warning), and a
-    compact list of the obstacles found in the corridor: names only, expandable (arrow) where a description
-    exists; hovering over one highlights it on the map, and the row is tinted in the same yellow as the map highlight with a map pin icon.
+  number of dangers) side by side and three tabs in the order *concrete → transfer → reflection*:
+  - **Dangers** (opened first, per category, category names translated): what each danger means for people on
+    the move, the reality behind it, a note on **the phone as a resource** (where it helps and where it fails,
+    addressing the prejudice "they all have a phone"), **images** and **videos** (videos load from YouTube only
+    after a click, via `youtube-nocookie.com`, with a content warning), and a compact list of the dangers found in
+    the corridor: names only, expandable (chevron) where a description exists; hovering over one highlights it on
+    the map, and the row is tinted in the same yellow as the map highlight with a map pin icon.
   - **Film & literature:** shows the route of *Io Capitano* (Matteo Garrone, 2023) or *Nel mare ci sono i
     coccodrilli* (Fabio Geda, 2010) on the map with numbered stations, compares its dangers with the student's
     route and asks questions about the work. Each work has a trailer with a guiding question (click to load).
+  - **Reflection:** questions about the student's own route first (which of the dangers on the route they would
+    have underestimated, how they decided compared with the characters, what the phone would have been needed
+    for), then general questions.
 - **Four languages:** German, French, Italian and English (language menu in the analysis panel). Switching
   the language updates all controls, including the ArcGIS map components.
 

@@ -11,6 +11,7 @@ import {
   evaluateJourneyRisk,
   getCategoryDescriptionKey,
   generateRefugeePerspectiveFeedback,
+  getNarrativeKey,
   summarizeRouteAnalysis
 } from "../src/analyzer.js";
 import { DEFAULT_CONFIG } from "../src/config.js";
@@ -316,3 +317,31 @@ test("bufferRouteGeometries falls back to planar buffer if geodesicBuffer fails"
   assert.equal(res.type, "polygon");
 });
 
+
+test("German category names trigger their narratives (backlog C1)", () => {
+  const feedback = generateRefugeePerspectiveFeedback([
+    { category: "Meer" },
+    { category: "Gebirge" },
+    { category: "Grenze" },
+    { category: "Haft" }
+  ]);
+  assert.deepEqual(
+    [...feedback.narrativeKeys].sort(),
+    ["narratives.border", "narratives.detention", "narratives.maritime", "narratives.terrain"]
+  );
+  const sea = feedback.categories.find((c) => c.descriptionKey === "categoryDescriptions.sea");
+  assert.equal(sea.narrativeKey, "narratives.maritime");
+});
+
+test("category values naming the same danger are grouped together", () => {
+  const feedback = generateRefugeePerspectiveFeedback([
+    { title: "A", category: "Desert" },
+    { title: "B", category: "Wüste" },
+    { title: "C", category: "Meer" }
+  ]);
+  assert.equal(feedback.categories.length, 2);
+  const desert = feedback.categories.find((c) => c.descriptionKey === "categoryDescriptions.desert");
+  assert.equal(desert.count, 2);
+  assert.deepEqual(desert.obstacles.map((o) => o.title), ["A", "B"]);
+  assert.equal(getNarrativeKey("categoryDescriptions.health"), null);
+});

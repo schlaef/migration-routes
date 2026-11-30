@@ -343,61 +343,58 @@ export function getCategoryDescriptionKey(category = "") {
  * Generates educational perspective reflection prompts based on the specific obstacles encountered.
  * Encourages students to take the perspective of refugees and reflect on the reality of forced displacement.
  */
+// Narrative text (narratives.*) that describes the reality behind a danger category.
+const NARRATIVE_BY_CATEGORY = {
+  sea: "maritime",
+  border: "border",
+  desert: "terrain",
+  mountain: "terrain",
+  terrain: "terrain",
+  detention: "detention",
+  exploitation: "detention"
+};
+
+const NARRATIVE_FALLBACK_TEXT = {
+  maritime: "Maritime Crossing Reality: Sea crossings involve unseaworthy vessels, no life vests, hypothermia, and fear of capsizing in darkness. Refugees often pay their life savings for a spot on a dinghy without knowing if rescue ships are allowed to dock.",
+  border: "Border Wall & Pushback Reality: Militarized border fences with razor wire, thermal cameras, and armed patrols mean refugees must repeatedly attempt crossings ('The Game'), facing violent pushbacks, confiscated phones, and physical injuries.",
+  terrain: "Harsh Environmental Reality: Crossing freezing mountain passes or blistering deserts on foot without adequate shoes, water, or shelter leads to frostbite, trench foot, severe dehydration, and exhaustion.",
+  detention: "Human Rights & Vulnerability Reality: Without safe, legal escape routes, refugees are vulnerable to human trafficking, arbitrary detention in squalid camps, and extortion by organized criminal networks.",
+  general: "Every journey across borders without legal documentation carries psychological stress, fear of apprehension, separation from family members, and reliance on unpredictable conditions."
+};
+
+/**
+ * Narrative key (e.g. "narratives.maritime") for a category description key
+ * (e.g. "categoryDescriptions.sea"), or null if the category has no narrative.
+ */
+export function getNarrativeKey(descriptionKey = "") {
+  const slug = String(descriptionKey).replace("categoryDescriptions.", "");
+  return NARRATIVE_BY_CATEGORY[slug] ? `narratives.${NARRATIVE_BY_CATEGORY[slug]}` : null;
+}
+
 export function generateRefugeePerspectiveFeedback(intersectedObstacles, totalWeight, config = DEFAULT_CONFIG) {
-  // Group obstacles by category
+  // Group obstacles by danger category. Values that name the same category (e.g. "Desert" and
+  // "Wüste") share one group, since the app shows translated category names.
   const categories = {};
   for (const obs of intersectedObstacles) {
     const cat = obs.category || "Transit Difficulty";
-    if (!categories[cat]) {
-      categories[cat] = {
+    const descriptionKey = getCategoryDescriptionKey(cat);
+    if (!categories[descriptionKey]) {
+      categories[descriptionKey] = {
         name: cat,
         count: 0,
-        descriptionKey: getCategoryDescriptionKey(cat),
+        descriptionKey,
+        narrativeKey: getNarrativeKey(descriptionKey),
         obstacles: []
       };
     }
-    categories[cat].count += 1;
-    categories[cat].obstacles.push(obs);
+    categories[descriptionKey].count += 1;
+    categories[descriptionKey].obstacles.push(obs);
   }
 
-  // Identify specific hazard types for tailored reflection narratives
-  const hasMaritime = Object.keys(categories).some((k) =>
-    k.toLowerCase().includes("maritime") || k.toLowerCase().includes("sea") || k.toLowerCase().includes("water")
-  );
-  const hasBorder = Object.keys(categories).some((k) =>
-    k.toLowerCase().includes("border") || k.toLowerCase().includes("fence") || k.toLowerCase().includes("enforce")
-  );
-  const hasDetention = Object.keys(categories).some((k) =>
-    k.toLowerCase().includes("detention") || k.toLowerCase().includes("camp") || k.toLowerCase().includes("smuggler")
-  );
-  const hasTerrain = Object.keys(categories).some((k) =>
-    k.toLowerCase().includes("terrain") || k.toLowerCase().includes("mountain") || k.toLowerCase().includes("desert")
-  );
-
-  const narratives = [];
-  const narrativeKeys = [];
-
-  if (hasMaritime) {
-    narrativeKeys.push("narratives.maritime");
-    narratives.push("Maritime Crossing Reality: Sea crossings involve unseaworthy vessels, no life vests, hypothermia, and fear of capsizing in darkness. Refugees often pay their life savings for a spot on a dinghy without knowing if rescue ships are allowed to dock.");
-  }
-  if (hasBorder) {
-    narrativeKeys.push("narratives.border");
-    narratives.push("Border Wall & Pushback Reality: Militarized border fences with razor wire, thermal cameras, and armed patrols mean refugees must repeatedly attempt crossings ('The Game'), facing violent pushbacks, confiscated phones, and physical injuries.");
-  }
-  if (hasTerrain) {
-    narrativeKeys.push("narratives.terrain");
-    narratives.push("Harsh Environmental Reality: Crossing freezing mountain passes or blistering deserts on foot without adequate shoes, water, or shelter leads to frostbite, trench foot, severe dehydration, and exhaustion.");
-  }
-  if (hasDetention) {
-    narrativeKeys.push("narratives.detention");
-    narratives.push("Human Rights & Vulnerability Reality: Without safe, legal escape routes, refugees are vulnerable to human trafficking, arbitrary detention in squalid camps, and extortion by organized criminal networks.");
-  }
-
-  if (narrativeKeys.length === 0) {
-    narrativeKeys.push("narratives.general");
-    narratives.push("Every journey across borders without legal documentation carries psychological stress, fear of apprehension, separation from family members, and reliance on unpredictable conditions.");
-  }
+  // Narratives follow the recognised categories (German and English names alike).
+  const narrativeKeys = [...new Set(Object.values(categories).map((c) => c.narrativeKey).filter(Boolean))];
+  if (narrativeKeys.length === 0) narrativeKeys.push("narratives.general");
+  const narratives = narrativeKeys.map((key) => NARRATIVE_FALLBACK_TEXT[key.replace("narratives.", "")]);
 
   const reflectionQuestions = [
     "Why might a family fleeing conflict feel they have no choice but to take this dangerous route?",
