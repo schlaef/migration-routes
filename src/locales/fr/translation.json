@@ -17,7 +17,7 @@
     "countryCountUnavailable": "Non disponible",
     "corridorWidth": "Largeur du corridor",
     "perspectiveTab": "Point de vue des personnes réfugiées",
-    "categoriesTab": "Catégories",
+    "categoriesTab": "Obstacles",
     "realitiesHeading": "La réalité du voyage",
     "reflectionHeading": "Questions de réflexion",
     "questionNumber": "Question {{number}} :",
@@ -29,7 +29,9 @@
     "categorySummary_other": "{{count}} obstacles",
     "helpUsed": "Aides utilisées :",
     "noHelpUsed": "aucune",
-    "helpStage": "niveau d'aide {{stage}}"
+    "helpStage": "niveau d'aide {{stage}}",
+    "unnamedObstacle": "Obstacle {{number}}",
+    "highlightHint": "Survoler pour mettre l'obstacle en évidence sur la carte"
   },
   "categoryDescriptions": {
     "sea": "Traverser la mer est dangereux et coûteux. Les personnes réfugiées paient parfois de grosses sommes à des passeurs pour une place sur des embarcations surchargées et en mauvais état, et peuvent être abandonnées en mer ; beaucoup se noient. Certains garde-côtes portent secours, d'autres interceptent ou refoulent les embarcations, exposant les personnes à d'autres dangers ou à la détention.",
@@ -498,5 +500,16 @@
         ]
       }
     }
+  },
+  "categoryNames": {
+    "sea": "Mer",
+    "desert": "Désert",
+    "mountain": "Montagne",
+    "border": "Frontière",
+    "detention": "Détention et camps",
+    "exploitation": "Exploitation et passeurs",
+    "health": "Santé",
+    "terrain": "Terrain",
+    "general": "Autres obstacles"
   }
 }

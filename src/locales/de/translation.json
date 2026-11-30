@@ -17,7 +17,7 @@
     "countryCountUnavailable": "Nicht verfügbar",
     "corridorWidth": "Korridorbreite",
     "perspectiveTab": "Perspektive Geflüchteter",
-    "categoriesTab": "Kategorien",
+    "categoriesTab": "Hindernisse",
     "realitiesHeading": "Die Realität des Fluchtwegs",
     "reflectionHeading": "Fragen zur Reflexion",
     "questionNumber": "Frage {{number}}:",
@@ -29,7 +29,9 @@
     "categorySummary_other": "{{count}} Hindernisse",
     "helpUsed": "Verwendete Hilfen:",
     "noHelpUsed": "keine",
-    "helpStage": "Hilfsstufe {{stage}}"
+    "helpStage": "Hilfsstufe {{stage}}",
+    "unnamedObstacle": "Hindernis {{number}}",
+    "highlightHint": "Darüberfahren hebt das Hindernis auf der Karte hervor"
   },
   "categoryDescriptions": {
     "sea": "Eine Meeresüberquerung ist gefährlich und teuer. Geflüchtete zahlen Schleppern oft hohe Summen für Plätze auf überfüllten, seeuntüchtigen Booten und werden manchmal auf See zurückgelassen; viele ertrinken. Während manche Küstenwachen Menschen retten, haben andere sie abgefangen oder zurückgedrängt und damit weiterer Gefahr oder Haft ausgesetzt.",
@@ -498,5 +500,16 @@
         ]
       }
     }
+  },
+  "categoryNames": {
+    "sea": "Meer",
+    "desert": "Wüste",
+    "mountain": "Gebirge",
+    "border": "Grenze",
+    "detention": "Haft und Lager",
+    "exploitation": "Ausbeutung und Schlepper",
+    "health": "Gesundheit",
+    "terrain": "Gelände",
+    "general": "Weitere Hindernisse"
   }
 }

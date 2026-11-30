@@ -17,7 +17,7 @@
     "countryCountUnavailable": "Non disponibile",
     "corridorWidth": "Larghezza del corridoio",
     "perspectiveTab": "Prospettiva dei rifugiati",
-    "categoriesTab": "Categorie",
+    "categoriesTab": "Ostacoli",
     "realitiesHeading": "La realtà del viaggio",
     "reflectionHeading": "Domande di riflessione",
     "questionNumber": "Domanda {{number}}:",
@@ -29,7 +29,9 @@
     "categorySummary_other": "{{count}} ostacoli",
     "helpUsed": "Aiuti utilizzati:",
     "noHelpUsed": "nessuno",
-    "helpStage": "livello di aiuto {{stage}}"
+    "helpStage": "livello di aiuto {{stage}}",
+    "unnamedObstacle": "Ostacolo {{number}}",
+    "highlightHint": "Passa sopra per evidenziare l'ostacolo sulla mappa"
   },
   "categoryDescriptions": {
     "sea": "Attraversare il mare è pericoloso e costoso. I rifugiati possono pagare ai trafficanti somme elevate per un posto su imbarcazioni sovraffollate e inadatte alla navigazione e possono essere abbandonati in mare; molti annegano. Alcune guardie costiere salvano le persone, altre le hanno intercettate o respinte, esponendole a ulteriori pericoli o alla detenzione.",
@@ -498,5 +500,16 @@
         ]
       }
     }
+  },
+  "categoryNames": {
+    "sea": "Mare",
+    "desert": "Deserto",
+    "mountain": "Montagna",
+    "border": "Confine",
+    "detention": "Detenzione e campi",
+    "exploitation": "Sfruttamento e trafficanti",
+    "health": "Salute",
+    "terrain": "Terreno",
+    "general": "Altri ostacoli"
   }
 }

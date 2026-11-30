@@ -50,10 +50,11 @@ The report records which help stage was used, so teachers can take it into accou
     (central, eastern, western Mediterranean) is pre-selected from the starting point.
 - **Analysis panel** with route length, number of obstacles and countries crossed, and three tabs:
   - **Refugee perspective:** narratives about the realities of the journey and reflection questions.
-  - **Categories:** what each danger means for people on the move, a note on **the phone as a resource**
+  - **Obstacles** (per category, category names translated): what each danger means for people on the move, a note on **the phone as a resource**
     (where it helps and where it fails, addressing the prejudice "they all have a phone"), **images** and **videos**
-    (videos load from YouTube only after a click, via `youtube-nocookie.com`, with a content warning), and the
-    obstacles found in the corridor with their description; hovering over one highlights it on the map.
+    (videos load from YouTube only after a click, via `youtube-nocookie.com`, with a content warning), and a
+    compact list of the obstacles found in the corridor: names only, expandable (arrow) where a description
+    exists; hovering over one highlights it on the map (pointer cursor).
   - **Film & literature:** shows the route of *Io Capitano* (Matteo Garrone, 2023) or *Nel mare ci sono i
     coccodrilli* (Fabio Geda, 2010) on the map with numbered stations, compares its dangers with the student's
     route and asks questions about the work. Each work has a trailer with a guiding question (click to load).
@@ -261,6 +262,7 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. After a 
 │       ├── AnalysisPanel.jsx    # Side panel with metrics and tabs
 │       ├── RouteHelp.jsx        # Starting point and help stages
 │       ├── CategoryVideo.jsx    # Click-to-load video with content warning
+│       ├── ObstacleList.jsx     # Compact, expandable obstacle list with map highlight on hover
 │       ├── WorkRoutes.jsx       # "Film & literature" tab
 │       └── GuideModal.jsx       # Educational guide
 └── tests/                       # Node test runner (npm test)

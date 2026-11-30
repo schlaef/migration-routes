@@ -22,3 +22,11 @@ test("categories from the obstacle layer map onto a phone note", () => {
     assert.ok(CATEGORIES.includes(key), `${name} -> ${key}`);
   }
 });
+
+test("every category has a translated name in all languages", () => {
+  for (const lang of ["en", "de", "it", "fr"]) {
+    const locale = JSON.parse(readFileSync(new URL(`../src/locales/${lang}/translation.json`, import.meta.url), "utf8"));
+    for (const category of CATEGORIES) assert.ok(locale.categoryNames[category], `${lang}: categoryNames.${category}`);
+    assert.ok(locale.analysis.highlightHint && locale.analysis.unnamedObstacle.includes("{{number}}"), `${lang}: list texts`);
+  }
+});
