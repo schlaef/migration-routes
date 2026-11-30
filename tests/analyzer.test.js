@@ -11,6 +11,8 @@ import {
   evaluateJourneyRisk,
   getCategoryDescriptionKey,
   generateRefugeePerspectiveFeedback,
+  getNarrativeKey,
+  getLocalizedDescription,
   summarizeRouteAnalysis
 } from "../src/analyzer.js";
 import { DEFAULT_CONFIG } from "../src/config.js";
@@ -316,3 +318,54 @@ test("bufferRouteGeometries falls back to planar buffer if geodesicBuffer fails"
   assert.equal(res.type, "polygon");
 });
 
+
+test("German category names trigger their narratives (backlog C1)", () => {
+  const feedback = generateRefugeePerspectiveFeedback([
+    { category: "Meer" },
+    { category: "Gebirge" },
+    { category: "Grenze" },
+    { category: "Haft" }
+  ]);
+  assert.deepEqual(
+    [...feedback.narrativeKeys].sort(),
+    ["narratives.border", "narratives.detention", "narratives.maritime", "narratives.terrain"]
+  );
+  const sea = feedback.categories.find((c) => c.descriptionKey === "categoryDescriptions.sea");
+  assert.equal(sea.narrativeKey, "narratives.maritime");
+});
+
+test("category values naming the same danger are grouped together", () => {
+  const feedback = generateRefugeePerspectiveFeedback([
+    { title: "A", category: "Desert" },
+    { title: "B", category: "Wüste" },
+    { title: "C", category: "Meer" }
+  ]);
+  assert.equal(feedback.categories.length, 2);
+  const desert = feedback.categories.find((c) => c.descriptionKey === "categoryDescriptions.desert");
+  assert.equal(desert.count, 2);
+  assert.deepEqual(desert.obstacles.map((o) => o.title), ["A", "B"]);
+  assert.equal(getNarrativeKey("categoryDescriptions.health"), null);
+});
+
+test("descriptions per language are read from Description_<language> fields", () => {
+  const obstacle = extractObstacleAttributes(
+    { attributes: { Name: "Alps", Description: "Allgemein", Description_fr: "Les Alpes", Description_de: "Die Alpen" } },
+    DEFAULT_CONFIG
+  );
+  assert.deepEqual(obstacle.descriptions, { de: "Die Alpen", fr: "Les Alpes" });
+  assert.equal(getLocalizedDescription(obstacle, "fr"), "Les Alpes");
+  assert.equal(getLocalizedDescription(obstacle, "de-CH"), "Die Alpen");
+  assert.equal(getLocalizedDescription(obstacle, "it"), "Allgemein", "falls back to the general description");
+  assert.equal(getLocalizedDescription({ description: "" }, "en"), "");
+});
+
+test("descriptions per language are read from desc_<language> fields, German from Description", () => {
+  const obstacle = extractObstacleAttributes(
+    { attributes: { Name: "Alps", Description: "Die Alpen", desc_fr: "Les Alpes", desc_it: "Le Alpi", desc_en: "The Alps" } },
+    DEFAULT_CONFIG
+  );
+  assert.equal(getLocalizedDescription(obstacle, "de"), "Die Alpen");
+  assert.equal(getLocalizedDescription(obstacle, "fr"), "Les Alpes");
+  assert.equal(getLocalizedDescription(obstacle, "it"), "Le Alpi");
+  assert.equal(getLocalizedDescription(obstacle, "en"), "The Alps");
+});

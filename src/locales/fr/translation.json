@@ -2,36 +2,34 @@
   "analysis": {
     "title": "Analyse de l'itinéraire et retour",
     "subtitle": "Regards sur les routes de l'exil",
-    "description_one": "{{count}} obstacle analysé (corridor de {{distance}} {{unit}})",
-    "description_other": "{{count}} obstacles analysés (corridor de {{distance}} {{unit}})",
+    "description_one": "{{count}} danger trouvé (corridor de {{distance}} {{unit}})",
+    "description_other": "{{count}} dangers trouvés (corridor de {{distance}} {{unit}})",
     "language": "Langue",
     "closePanel": "Fermer le panneau",
     "collapsePanel": "Réduire le panneau d'analyse",
-    "loading": "Analyse du corridor et des obstacles invisibles le long de l'itinéraire en cours...",
+    "loading": "Analyse du corridor et des dangers invisibles le long de l'itinéraire en cours...",
     "complete": "Analyse terminée",
     "riskSummary": "{{level}} — Difficulté totale : {{weight}}",
-    "obstacles": "Obstacles",
+    "obstacles": "Dangers",
     "cumulativeWeight": "Difficulté totale",
     "routeLength": "Longueur de l'itinéraire",
     "countriesCrossed": "Pays traversés",
     "countryCountUnavailable": "Non disponible",
     "corridorWidth": "Largeur du corridor",
-    "perspectiveTab": "Point de vue des personnes réfugiées",
-    "categoriesTab": "Obstacles",
-    "realitiesHeading": "La réalité du voyage",
+    "categoriesTab": "Dangers",
     "reflectionHeading": "Questions de réflexion",
     "questionNumber": "Question {{number}} :",
-    "noObstacles": "Aucun obstacle trouvé dans le corridor de {{distance}} {{unit}}.",
+    "noObstacles": "Aucun danger trouvé dans le corridor de {{distance}} {{unit}}.",
     "weight": "Poids : {{weight}}",
     "perspective": "Point de vue :",
     "linkToResource": "Lien vers la source",
-    "categorySummary_one": "{{count}} obstacle",
-    "categorySummary_other": "{{count}} obstacles",
+    "categorySummary_one": "{{count}} danger",
+    "categorySummary_other": "{{count}} dangers",
     "helpUsed": "Aides utilisées :",
     "noHelpUsed": "aucune",
     "helpStage": "niveau d'aide {{stage}}",
-    "unnamedObstacle": "Obstacle {{number}}",
-    "highlightHint": "Survoler pour mettre l'obstacle en évidence sur la carte",
+    "unnamedObstacle": "Danger {{number}}",
+    "highlightHint": "Survoler pour mettre le danger en évidence sur la carte",
     "expandDetails": "Afficher la description",
     "collapseDetails": "Masquer la description"
   },
@@ -44,7 +42,7 @@
     "exploitation": "Faute de voies sûres et légales, les personnes réfugiées dépendent parfois de passeurs ou de trafiquants qui exigent des paiements élevés, menacent les familles, confisquent les papiers ou leur font subir abus et exploitation.",
     "health": "Un accès limité à l'eau potable, à la nourriture, aux médicaments et aux soins rend les maladies et les blessures plus dangereuses, en particulier pour les enfants, les personnes âgées et celles atteintes de maladies chroniques.",
     "terrain": "Un terrain difficile et l'exposition à la chaleur, au froid, aux rivières ou à des zones isolées peuvent provoquer épuisement et blessures. Les personnes réfugiées ont souvent peu d'équipement, peu d'abris et un accès limité aux secours et aux soins.",
-    "general": "Cet obstacle peut retarder le voyage ou exposer les personnes réfugiées à des dangers supplémentaires, à l'épuisement et à l'incertitude. Ses effets dépendent des conditions et des ressources de celles et ceux qui le franchissent."
+    "general": "Ce danger peut retarder le voyage ou exposer les personnes réfugiées à des risques supplémentaires, à l'épuisement et à l'incertitude. Ses effets dépendent des conditions et des ressources de celles et ceux qui le franchissent."
   },
   "drawing": {
     "instructions": "Clique pour ajouter des points, double-clique pour terminer. Tu peux toujours déplacer la carte et zoomer pendant le dessin.",
@@ -121,14 +119,14 @@
   },
   "guide": {
     "purposeTitle": "Objectif pédagogique",
-    "purpose": "Les personnes qui fuient les persécutions et la guerre ne disposent pas des mêmes informations que les autres : clôtures frontalières militarisées, refoulements, dangers en mer et camps de détention ne figurent pas clairement sur les cartes ordinaires. En simulant des itinéraires face à des obstacles invisibles, les élèves font l'expérience de l'incertitude pesante que vivent les personnes déplacées."
+    "purpose": "Les personnes qui fuient les persécutions et la guerre ne disposent pas des mêmes informations que les autres : clôtures frontalières militarisées, refoulements, dangers en mer et camps de détention ne figurent pas clairement sur les cartes ordinaires. En simulant des itinéraires face à des dangers invisibles, les élèves font l'expérience de l'incertitude pesante que vivent les personnes déplacées."
   },
   "guideModal": {
     "title": "Routes migratoires des personnes réfugiées — Guide pédagogique",
     "perspectiveHeading": "Adopter le point de vue des personnes réfugiées",
     "perspectiveDescription": "Cette simulation pédagogique permet aux élèves de se mettre à la place de personnes réfugiées et déplacées qui fuient la guerre, la violence, les violations des droits humains ou des catastrophes climatiques au Moyen-Orient, en Afrique du Nord, en Afrique subsaharienne et en Asie centrale.",
-    "invisibleHeading": "Pourquoi les obstacles sont-ils invisibles sur la carte ?",
-    "invisibleDescription": "Dans la réalité, les personnes réfugiées ne disposent pas d'informations complètes. Les clôtures frontalières militarisées, les caméras thermiques, les zones de refoulement violent et les zones d'interception en mer sont volontairement dissimulées ou changent sans cesse. En gardant la couche <code>route-obstacles</code> masquée, l'application oblige les élèves à tracer leurs itinéraires à partir de la géographie et de suppositions, tout comme les personnes déplacées doivent se fier à des réseaux informels, au bouche-à-oreille ou à des passeurs.",
+    "invisibleHeading": "Pourquoi les dangers sont-ils invisibles sur la carte ?",
+    "invisibleDescription": "Dans la réalité, les personnes réfugiées ne disposent pas d'informations complètes. Les clôtures frontalières militarisées, les caméras thermiques, les zones de refoulement violent et les zones d'interception en mer sont volontairement dissimulées ou changent sans cesse. En gardant la couche des dangers masquée, l'application oblige les élèves à tracer leurs itinéraires à partir de la géographie et de suppositions, tout comme les personnes déplacées doivent se fier à des réseaux informels, au bouche-à-oreille ou à des passeurs.",
     "corridorsHeading": "Principaux corridors migratoires vers l'Europe",
     "centralMediterraneanTitle": "Route de la Méditerranée centrale",
     "centralMediterraneanDescription": "Part de Libye ou de Tunisie vers Lampedusa, la Sicile ou Malte. Selon l'OIM, c'est le corridor migratoire maritime le plus meurtrier au monde, avec des milliers de noyades, de pannes de moteur et d'interceptions par les garde-côtes libyens menant à des détentions arbitraires.",
@@ -153,9 +151,9 @@
       "critical": "Danger critique"
     },
     "descriptions": {
-      "minimal": "Aucun obstacle documenté important n'a été trouvé dans le corridor de l'itinéraire. Des points de contrôle imprévus ou des contrôles frontaliers changeants restent toutefois possibles.",
-      "low": "Concentration relativement faible d'obstacles majeurs documentés, même si les personnes réfugiées font toujours face à l'épuisement physique, à un statut juridique précaire et à des changements imprévus aux frontières.",
-      "moderate": "Obstacles importants. Les voyages le long de ce corridor impliquent des terrains dangereux, des interceptions actives aux frontières ou des conditions de transit risquées qui imposent des détours dangereux.",
+      "minimal": "Aucun danger documenté important n'a été trouvé dans le corridor de l'itinéraire. Des points de contrôle imprévus ou des contrôles frontaliers changeants restent toutefois possibles.",
+      "low": "Concentration relativement faible de dangers majeurs documentés, même si les personnes réfugiées font toujours face à l'épuisement physique, à un statut juridique précaire et à des changements imprévus aux frontières.",
+      "moderate": "Dangers importants. Les voyages le long de ce corridor impliquent des terrains dangereux, des interceptions actives aux frontières ou des conditions de transit risquées qui imposent des détours dangereux.",
       "high": "Dangers graves. Plusieurs risques mortels (haute mer, frontières militarisées ou corridors désertiques), avec des crises humanitaires et des violations des droits humains documentées.",
       "critical": "Danger extrême à plusieurs niveaux. Ce corridor traverse plusieurs des points de contrôle et des passages les plus meurtriers des routes migratoires vers l'Europe, avec des risques très élevés de mort, de violence ou de détention prolongée."
     }
@@ -187,7 +185,7 @@
     "1": "Pourquoi une famille qui fuit un conflit pourrait-elle avoir le sentiment de ne pas avoir d'autre choix que de prendre cette route dangereuse ?",
     "2": "Comment l'absence de voies d'asile sûres et légales influence-t-elle les décisions que les personnes réfugiées doivent prendre ?",
     "3": "Si une frontière ou un corridor maritime est fortement bloqué, vers où penses-tu que les flux de personnes réfugiées se déplacent ?",
-    "4": "Quelles conséquences psychologiques et physiques ces obstacles auraient-ils sur une personne ou un enfant ?"
+    "4": "Quelles conséquences psychologiques et physiques le fait d'être exposé à ces dangers aurait-il sur une personne ou un enfant ?"
   },
   "units": {
     "kilometers": "kilomètres",
@@ -346,10 +344,10 @@
   },
   "header": {
     "title": "Analyse des routes migratoires",
-    "subtitle": "Les obstacles invisibles sur la route de l'Europe",
+    "subtitle": "Les dangers invisibles sur la route de l'Europe",
     "analyze": "Analyser l'itinéraire",
     "analyzing": "Analyse en cours...",
-    "analyzeTooltip": "Rechercher les obstacles dans le corridor de l'itinéraire",
+    "analyzeTooltip": "Rechercher les dangers dans le corridor de l'itinéraire",
     "analyzeDisabledTooltip": "Dessine d'abord un itinéraire sur la carte",
     "clear": "Effacer",
     "clearTooltip": "Supprimer tous les itinéraires et l'analyse",
@@ -365,7 +363,7 @@
     "notReady": "La carte n'est pas encore prête. Attends un instant et réessaie.",
     "noRoute": "Dessine d'abord au moins un itinéraire sur la carte.",
     "bufferFailed": "Le corridor de l'itinéraire n'a pas pu être calculé ({{detail}}).",
-    "queryFailed": "La couche des obstacles n'a pas pu être interrogée ({{detail}}).",
+    "queryFailed": "La couche des dangers n'a pas pu être interrogée ({{detail}}).",
     "analysisFailed": "L'itinéraire n'a pas pu être analysé."
   },
   "phone": {
@@ -424,7 +422,7 @@
     "videosHeading": "Vidéos intégrées",
     "videosText": "Les vidéos sont intégrées depuis YouTube, pas copiées. Elles ne font pas partie du matériel sous licence libre ; les conditions des titulaires des droits et de YouTube s'appliquent.",
     "dataHeading": "Cartes et géodonnées",
-    "dataText": "La carte et les obstacles reposent sur des données de tiers. Les conditions de chaque source s'appliquent.",
+    "dataText": "La carte et les dangers reposent sur des données de tiers. Les conditions de chaque source s'appliquent.",
     "softwareHeading": "Logiciels",
     "imprintHeading": "Mentions légales",
     "licences": {
@@ -435,7 +433,7 @@
       "embedded": "intégrée, conditions des titulaires des droits et de YouTube"
     },
     "changes": {
-      "obstacles": "extrait, repris comme obstacles",
+      "obstacles": "extrait, repris comme dangers",
       "iom": "fusionnées et simplifiées",
       "bvmn": "regroupés en zones par frontière, sans données personnelles"
     },
@@ -512,7 +510,7 @@
     "exploitation": "Exploitation et passeurs",
     "health": "Santé",
     "terrain": "Terrain",
-    "general": "Autres obstacles"
+    "general": "Autres dangers"
   },
   "steps": {
     "label": "Étapes",
@@ -526,11 +524,18 @@
     },
     "analyze": {
       "title": "Analyser",
-      "hint": "Clique en haut sur « Analyser l'itinéraire ». L'application vérifie quels obstacles se trouvent le long de ton itinéraire."
+      "hint": "Clique en haut sur « Analyser l'itinéraire ». L'application vérifie quels dangers se trouvent le long de ton itinéraire."
     },
     "evaluate": {
       "title": "Évaluer",
       "hint": "Lis les résultats dans les onglets ci-dessous, réponds aux questions de réflexion et compare ton itinéraire avec le cinéma et la littérature."
     }
+  },
+  "reflection": {
+    "tab": "Réflexion",
+    "routeQuestion": "Ton itinéraire passait par ces dangers : {{dangers}}. Lequel aurais-tu le plus sous-estimé avant de dessiner, et pourquoi ?",
+    "noDangerQuestion": "Ton itinéraire n'a touché aucun des dangers enregistrés ici. Quels dangers, qu'aucune carte ne montre, pourraient tout de même guetter sur ce chemin ?",
+    "worksQuestion": "Compare ton itinéraire avec celui de Seydou (Io Capitano) ou d'Enaiatollah (Nel mare ci sono i coccodrilli) : où as-tu pris une autre décision, et pourquoi ?",
+    "phoneQuestion": "Pour quoi aurais-tu eu besoin d'un téléphone en chemin ? Ton regard sur la phrase « Quelqu'un qui a un téléphone ne peut pas être pauvre » a-t-il changé ?"
   }
 }

@@ -2,36 +2,34 @@
   "analysis": {
     "title": "Analisi del percorso e riscontro",
     "subtitle": "Prospettive sui percorsi di fuga",
-    "description_one": "{{count}} ostacolo analizzato (corridoio di {{distance}} {{unit}})",
-    "description_other": "{{count}} ostacoli analizzati (corridoio di {{distance}} {{unit}})",
+    "description_one": "{{count}} pericolo trovato (corridoio di {{distance}} {{unit}})",
+    "description_other": "{{count}} pericoli trovati (corridoio di {{distance}} {{unit}})",
     "language": "Lingua",
     "closePanel": "Chiudi pannello",
     "collapsePanel": "Comprimi il pannello di analisi",
-    "loading": "Analisi del corridoio e degli ostacoli invisibili lungo il percorso in corso...",
+    "loading": "Analisi del corridoio e dei pericoli invisibili lungo il percorso in corso...",
     "complete": "Analisi completata",
     "riskSummary": "{{level}} — Difficoltà complessiva: {{weight}}",
-    "obstacles": "Ostacoli",
+    "obstacles": "Pericoli",
     "cumulativeWeight": "Difficoltà complessiva",
     "routeLength": "Lunghezza del percorso",
     "countriesCrossed": "Paesi attraversati",
     "countryCountUnavailable": "Non disponibile",
     "corridorWidth": "Larghezza del corridoio",
-    "perspectiveTab": "Prospettiva dei rifugiati",
-    "categoriesTab": "Ostacoli",
-    "realitiesHeading": "La realtà del viaggio",
+    "categoriesTab": "Pericoli",
     "reflectionHeading": "Domande di riflessione",
     "questionNumber": "Domanda {{number}}:",
-    "noObstacles": "Nessun ostacolo trovato nel corridoio di {{distance}} {{unit}}.",
+    "noObstacles": "Nessun pericolo trovato nel corridoio di {{distance}} {{unit}}.",
     "weight": "Peso: {{weight}}",
     "perspective": "Prospettiva:",
     "linkToResource": "Link alla fonte",
-    "categorySummary_one": "{{count}} ostacolo",
-    "categorySummary_other": "{{count}} ostacoli",
+    "categorySummary_one": "{{count}} pericolo",
+    "categorySummary_other": "{{count}} pericoli",
     "helpUsed": "Aiuti utilizzati:",
     "noHelpUsed": "nessuno",
     "helpStage": "livello di aiuto {{stage}}",
-    "unnamedObstacle": "Ostacolo {{number}}",
-    "highlightHint": "Passa sopra per evidenziare l'ostacolo sulla mappa",
+    "unnamedObstacle": "Pericolo {{number}}",
+    "highlightHint": "Passa sopra per evidenziare il pericolo sulla mappa",
     "expandDetails": "Mostra la descrizione",
     "collapseDetails": "Nascondi la descrizione"
   },
@@ -44,7 +42,7 @@
     "exploitation": "In assenza di vie sicure e legali, i rifugiati possono dipendere da trafficanti che chiedono pagamenti elevati, minacciano le famiglie, sequestrano i documenti o sottopongono le persone ad abusi e sfruttamento.",
     "health": "L'accesso limitato ad acqua potabile, cibo, medicinali e cure mediche rende malattie e ferite più pericolose, soprattutto per bambini, anziani e persone con malattie croniche.",
     "terrain": "Terreni difficili e l'esposizione a caldo, freddo, fiumi o zone isolate possono causare sfinimento e ferite. I rifugiati hanno spesso poca attrezzatura, pochi ripari e scarso accesso a soccorsi e cure mediche.",
-    "general": "Questo ostacolo può ritardare il viaggio o esporre i rifugiati a ulteriori pericoli, sfinimento e incertezza. I suoi effetti dipendono dalle condizioni e dalle risorse di chi lo attraversa."
+    "general": "Questo pericolo può ritardare il viaggio o esporre i rifugiati a ulteriori rischi, sfinimento e incertezza. I suoi effetti dipendono dalle condizioni e dalle risorse di chi lo attraversa."
   },
   "drawing": {
     "instructions": "Clicca per aggiungere punti, fai doppio clic per terminare. Mentre disegni puoi continuare a spostare e ingrandire la mappa.",
@@ -121,14 +119,14 @@
   },
   "guide": {
     "purposeTitle": "Obiettivo didattico",
-    "purpose": "Chi fugge da persecuzioni e guerre non dispone delle stesse informazioni degli altri: recinzioni di frontiera militarizzate, respingimenti, pericoli in mare e campi di detenzione non sono indicati chiaramente sulle mappe comuni. Simulando percorsi con ostacoli invisibili, gli studenti sperimentano l'incertezza opprimente vissuta dalle persone in fuga."
+    "purpose": "Chi fugge da persecuzioni e guerre non dispone delle stesse informazioni degli altri: recinzioni di frontiera militarizzate, respingimenti, pericoli in mare e campi di detenzione non sono indicati chiaramente sulle mappe comuni. Simulando percorsi con pericoli invisibili, gli studenti sperimentano l'incertezza opprimente vissuta dalle persone in fuga."
   },
   "guideModal": {
     "title": "Percorsi migratori dei rifugiati — Guida didattica",
     "perspectiveHeading": "Assumere la prospettiva dei rifugiati",
     "perspectiveDescription": "Questa simulazione didattica permette agli studenti di mettersi nei panni di rifugiati e sfollati in fuga da guerra, violenza, violazioni dei diritti umani o catastrofi climatiche in Medio Oriente, Nordafrica, Africa subsahariana e Asia centrale.",
-    "invisibleHeading": "Perché gli ostacoli sono invisibili sulla mappa?",
-    "invisibleDescription": "Nella realtà, i rifugiati non dispongono di informazioni complete. Recinzioni di frontiera militarizzate, telecamere termiche, zone di respingimento violento e zone di intercettazione in mare sono volutamente nascoste o cambiano continuamente. Tenere nascosto il livello <code>route-obstacles</code> costringe gli studenti a tracciare i percorsi sulla base della geografia e di supposizioni, proprio come le persone in fuga devono affidarsi a reti informali, al passaparola o ai trafficanti.",
+    "invisibleHeading": "Perché i pericoli sono invisibili sulla mappa?",
+    "invisibleDescription": "Nella realtà, i rifugiati non dispongono di informazioni complete. Recinzioni di frontiera militarizzate, telecamere termiche, zone di respingimento violento e zone di intercettazione in mare sono volutamente nascoste o cambiano continuamente. Tenere nascosto il livello dei pericoli costringe gli studenti a tracciare i percorsi sulla base della geografia e di supposizioni, proprio come le persone in fuga devono affidarsi a reti informali, al passaparola o ai trafficanti.",
     "corridorsHeading": "Principali corridoi migratori verso l'Europa",
     "centralMediterraneanTitle": "Rotta del Mediterraneo centrale",
     "centralMediterraneanDescription": "Parte dalla Libia o dalla Tunisia verso Lampedusa, la Sicilia o Malta. Secondo l'OIM è il corridoio migratorio marittimo più mortale al mondo, con migliaia di annegamenti, guasti ai motori e intercettazioni da parte della guardia costiera libica che portano a detenzioni arbitrarie.",
@@ -153,9 +151,9 @@
       "critical": "Pericolo critico"
     },
     "descriptions": {
-      "minimal": "Nel corridoio del percorso non sono stati trovati ostacoli documentati rilevanti. Possono comunque esserci posti di blocco imprevisti o controlli di frontiera che cambiano.",
-      "low": "Concentrazione relativamente bassa di ostacoli importanti documentati, anche se i rifugiati affrontano comunque sfinimento fisico, uno status giuridico precario e cambiamenti imprevisti alle frontiere.",
-      "moderate": "Ostacoli significativi. I viaggi lungo questo corridoio comportano terreni pericolosi, intercettazioni attive alle frontiere o condizioni di transito rischiose che richiedono deviazioni pericolose.",
+      "minimal": "Nel corridoio del percorso non sono stati trovati pericoli documentati rilevanti. Possono comunque esserci posti di blocco imprevisti o controlli di frontiera che cambiano.",
+      "low": "Concentrazione relativamente bassa di pericoli importanti documentati, anche se i rifugiati affrontano comunque sfinimento fisico, uno status giuridico precario e cambiamenti imprevisti alle frontiere.",
+      "moderate": "Pericoli significativi. I viaggi lungo questo corridoio comportano terreni pericolosi, intercettazioni attive alle frontiere o condizioni di transito rischiose che richiedono deviazioni pericolose.",
       "high": "Gravi pericoli. Diversi rischi mortali (mare aperto, confini militarizzati o corridoi desertici) con crisi umanitarie e violazioni dei diritti umani documentate.",
       "critical": "Pericolo estremo su più livelli. Questo corridoio attraversa alcuni dei posti di controllo e dei passaggi più mortali dei percorsi migratori verso l'Europa, con rischi molto elevati di morte, violenza o detenzione prolungata."
     }
@@ -187,7 +185,7 @@
     "1": "Perché una famiglia in fuga da un conflitto potrebbe sentire di non avere altra scelta che prendere questo percorso pericoloso?",
     "2": "In che modo la mancanza di vie d'asilo sicure e legali influisce sulle decisioni che i rifugiati devono prendere?",
     "3": "Se un confine o un corridoio marittimo viene fortemente bloccato, dove pensi che si spostino i flussi di rifugiati?",
-    "4": "Quali conseguenze psicologiche e fisiche avrebbe l'incontro con questi ostacoli su una persona o su un bambino?"
+    "4": "Quali conseguenze psicologiche e fisiche avrebbe l'essere esposti a questi pericoli per una persona o un bambino?"
   },
   "units": {
     "kilometers": "chilometri",
@@ -346,10 +344,10 @@
   },
   "header": {
     "title": "Analisi dei percorsi migratori",
-    "subtitle": "Gli ostacoli invisibili sulla strada verso l'Europa",
+    "subtitle": "I pericoli invisibili sulla strada verso l'Europa",
     "analyze": "Analizza il percorso",
     "analyzing": "Analisi in corso...",
-    "analyzeTooltip": "Verifica gli ostacoli nel corridoio del percorso",
+    "analyzeTooltip": "Verifica i pericoli nel corridoio del percorso",
     "analyzeDisabledTooltip": "Disegna prima un percorso sulla mappa",
     "clear": "Cancella",
     "clearTooltip": "Elimina tutti i percorsi e l'analisi",
@@ -365,7 +363,7 @@
     "notReady": "La mappa non è ancora pronta. Attendi un momento e riprova.",
     "noRoute": "Disegna prima almeno un percorso sulla mappa.",
     "bufferFailed": "Non è stato possibile calcolare il corridoio del percorso ({{detail}}).",
-    "queryFailed": "Non è stato possibile interrogare il livello degli ostacoli ({{detail}}).",
+    "queryFailed": "Non è stato possibile interrogare il livello dei pericoli ({{detail}}).",
     "analysisFailed": "Non è stato possibile analizzare il percorso."
   },
   "phone": {
@@ -424,7 +422,7 @@
     "videosHeading": "Video incorporati",
     "videosText": "I video sono incorporati da YouTube, non copiati. Non fanno parte del materiale con licenza libera; valgono le condizioni dei rispettivi titolari dei diritti e di YouTube.",
     "dataHeading": "Mappe e geodati",
-    "dataText": "La mappa e gli ostacoli si basano su dati di terzi. Valgono le condizioni di ciascuna fonte.",
+    "dataText": "La mappa e i pericoli si basano su dati di terzi. Valgono le condizioni di ciascuna fonte.",
     "softwareHeading": "Software",
     "imprintHeading": "Note legali",
     "licences": {
@@ -435,7 +433,7 @@
       "embedded": "incorporato, condizioni dei titolari dei diritti e di YouTube"
     },
     "changes": {
-      "obstacles": "estratto, utilizzato come ostacoli",
+      "obstacles": "estratto, utilizzato come pericoli",
       "iom": "uniti e semplificati",
       "bvmn": "raggruppati in zone per confine, senza dati personali"
     },
@@ -512,7 +510,7 @@
     "exploitation": "Sfruttamento e trafficanti",
     "health": "Salute",
     "terrain": "Terreno",
-    "general": "Altri ostacoli"
+    "general": "Altri pericoli"
   },
   "steps": {
     "label": "Passaggi",
@@ -526,11 +524,18 @@
     },
     "analyze": {
       "title": "Analizzare",
-      "hint": "Clicca in alto su «Analizza il percorso». L'app verifica quali ostacoli si trovano lungo il tuo percorso."
+      "hint": "Clicca in alto su «Analizza il percorso». L'app verifica quali pericoli si trovano lungo il tuo percorso."
     },
     "evaluate": {
       "title": "Valutare",
       "hint": "Leggi i risultati nelle schede qui sotto, rispondi alle domande di riflessione e confronta il tuo percorso con film e letteratura."
     }
+  },
+  "reflection": {
+    "tab": "Riflessione",
+    "routeQuestion": "Il tuo percorso attraversava questi pericoli: {{dangers}}. Quale avresti sottovalutato di più prima di disegnare, e perché?",
+    "noDangerQuestion": "Il tuo percorso non ha toccato nessuno dei pericoli registrati qui. Quali pericoli, che nessuna mappa mostra, potrebbero comunque esserci lungo questa strada?",
+    "worksQuestion": "Confronta il tuo percorso con quello di Seydou (Io Capitano) o di Enaiatollah (Nel mare ci sono i coccodrilli): dove hai deciso diversamente, e perché?",
+    "phoneQuestion": "A che cosa ti sarebbe servito un telefono durante il viaggio? È cambiato il tuo modo di vedere la frase «Chi ha un telefono non può essere povero»?"
   }
 }

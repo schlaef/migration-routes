@@ -2,36 +2,34 @@
   "analysis": {
     "title": "Route Analysis & Feedback",
     "subtitle": "Perspective on Refugee Journeys",
-    "description_one": "Analyzed {{count}} obstacle ({{distance}} {{unit}} corridor)",
-    "description_other": "Analyzed {{count}} obstacles ({{distance}} {{unit}} corridor)",
+    "description_one": "Found {{count}} danger ({{distance}} {{unit}} corridor)",
+    "description_other": "Found {{count}} dangers ({{distance}} {{unit}} corridor)",
     "language": "Language",
     "closePanel": "Close Panel",
     "collapsePanel": "Collapse Analysis Panel",
-    "loading": "Analyzing corridor and intersecting unseen route obstacles...",
+    "loading": "Analyzing the corridor for unseen dangers along the route...",
     "complete": "Analysis complete",
     "riskSummary": "{{level}} — Total Difficulty Weight: {{weight}}",
-    "obstacles": "Obstacles",
+    "obstacles": "Dangers",
     "cumulativeWeight": "Cumulative Weight",
     "routeLength": "Route Length",
     "countriesCrossed": "Countries Crossed",
     "countryCountUnavailable": "Unavailable",
     "corridorWidth": "Corridor Width",
-    "perspectiveTab": "Refugee Perspective",
-    "categoriesTab": "Obstacles",
-    "realitiesHeading": "The Realities of the Journey",
+    "categoriesTab": "Dangers",
     "reflectionHeading": "Reflection Questions for Students",
     "questionNumber": "Q{{number}}:",
-    "noObstacles": "No obstacles intersected within the {{distance}} {{unit}} corridor.",
+    "noObstacles": "No dangers found within the {{distance}} {{unit}} corridor.",
     "weight": "Weight: {{weight}}",
     "perspective": "Perspective:",
     "linkToResource": "Link to resource",
-    "categorySummary_one": "{{count}} obstacle",
-    "categorySummary_other": "{{count}} obstacles",
+    "categorySummary_one": "{{count}} danger",
+    "categorySummary_other": "{{count}} dangers",
     "helpUsed": "Help used:",
     "noHelpUsed": "none",
     "helpStage": "help stage {{stage}}",
-    "unnamedObstacle": "Obstacle {{number}}",
-    "highlightHint": "Hover to highlight the obstacle on the map",
+    "unnamedObstacle": "Danger {{number}}",
+    "highlightHint": "Hover to highlight the danger on the map",
     "expandDetails": "Show description",
     "collapseDetails": "Hide description"
   },
@@ -44,7 +42,7 @@
     "exploitation": "Without safe and legal routes, refugees may depend on smugglers or traffickers who demand high payments, threaten families, confiscate documents, or subject people to abuse and exploitation.",
     "health": "Limited access to clean water, food, medication, and medical care makes illness and injuries more dangerous, especially for children, older people, and those with chronic conditions.",
     "terrain": "Difficult terrain and exposure to heat, cold, rivers, or remote areas can cause exhaustion and injury. Refugees may have little equipment, shelter, or access to rescue and medical care.",
-    "general": "This obstacle can delay a journey or expose refugees to additional danger, exhaustion, and uncertainty. Its effects depend on the conditions and the resources available to those crossing."
+    "general": "This danger can delay a journey or expose refugees to additional risks, exhaustion, and uncertainty. Its effects depend on the conditions and the resources available to those crossing."
   },
   "drawing": {
     "instructions": "Click to add points, double-click to finish. You can still pan and zoom the map while drawing.",
@@ -121,14 +119,14 @@
   },
   "guide": {
     "purposeTitle": "Pedagogical Purpose",
-    "purpose": "Refugees fleeing persecution and war face information asymmetry: militarized border fences, pushbacks, maritime perils, and deportation camps are not clearly marked on ordinary maps. By simulating routes against unseen obstacles, students experience the daunting uncertainty faced by displaced persons."
+    "purpose": "Refugees fleeing persecution and war face information asymmetry: militarized border fences, pushbacks, maritime perils, and deportation camps are not clearly marked on ordinary maps. By simulating routes against unseen dangers, students experience the daunting uncertainty faced by displaced persons."
   },
   "guideModal": {
     "title": "Refugee Migration Routes — Educational Guide",
     "perspectiveHeading": "Taking the Perspective of Refugees",
     "perspectiveDescription": "The purpose of this educational simulation is to allow students to step into the perspective of refugees and displaced persons escaping war, violence, human rights violations, or climate catastrophe in the Middle East, North Africa, Sub-Saharan Africa, and Central Asia.",
-    "invisibleHeading": "Why Are Obstacles Invisible on the Map?",
-    "invisibleDescription": "In the real world, refugees do not possess perfect information. Militarized border fences, thermal surveillance cameras, violent pushback zones, and maritime interdiction zones are intentionally obscured or constantly shifting. Keeping the <code>route-obstacles</code> layer hidden in the map requires students to chart routes based on geography and assumption, just as displaced individuals must rely on informal networks, word-of-mouth, or human smugglers.",
+    "invisibleHeading": "Why Are the Dangers Invisible on the Map?",
+    "invisibleDescription": "In the real world, refugees do not possess perfect information. Militarized border fences, thermal surveillance cameras, violent pushback zones, and maritime interdiction zones are intentionally obscured or constantly shifting. Keeping the layer with the dangers hidden in the map requires students to chart routes based on geography and assumption, just as displaced individuals must rely on informal networks, word-of-mouth, or human smugglers.",
     "corridorsHeading": "Major Migration Corridors into Europe",
     "centralMediterraneanTitle": "Central Mediterranean Route",
     "centralMediterraneanDescription": "Departs from Libya or Tunisia toward Lampedusa, Sicily, or Malta. Documented by the UN IOM as the deadliest maritime migration corridor in the world, with thousands of drownings, engine failures, and interceptions by Libyan coast guard forces leading to arbitrary detention.",
@@ -153,8 +151,8 @@
       "critical": "Critical Peril"
     },
     "descriptions": {
-      "minimal": "No significant documented obstacles were encountered within the route corridor. Note that unexpected checkpoints or shifting border controls may still occur.",
-      "low": "Relatively low concentration of major documented obstacles, though refugees still face physical exhaustion, precarious legal status, and unexpected border changes.",
+      "minimal": "No significant documented dangers were encountered within the route corridor. Note that unexpected checkpoints or shifting border controls may still occur.",
+      "low": "Relatively low concentration of major documented dangers, though refugees still face physical exhaustion, precarious legal status, and unexpected border changes.",
       "moderate": "Significant barriers encountered. Journeys along this corridor present hazardous terrain, active border interdictions, or risky transit conditions requiring dangerous detours.",
       "high": "Severe perils present. Multiple life-threatening hazards (open sea, militarized borders, or desert corridors) with documented humanitarian crises and human rights violations.",
       "critical": "Extreme, multi-tiered danger. This corridor traverses several of the deadliest checkpoints and crossing points on migration journeys into Europe, with very high risks of fatality, violence, or prolonged detention."
@@ -187,7 +185,7 @@
     "1": "Why might a family fleeing conflict feel they have no choice but to take this dangerous route?",
     "2": "How does the lack of safe and legal asylum pathways affect the decisions refugees must make?",
     "3": "If one border or maritime corridor is heavily blocked, where do you think refugee flows divert?",
-    "4": "What psychological and physical toll would encountering these obstacles take on a person or child?"
+    "4": "What psychological and physical toll would being exposed to these dangers take on a person or child?"
   },
   "units": {
     "kilometers": "kilometers",
@@ -346,10 +344,10 @@
   },
   "header": {
     "title": "Refugee Migration Routes Analyzer",
-    "subtitle": "The unseen obstacles on journeys into Europe",
+    "subtitle": "The unseen dangers on journeys into Europe",
     "analyze": "Analyze route",
     "analyzing": "Analyzing...",
-    "analyzeTooltip": "Check the route corridor for obstacles",
+    "analyzeTooltip": "Check the route corridor for dangers",
     "analyzeDisabledTooltip": "Draw a route on the map first",
     "clear": "Clear",
     "clearTooltip": "Delete all routes and the analysis",
@@ -365,7 +363,7 @@
     "notReady": "The map is not ready yet. Please wait a moment and try again.",
     "noRoute": "Please draw at least one route on the map first.",
     "bufferFailed": "The route corridor could not be calculated ({{detail}}).",
-    "queryFailed": "The obstacle layer could not be queried ({{detail}}).",
+    "queryFailed": "The layer with the dangers could not be queried ({{detail}}).",
     "analysisFailed": "The route could not be analyzed."
   },
   "phone": {
@@ -424,7 +422,7 @@
     "videosHeading": "Embedded videos",
     "videosText": "The videos are embedded from YouTube, not copied. They are not part of the freely licensed material; the terms of the respective rights holders and of YouTube apply.",
     "dataHeading": "Maps and geodata",
-    "dataText": "The map and the obstacles are based on third-party data. The terms of each source apply.",
+    "dataText": "The map and the dangers are based on third-party data. The terms of each source apply.",
     "softwareHeading": "Software",
     "imprintHeading": "Imprint",
     "licences": {
@@ -435,7 +433,7 @@
       "embedded": "embedded, terms of the rights holders and of YouTube"
     },
     "changes": {
-      "obstacles": "excerpt, used as obstacles",
+      "obstacles": "excerpt, used as dangers",
       "iom": "merged and simplified",
       "bvmn": "aggregated into zones per border, without personal data"
     },
@@ -512,7 +510,7 @@
     "exploitation": "Exploitation and smugglers",
     "health": "Health",
     "terrain": "Terrain",
-    "general": "Other obstacles"
+    "general": "Other dangers"
   },
   "steps": {
     "label": "Steps",
@@ -526,11 +524,18 @@
     },
     "analyze": {
       "title": "Analyse",
-      "hint": "Click \"Analyze route\" at the top. The app checks which obstacles lie along your route."
+      "hint": "Click \"Analyze route\" at the top. The app checks which dangers lie along your route."
     },
     "evaluate": {
       "title": "Evaluate",
       "hint": "Read the results in the tabs below, answer the reflection questions and compare your route with film and literature."
     }
+  },
+  "reflection": {
+    "tab": "Reflection",
+    "routeQuestion": "Your route led through these dangers: {{dangers}}. Which of them would you have underestimated most before drawing, and why?",
+    "noDangerQuestion": "Your route did not touch any of the dangers recorded here. Which dangers that no map shows might still lie along this way?",
+    "worksQuestion": "Compare your route with Seydou's (Io Capitano) or Enaiatollah's (Nel mare ci sono i coccodrilli): where did you decide differently, and why?",
+    "phoneQuestion": "What would you have needed a phone for on the way? Has your view of the statement \"Anyone who has a phone can't be poor\" changed?"
   }
 }

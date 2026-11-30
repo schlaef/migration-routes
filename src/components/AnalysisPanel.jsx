@@ -63,12 +63,21 @@ export default function AnalysisPanel({
   }, [i18n]);
 
   const feedback = analysis?.perspectiveFeedback;
-  const narratives = (feedback?.narrativeKeys || feedback?.narratives || []).map((item) =>
-    feedback?.narrativeKeys ? t(item) : item
-  );
-  const reflectionQuestions = (
+  const genericQuestions = (
     feedback?.reflectionQuestionKeys || feedback?.reflectionQuestions || []
   ).map((item) => (feedback?.reflectionQuestionKeys ? t(item) : item));
+  // Personal questions about the student's own route come first, then the general ones.
+  const routeDangers = (feedback?.categories || []).map((cat) =>
+    t(`categoryNames.${getPhoneCategory(cat.descriptionKey)}`, { defaultValue: cat.name })
+  );
+  const reflectionQuestions = [
+    routeDangers.length > 0
+      ? t("reflection.routeQuestion", { dangers: routeDangers.join(", ") })
+      : t("reflection.noDangerQuestion"),
+    ...(showWorkRoutes ? [t("reflection.worksQuestion")] : []),
+    t("reflection.phoneQuestion"),
+    ...genericQuestions
+  ];
 
   const getObstaclePerspective = (obstacle) =>
     t(`obstaclePerspectives.${obstacle.id}`, { defaultValue: obstacle.perspectiveNote });
@@ -222,45 +231,12 @@ export default function AnalysisPanel({
             {/* Tabs (Calcite manages the selected tab) */}
             <calcite-tabs layout="inline" scale="s">
               <calcite-tab-nav slot="title-group">
-                <calcite-tab-title selected tab="perspective">{t("analysis.perspectiveTab")}</calcite-tab-title>
-                <calcite-tab-title tab="categories">{t("analysis.categoriesTab")}</calcite-tab-title>
+                <calcite-tab-title selected tab="categories">{t("analysis.categoriesTab")}</calcite-tab-title>
                 {showWorkRoutes && <calcite-tab-title tab="works">{t("workRoutes.tab")}</calcite-tab-title>}
+                <calcite-tab-title tab="reflection">{t("reflection.tab")}</calcite-tab-title>
               </calcite-tab-nav>
 
-            {/* Tab 1: Refugee Perspective & Reflection */}
-            <calcite-tab tab="perspective">
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem", paddingTop: "0.75rem" }}>
-                <div>
-                  <h4 style={{ margin: "0 0 0.5rem 0", fontSize: "0.95rem" }}>
-                    {t("analysis.realitiesHeading")}
-                  </h4>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                    {narratives.map((item, idx) => (
-                      <calcite-notice key={idx} open kind="neutral" scale="s" icon="information" width="full">
-                        <div slot="message" style={{ lineHeight: "1.45" }}>{item}</div>
-                      </calcite-notice>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 style={{ margin: "0 0 0.5rem 0", fontSize: "0.95rem" }}>
-                    {t("analysis.reflectionHeading")}
-                  </h4>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                    {reflectionQuestions.map((q, idx) => (
-                      <calcite-card key={idx} style={{ width: "100%" }}>
-                        <div slot="heading" style={{ fontSize: "0.85rem", fontWeight: "normal", lineHeight: "1.4" }}>
-                          <strong>{t("analysis.questionNumber", { number: idx + 1 })}</strong> {q}
-                        </div>
-                      </calcite-card>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </calcite-tab>
-
-            {/* Tab 2: Obstacles, grouped by category */}
+            {/* Tab 1: Dangers on the route, grouped by category (concrete experience first) */}
             <calcite-tab tab="categories">
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", paddingTop: "0.75rem" }}>
                 {analysis.perspectiveFeedback?.categories?.length > 0 ? (
@@ -285,6 +261,20 @@ export default function AnalysisPanel({
                     <p style={{ fontSize: "0.85rem", lineHeight: "1.5", margin: "0.5rem 0" }}>
                       {t(cat.descriptionKey)}
                     </p>
+                    {cat.narrativeKey && (
+                      <p
+                        style={{
+                          fontSize: "0.85rem",
+                          lineHeight: "1.5",
+                          margin: "0.5rem 0",
+                          paddingInlineStart: "0.6rem",
+                          borderInlineStart: "3px solid var(--calcite-color-border-1)",
+                          color: "var(--calcite-color-text-2)"
+                        }}
+                      >
+                        {t(cat.narrativeKey)}
+                      </p>
+                    )}
                     <PhoneNote descriptionKey={cat.descriptionKey} />
                     {getCategoryImages(cat.descriptionKey, categoryImages).map((image) => (
                         <figure key={image.url} style={{ margin: "0.75rem 0" }}>
@@ -317,7 +307,7 @@ export default function AnalysisPanel({
               </div>
             </calcite-tab>
 
-            {/* Tab 3: Comparison with routes from film and literature */}
+            {/* Tab 2: Comparison with routes from film and literature */}
             {showWorkRoutes && (
               <calcite-tab tab="works">
                 <div style={{ paddingTop: "0.75rem" }}>
@@ -330,6 +320,20 @@ export default function AnalysisPanel({
                 </div>
               </calcite-tab>
             )}
+
+            {/* Tab 3: Reflection at the end: questions about the student's own route first */}
+            <calcite-tab tab="reflection">
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", paddingTop: "0.75rem" }}>
+                <p style={{ margin: "0 0 0.25rem", fontSize: "0.85rem", lineHeight: "1.5" }}>{t("narratives.general")}</p>
+                {reflectionQuestions.map((q, idx) => (
+                  <calcite-card key={idx} style={{ width: "100%" }}>
+                    <div slot="heading" style={{ fontSize: "0.85rem", fontWeight: "normal", lineHeight: "1.4" }}>
+                      <strong>{t("analysis.questionNumber", { number: idx + 1 })}</strong> {q}
+                    </div>
+                  </calcite-card>
+                ))}
+              </div>
+            </calcite-tab>
             </calcite-tabs>
           </div>
         )}

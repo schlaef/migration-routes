@@ -1,0 +1,885 @@
+{
+  "_note": "Descriptions per language for the layer Routenschwierigkeiten, keyed by OBJECTID. Pushback texts: Border Violence Monitoring Network (BVMN), testimonies since 2022.",
+  "features": {
+    "66": {
+      "name": "Transarctic Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in der Antarktis, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Antarctique, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Antartide, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Antarctica, far from the migration routes into Europe."
+    },
+    "67": {
+      "name": "Ellsworth Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in der Antarktis, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Antarctique, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Antartide, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Antarctica, far from the migration routes into Europe."
+    },
+    "68": {
+      "name": "Dogu Karadeniz Daglari",
+      "type": "Gebirge",
+      "de": "Gebirge an der Schwarzmeerküste im Nordosten der Türkei: steile Hänge, im Winter Schnee und Kälte.",
+      "fr": "Montagnes sur la côte de la mer Noire, au nord-est de la Turquie : pentes raides, neige et froid en hiver.",
+      "it": "Montagne sulla costa del Mar Nero, nel nord-est della Turchia: pendii ripidi, neve e freddo d'inverno.",
+      "en": "Mountains on the Black Sea coast in north-eastern Türkiye: steep slopes, snow and cold in winter."
+    },
+    "69": {
+      "name": "Toros Doglari",
+      "type": "Gebirge",
+      "de": "Gebirge im Süden der Türkei. Wer die Türkei durchquert, reist oft versteckt in Lastwagen oder zu Fuss durch abgelegenes Gelände.",
+      "fr": "Montagnes du sud de la Turquie. Pour traverser la Turquie, on voyage souvent caché dans des camions ou à pied en terrain isolé.",
+      "it": "Montagne nel sud della Turchia. Chi attraversa la Turchia viaggia spesso nascosto nei camion o a piedi in zone isolate.",
+      "en": "Mountains in southern Türkiye. People crossing Türkiye often travel hidden in lorries or on foot through remote terrain."
+    },
+    "70": {
+      "name": "Al Jabal Al Akhdar",
+      "type": "Gebirge",
+      "de": "Gebirge in Oman, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes à Oman, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Oman, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Oman, far from the migration routes into Europe."
+    },
+    "71": {
+      "name": "Toba Kakar Range",
+      "type": "Gebirge",
+      "de": "Gebirge an der Grenze zwischen Afghanistan und Pakistan. Viele Menschen aus Afghanistan fliehen über diese Berge nach Pakistan, etwa Richtung Quetta.",
+      "fr": "Montagnes à la frontière entre l'Afghanistan et le Pakistan. Beaucoup d'Afghan·e·s fuient par ces montagnes vers le Pakistan, par exemple vers Quetta.",
+      "it": "Montagne al confine tra Afghanistan e Pakistan. Molti afghani fuggono attraverso queste montagne verso il Pakistan, per esempio verso Quetta.",
+      "en": "Mountains on the border between Afghanistan and Pakistan. Many people from Afghanistan flee across them to Pakistan, for example towards Quetta."
+    },
+    "72": {
+      "name": "Sulaiman Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Pakistan nahe der afghanischen Grenze: unwegsames Gelände mit wenig Schutz.",
+      "fr": "Montagnes du Pakistan près de la frontière afghane : terrain difficile et peu d'abris.",
+      "it": "Montagne del Pakistan vicino al confine afghano: terreno impervio e pochi ripari.",
+      "en": "Mountains in Pakistan near the Afghan border: rough terrain with little shelter."
+    },
+    "73": {
+      "name": "Western Ghats",
+      "type": "Gebirge",
+      "de": "Gebirge in Indien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Inde, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in India, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in India, far from the migration routes into Europe."
+    },
+    "74": {
+      "name": "Pegunungan Barisan",
+      "type": "Gebirge",
+      "de": "Gebirge in Südostasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie du Sud-Est, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne nel Sud-est asiatico, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South-East Asia, far from the migration routes into Europe."
+    },
+    "75": {
+      "name": "Southern Alps",
+      "type": "Gebirge",
+      "de": "Gebirge in Neuseeland, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Nouvelle-Zélande, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nuova Zelanda, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in New Zealand, far from the migration routes into Europe."
+    },
+    "76": {
+      "name": "Darling Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "77": {
+      "name": "King Leopold Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "78": {
+      "name": "Hamersley Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "79": {
+      "name": "McDowell Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "80": {
+      "name": "Flinders Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "81": {
+      "name": "Australian Alps",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "82": {
+      "name": "Great Dividing Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Australia, far from the migration routes into Europe."
+    },
+    "83": {
+      "name": "Central Range (Pegunungan Maoke)",
+      "type": "Gebirge",
+      "de": "Gebirge in Südostasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie du Sud-Est, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne nel Sud-est asiatico, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South-East Asia, far from the migration routes into Europe."
+    },
+    "84": {
+      "name": "Khrebet Pekulney",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "85": {
+      "name": "Koryakskiy Khrebet",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "86": {
+      "name": "Sredinnyy Khrebet",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "87": {
+      "name": "Khrebet Kolymskiy",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "88": {
+      "name": "Khrebet Cherskogo",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "89": {
+      "name": "Verhoyanskiya Khrebet",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "90": {
+      "name": "Khrebet Dzhugdzhur",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "91": {
+      "name": "Yablanovvy Khrebet",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "92": {
+      "name": "Altay Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Central Asia, far from the migration routes into Europe."
+    },
+    "93": {
+      "name": "Tien Shan",
+      "type": "Gebirge",
+      "de": "Gebirge in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Central Asia, far from the migration routes into Europe."
+    },
+    "94": {
+      "name": "Himalayas",
+      "type": "Gebirge",
+      "de": "Gebirge in Südasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Asia meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South Asia, far from the migration routes into Europe."
+    },
+    "95": {
+      "name": "Siberian Highlands",
+      "type": "Gebirge",
+      "de": "Gebirge in Sibirien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Sibérie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Siberia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Siberia, far from the migration routes into Europe."
+    },
+    "96": {
+      "name": "Urals",
+      "type": "Gebirge",
+      "de": "Gebirge in Russland, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Russie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Russia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Russia, far from the migration routes into Europe."
+    },
+    "97": {
+      "name": "Scandinavian",
+      "type": "Gebirge",
+      "de": "Gebirge in Skandinavien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Scandinavie, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Scandinavia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Scandinavia, far from the migration routes into Europe."
+    },
+    "98": {
+      "name": "Pyranees",
+      "type": "Gebirge",
+      "de": "Grenzgebirge zwischen Spanien und Frankreich. Wer Kontrollen auf Strassen und in Zügen umgehen will, weicht auf Bergwege aus.",
+      "fr": "Montagnes frontalières entre l'Espagne et la France. Pour éviter les contrôles sur les routes et dans les trains, certains empruntent des chemins de montagne.",
+      "it": "Montagne di confine tra Spagna e Francia. Per evitare i controlli su strade e treni, alcuni prendono sentieri di montagna.",
+      "en": "Border mountains between Spain and France. To avoid checks on roads and trains, some take mountain paths."
+    },
+    "99": {
+      "name": "Alps",
+      "type": "Gebirge",
+      "de": "Hochgebirge in Mitteleuropa. Wer von Italien nach Frankreich will, versucht es oft zu Fuss über Pässe wie Montgenèvre, auch im Winter und mit ungeeigneter Kleidung.",
+      "fr": "Haute montagne d'Europe centrale. Pour passer d'Italie en France, beaucoup tentent la traversée à pied par des cols comme le Montgenèvre, même en hiver et sans vêtements adaptés.",
+      "it": "Alta montagna dell'Europa centrale. Per passare dall'Italia alla Francia molti tentano a piedi valichi come il Monginevro, anche d'inverno e senza abiti adatti.",
+      "en": "High mountains in central Europe. To get from Italy to France, many try to cross passes such as Montgenèvre on foot, even in winter and without suitable clothing."
+    },
+    "100": {
+      "name": "Carpathian",
+      "type": "Gebirge",
+      "de": "Gebirgsbogen in Osteuropa an EU-Aussengrenzen. Abgelegene Bergwälder bedeuten Kälte, Orientierungsprobleme und wenig Hilfe.",
+      "fr": "Arc montagneux d'Europe de l'Est aux frontières extérieures de l'UE. Les forêts de montagne isolées signifient froid, risque de se perdre et peu d'aide.",
+      "it": "Arco montuoso dell'Europa orientale ai confini esterni dell'UE. I boschi di montagna isolati significano freddo, rischio di perdersi e poco aiuto.",
+      "en": "Mountain arc in Eastern Europe on the EU's external borders. Remote mountain forests mean cold, getting lost and little help."
+    },
+    "101": {
+      "name": "Caucasus",
+      "type": "Gebirge",
+      "de": "Hochgebirge zwischen Russland, Georgien, Armenien und Aserbaidschan. Pässe sind im Winter gefährlich oder geschlossen.",
+      "fr": "Haute montagne entre la Russie, la Géorgie, l'Arménie et l'Azerbaïdjan. Les cols sont dangereux ou fermés en hiver.",
+      "it": "Alta montagna tra Russia, Georgia, Armenia e Azerbaigian. I valichi sono pericolosi o chiusi d'inverno.",
+      "en": "High mountains between Russia, Georgia, Armenia and Azerbaijan. Passes are dangerous or closed in winter."
+    },
+    "102": {
+      "name": "Al Hijaz",
+      "type": "Gebirge",
+      "de": "Gebirge an der Westküste Saudi-Arabiens: heiss, trocken und dünn besiedelt.",
+      "fr": "Montagnes sur la côte ouest de l'Arabie saoudite : chaudes, sèches et peu peuplées.",
+      "it": "Montagne sulla costa occidentale dell'Arabia Saudita: calde, aride e poco popolate.",
+      "en": "Mountains on the west coast of Saudi Arabia: hot, dry and sparsely populated."
+    },
+    "103": {
+      "name": "Tiamat Ash Shan",
+      "type": "Gebirge",
+      "de": "Gebirge im Jemen. Menschen vom Horn von Afrika kommen über das Meer in den Jemen und ziehen durch die Berge Richtung Saudi-Arabien; an der Grenze wird von tödlicher Gewalt berichtet.",
+      "fr": "Montagnes du Yémen. Des personnes de la Corne de l'Afrique arrivent au Yémen par la mer et traversent les montagnes vers l'Arabie saoudite ; on rapporte des violences mortelles à la frontière.",
+      "it": "Montagne dello Yemen. Persone dal Corno d'Africa arrivano in Yemen via mare e attraversano le montagne verso l'Arabia Saudita; al confine si riferiscono violenze mortali.",
+      "en": "Mountains in Yemen. People from the Horn of Africa reach Yemen by sea and cross the mountains towards Saudi Arabia; deadly violence at the border has been reported."
+    },
+    "104": {
+      "name": "Drakensberg",
+      "type": "Gebirge",
+      "de": "Gebirge im südlichen Afrika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Afrique australe, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne nell'Africa meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in southern Africa, far from the migration routes into Europe."
+    },
+    "105": {
+      "name": "Kenyan Highlands",
+      "type": "Gebirge",
+      "de": "Gebirge in Ostafrika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Afrique de l'Est, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Africa orientale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in East Africa, far from the migration routes into Europe."
+    },
+    "106": {
+      "name": "Ethiopian Highlands",
+      "type": "Gebirge",
+      "de": "Hochland in Äthiopien. Viele Menschen aus Eritrea und Äthiopien brechen von hier auf; die Wege sind lang und werden kontrolliert.",
+      "fr": "Hauts plateaux d'Éthiopie. Beaucoup d'Érythréen·ne·s et d'Éthiopien·ne·s partent d'ici ; les trajets sont longs et contrôlés.",
+      "it": "Altopiano in Etiopia. Molti eritrei ed etiopi partono da qui; i percorsi sono lunghi e controllati.",
+      "en": "Highlands in Ethiopia. Many people from Eritrea and Ethiopia set out from here; the routes are long and controlled."
+    },
+    "107": {
+      "name": "Tibesti",
+      "type": "Gebirge",
+      "de": "Vulkangebirge in der Sahara zwischen Tschad und Libyen. Wüstenpisten führen daran vorbei; eine Panne kann lebensgefährlich sein.",
+      "fr": "Montagnes volcaniques du Sahara entre le Tchad et la Libye. Des pistes désertiques les longent ; une panne peut être mortelle.",
+      "it": "Montagne vulcaniche nel Sahara tra Ciad e Libia. Le piste del deserto vi passano accanto; un guasto può essere mortale.",
+      "en": "Volcanic mountains in the Sahara between Chad and Libya. Desert tracks pass by them; a breakdown can be life-threatening."
+    },
+    "108": {
+      "name": "Ahaggar",
+      "type": "Gebirge",
+      "de": "Hochgebirge in der algerischen Sahara bei Tamanrasset. Auf der Route aus dem Sahel drohen Hitze, kalte Nächte und Abschiebungen in die Wüste.",
+      "fr": "Haute montagne dans le Sahara algérien, près de Tamanrasset. Sur la route depuis le Sahel, on risque la chaleur, des nuits froides et des expulsions dans le désert.",
+      "it": "Alta montagna nel Sahara algerino, vicino a Tamanrasset. Sulla rotta dal Sahel si rischiano caldo, notti fredde ed espulsioni nel deserto.",
+      "en": "High mountains in the Algerian Sahara near Tamanrasset. On the route from the Sahel, people face heat, cold nights and deportations into the desert."
+    },
+    "109": {
+      "name": "Atlas Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Marokko, Algerien und Tunesien. Wer zur Küste oder zu den spanischen Exklaven Ceuta und Melilla will, ist Kälte, Hunger und Razzien ausgesetzt.",
+      "fr": "Montagnes du Maroc, de l'Algérie et de la Tunisie. Ceux qui veulent rejoindre la côte ou les enclaves espagnoles de Ceuta et Melilla affrontent froid, faim et rafles.",
+      "it": "Montagne di Marocco, Algeria e Tunisia. Chi vuole raggiungere la costa o le enclavi spagnole di Ceuta e Melilla affronta freddo, fame e retate.",
+      "en": "Mountains in Morocco, Algeria and Tunisia. People trying to reach the coast or the Spanish enclaves of Ceuta and Melilla face cold, hunger and raids."
+    },
+    "110": {
+      "name": "Brazillian Highlands",
+      "type": "Gebirge",
+      "de": "Gebirge in Südamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Sud America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South America, far from the migration routes into Europe."
+    },
+    "111": {
+      "name": "Guianan Highlands",
+      "type": "Gebirge",
+      "de": "Gebirge in Südamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Sud America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South America, far from the migration routes into Europe."
+    },
+    "112": {
+      "name": "Andes",
+      "type": "Gebirge",
+      "de": "Gebirge in Südamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Sud America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South America, far from the migration routes into Europe."
+    },
+    "113": {
+      "name": "Sierra Madre",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "114": {
+      "name": "Appalachian Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "115": {
+      "name": "Sierra Nevada",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "116": {
+      "name": "Coastal Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "117": {
+      "name": "Cascade Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "118": {
+      "name": "Coastal Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "119": {
+      "name": "Alasaka Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "120": {
+      "name": "Mackenzie Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "121": {
+      "name": "Rocky Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "122": {
+      "name": "Appenines",
+      "type": "Gebirge",
+      "de": "Gebirge in Italien. Die meisten reisen nach der Ankunft mit Zug oder Bus weiter; gefährlicher sind die Wege über die Alpen.",
+      "fr": "Montagnes d'Italie. La plupart poursuivent leur route en train ou en bus après l'arrivée ; les chemins à travers les Alpes sont plus dangereux.",
+      "it": "Montagne in Italia. Dopo l'arrivo la maggior parte prosegue in treno o in autobus; più pericolosi sono i passaggi attraverso le Alpi.",
+      "en": "Mountains in Italy. After arrival, most people continue by train or bus; the paths across the Alps are more dangerous."
+    },
+    "123": {
+      "name": "Kunlan Shan",
+      "type": "Gebirge",
+      "de": "Gebirge in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in Central Asia, far from the migration routes into Europe."
+    },
+    "124": {
+      "name": "Zagros",
+      "type": "Gebirge",
+      "de": "Gebirge im Westen Irans an der Grenze zum Irak und zur Türkei. Wer aus Afghanistan Richtung Türkei zieht, quert oft zu Fuss die Grenzberge, im Winter bei Schnee und Kälte.",
+      "fr": "Montagnes de l'ouest de l'Iran, à la frontière de l'Irak et de la Turquie. Venant d'Afghanistan, beaucoup franchissent à pied les montagnes frontalières vers la Turquie, en hiver dans la neige et le froid.",
+      "it": "Montagne nell'Iran occidentale al confine con Iraq e Turchia. Chi arriva dall'Afghanistan attraversa spesso a piedi le montagne di confine verso la Turchia, d'inverno tra neve e freddo.",
+      "en": "Mountains in western Iran on the border with Iraq and Türkiye. People coming from Afghanistan often cross the border mountains to Türkiye on foot, in winter through snow and cold."
+    },
+    "125": {
+      "name": "Elburz Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge im Norden Irans südlich des Kaspischen Meers: hohe Pässe, Schnee und Kälte.",
+      "fr": "Montagnes du nord de l'Iran, au sud de la mer Caspienne : cols élevés, neige et froid.",
+      "it": "Montagne nel nord dell'Iran, a sud del Mar Caspio: valichi alti, neve e freddo.",
+      "en": "Mountains in northern Iran, south of the Caspian Sea: high passes, snow and cold."
+    },
+    "126": {
+      "name": "Brooks Range",
+      "type": "Gebirge",
+      "de": "Gebirge in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in North America, far from the migration routes into Europe."
+    },
+    "127": {
+      "name": "Bie Plateau",
+      "type": "Gebirge",
+      "de": "Gebirge im südlichen Afrika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Afrique australe, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne nell'Africa meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in southern Africa, far from the migration routes into Europe."
+    },
+    "128": {
+      "name": "Pegunungan Iran",
+      "type": "Gebirge",
+      "de": "Gebirge in Südostasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie du Sud-Est, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne nel Sud-est asiatico, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South-East Asia, far from the migration routes into Europe."
+    },
+    "129": {
+      "name": "Sulawesi Mountains",
+      "type": "Gebirge",
+      "de": "Gebirge in Südostasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie du Sud-Est, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne nel Sud-est asiatico, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South-East Asia, far from the migration routes into Europe."
+    },
+    "130": {
+      "name": "Danakil",
+      "type": "Desert",
+      "de": "Eine der heissesten Gegenden der Erde, zwischen Eritrea, Äthiopien und Dschibuti. Wer hier zu Fuss unterwegs ist, riskiert Hitzschlag und Verdursten.",
+      "fr": "L'une des régions les plus chaudes de la Terre, entre l'Érythrée, l'Éthiopie et Djibouti. Qui la traverse à pied risque le coup de chaleur et la déshydratation.",
+      "it": "Una delle zone più calde della Terra, tra Eritrea, Etiopia e Gibuti. Chi la attraversa a piedi rischia il colpo di calore e la disidratazione.",
+      "en": "One of the hottest places on Earth, between Eritrea, Ethiopia and Djibouti. Crossing it on foot means risking heatstroke and dying of thirst."
+    },
+    "131": {
+      "name": "Negev Desert",
+      "type": "Desert",
+      "de": "Wüste im Süden Israels an der Grenze zu Ägypten. Ein Grenzzaun hat die frühere Route aus Ostafrika weitgehend geschlossen.",
+      "fr": "Désert au sud d'Israël, à la frontière égyptienne. Une clôture frontalière a presque entièrement fermé l'ancienne route depuis l'Afrique de l'Est.",
+      "it": "Deserto nel sud di Israele al confine con l'Egitto. Una recinzione di confine ha quasi chiuso la vecchia rotta dall'Africa orientale.",
+      "en": "Desert in southern Israel on the border with Egypt. A border fence has largely closed the former route from East Africa."
+    },
+    "132": {
+      "name": "Simpson Desert",
+      "type": "Desert",
+      "de": "Wüste in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Australia, far from the migration routes into Europe."
+    },
+    "133": {
+      "name": "Kavir Desert",
+      "type": "Desert",
+      "de": "Salzwüste im Norden Irans. Wer Iran ohne Papiere durchquert, meidet Kontrollen und muss oft lange Strecken durch unwirtliches Gelände.",
+      "fr": "Désert de sel au nord de l'Iran. Qui traverse l'Iran sans papiers évite les contrôles et doit souvent parcourir de longues distances en terrain hostile.",
+      "it": "Deserto salato nel nord dell'Iran. Chi attraversa l'Iran senza documenti evita i controlli e deve spesso percorrere lunghe distanze in terreno ostile.",
+      "en": "Salt desert in northern Iran. People crossing Iran without papers avoid checks and often have to cover long distances through hostile terrain."
+    },
+    "134": {
+      "name": "CHIHUAHUAN DESERT",
+      "type": "Desert",
+      "de": "Wüste in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in North America, far from the migration routes into Europe."
+    },
+    "135": {
+      "name": "SONORAN DESERT",
+      "type": "Desert",
+      "de": "Wüste in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in North America, far from the migration routes into Europe."
+    },
+    "136": {
+      "name": "Mu Us Desert",
+      "type": "Desert",
+      "de": "Wüste in Ostasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie de l'Est, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia orientale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in East Asia, far from the migration routes into Europe."
+    },
+    "137": {
+      "name": "TAKLIMAKAN DESERT",
+      "type": "Desert",
+      "de": "Wüste in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Central Asia, far from the migration routes into Europe."
+    },
+    "138": {
+      "name": "CORD. CENTRAL",
+      "type": "Gebirge",
+      "de": "Gebirge in Südamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Amérique du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Sud America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South America, far from the migration routes into Europe."
+    },
+    "139": {
+      "name": "NAMIB DESERT",
+      "type": "Desert",
+      "de": "Wüste im südlichen Afrika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Afrique australe, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto nell'Africa meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in southern Africa, far from the migration routes into Europe."
+    },
+    "140": {
+      "name": "NUBIAN DESERT",
+      "type": "Desert",
+      "de": "Wüste im Nordosten des Sudans. Auf dem Weg nach Ägypten oder Libyen drohen Hitze, Wassermangel und Überfälle.",
+      "fr": "Désert au nord-est du Soudan. Sur la route de l'Égypte ou de la Libye, on risque la chaleur, le manque d'eau et les attaques.",
+      "it": "Deserto nel nord-est del Sudan. Sulla strada verso l'Egitto o la Libia si rischiano caldo, mancanza d'acqua e aggressioni.",
+      "en": "Desert in north-eastern Sudan. On the way to Egypt or Libya, people face heat, lack of water and robbery."
+    },
+    "141": {
+      "name": "GREAT SANDY DESERT",
+      "type": "Desert",
+      "de": "Wüste in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Australia, far from the migration routes into Europe."
+    },
+    "142": {
+      "name": "LIBYAN DESERT",
+      "type": "Desert",
+      "de": "Östlicher Teil der Sahara zwischen Libyen, Ägypten und Sudan. Wer aus dem Sudan nach Libyen will, durchquert sie meist mit Schleppern, ohne Schutz vor Hitze und Durst.",
+      "fr": "Partie orientale du Sahara entre la Libye, l'Égypte et le Soudan. Pour aller du Soudan en Libye, on la traverse le plus souvent avec des passeurs, sans protection contre la chaleur et la soif.",
+      "it": "Parte orientale del Sahara tra Libia, Egitto e Sudan. Chi vuole andare dal Sudan in Libia la attraversa per lo più con i trafficanti, senza riparo dal caldo e dalla sete.",
+      "en": "Eastern part of the Sahara between Libya, Egypt and Sudan. People going from Sudan to Libya usually cross it with smugglers, without protection from heat and thirst."
+    },
+    "143": {
+      "name": "GREAT VICTORIA DESERT",
+      "type": "Desert",
+      "de": "Wüste in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Australia, far from the migration routes into Europe."
+    },
+    "144": {
+      "name": "THAR DESERT",
+      "type": "Desert",
+      "de": "Wüste in Südasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in South Asia, far from the migration routes into Europe."
+    },
+    "145": {
+      "name": "SYRIAN DESERT",
+      "type": "Desert",
+      "de": "Steppe und Wüste zwischen Syrien, Irak und Jordanien. Wer hier flieht, ist Hitze, kalten Nächten, bewaffneten Gruppen und geschlossenen Grenzen ausgesetzt.",
+      "fr": "Steppe et désert entre la Syrie, l'Irak et la Jordanie. Ceux qui fuient ici affrontent la chaleur, des nuits froides, des groupes armés et des frontières fermées.",
+      "it": "Steppa e deserto tra Siria, Iraq e Giordania. Chi fugge qui affronta caldo, notti fredde, gruppi armati e confini chiusi.",
+      "en": "Steppe and desert between Syria, Iraq and Jordan. People fleeing here face heat, cold nights, armed groups and closed borders."
+    },
+    "146": {
+      "name": "GARAGUM DESERT",
+      "type": "Desert",
+      "de": "Wüste in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Central Asia, far from the migration routes into Europe."
+    },
+    "147": {
+      "name": "QIZILQUM DESERT",
+      "type": "Desert",
+      "de": "Wüste in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Central Asia, far from the migration routes into Europe."
+    },
+    "148": {
+      "name": "DESIERTO DE ATACAMA",
+      "type": "Desert",
+      "de": "Wüste in Südamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Amérique du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Sud America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in South America, far from the migration routes into Europe."
+    },
+    "150": {
+      "name": "KARAKORAM RA.",
+      "type": "Gebirge",
+      "de": "Gebirge in Südasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Montagnes en Asie du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Montagne in Asia meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Mountains in South Asia, far from the migration routes into Europe."
+    },
+    "151": {
+      "name": "BETPAQDALA DESERT",
+      "type": "Desert",
+      "de": "Wüste in Zentralasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie centrale, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia centrale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Central Asia, far from the migration routes into Europe."
+    },
+    "152": {
+      "name": "RUB’ AL KHALI",
+      "type": "Desert",
+      "de": "Grösste Sandwüste der Welt im Süden der Arabischen Halbinsel; lebensfeindlich und fern von jeder Hilfe.",
+      "fr": "Plus grand désert de sable du monde, au sud de la péninsule Arabique ; hostile à la vie et loin de toute aide.",
+      "it": "Il più grande deserto di sabbia del mondo, nel sud della penisola arabica; ostile alla vita e lontano da ogni aiuto.",
+      "en": "The largest sand desert in the world, in the south of the Arabian Peninsula; hostile to life and far from any help."
+    },
+    "153": {
+      "name": "KALAHARI DESERT",
+      "type": "Desert",
+      "de": "Wüste im südlichen Afrika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Afrique australe, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto nell'Africa meridionale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in southern Africa, far from the migration routes into Europe."
+    },
+    "155": {
+      "name": "GOBI DESERT",
+      "type": "Desert",
+      "de": "Wüste in Ostasien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Asie de l'Est, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Asia orientale, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in East Asia, far from the migration routes into Europe."
+    },
+    "156": {
+      "name": null,
+      "type": "Desert",
+      "de": "Wüste in Nordamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Amérique du Nord, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Nord America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in North America, far from the migration routes into Europe."
+    },
+    "157": {
+      "name": null,
+      "type": "Desert",
+      "de": "Wüste in Südamerika, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Amérique du Sud, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Sud America, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in South America, far from the migration routes into Europe."
+    },
+    "158": {
+      "name": null,
+      "type": "Desert",
+      "de": "Sandwüste im Norden Saudi-Arabiens. Weite Strecken ohne Wasser, Schatten und Hilfe.",
+      "fr": "Désert de sable au nord de l'Arabie saoudite. De longues distances sans eau, sans ombre et sans aide.",
+      "it": "Deserto di sabbia nel nord dell'Arabia Saudita. Lunghe distanze senza acqua, ombra né aiuto.",
+      "en": "Sand desert in northern Saudi Arabia. Long distances without water, shade or help."
+    },
+    "159": {
+      "name": null,
+      "type": "Desert",
+      "de": "Wüstengebiet in Zentralarabien (Saudi-Arabien). Weite Strecken ohne Wasser, Schatten und Hilfe.",
+      "fr": "Zone désertique au centre de l'Arabie (Arabie saoudite). De longues distances sans eau, sans ombre et sans aide.",
+      "it": "Zona desertica nell'Arabia centrale (Arabia Saudita). Lunghe distanze senza acqua, ombra né aiuto.",
+      "en": "Desert area in central Arabia (Saudi Arabia). Long distances without water, shade or help."
+    },
+    "160": {
+      "name": null,
+      "type": "Desert",
+      "de": "Sinai-Halbinsel zwischen Ägypten und Israel. In den 2010er-Jahren wurden hier Geflüchtete aus Eritrea und Sudan entführt und erpresst; heute sind die Grenzen stark abgeriegelt.",
+      "fr": "Péninsule du Sinaï entre l'Égypte et Israël. Dans les années 2010, des réfugié·e·s d'Érythrée et du Soudan y ont été enlevé·e·s et rançonné·e·s ; aujourd'hui, les frontières sont très fermées.",
+      "it": "Penisola del Sinai tra Egitto e Israele. Negli anni 2010 qui rifugiati dall'Eritrea e dal Sudan sono stati rapiti e ricattati; oggi i confini sono fortemente chiusi.",
+      "en": "Sinai Peninsula between Egypt and Israel. In the 2010s, refugees from Eritrea and Sudan were kidnapped and extorted here; today the borders are tightly sealed."
+    },
+    "161": {
+      "name": null,
+      "type": "Desert",
+      "de": "Wüste in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Australia, far from the migration routes into Europe."
+    },
+    "162": {
+      "name": null,
+      "type": "Desert",
+      "de": "Wüste in Australien, weit abseits der Fluchtrouten nach Europa.",
+      "fr": "Désert en Australie, loin des routes migratoires vers l'Europe.",
+      "it": "Deserto in Australia, lontano dalle rotte migratorie verso l'Europa.",
+      "en": "Desert in Australia, far from the migration routes into Europe."
+    },
+    "163": {
+      "name": null,
+      "type": "Desert",
+      "de": "Wüste Lut im Osten Irans, eine der heissesten Gegenden der Erde. Wer ohne Papiere aus Afghanistan durch Iran zieht, meidet Strassen und gerät in extreme Hitze.",
+      "fr": "Désert de Lut à l'est de l'Iran, l'une des régions les plus chaudes de la Terre. Qui traverse l'Iran sans papiers depuis l'Afghanistan évite les routes et s'expose à une chaleur extrême.",
+      "it": "Deserto di Lut nell'Iran orientale, una delle zone più calde della Terra. Chi attraversa l'Iran senza documenti dall'Afghanistan evita le strade e si espone a un caldo estremo.",
+      "en": "Lut Desert in eastern Iran, one of the hottest places on Earth. People crossing Iran from Afghanistan without papers avoid roads and are exposed to extreme heat."
+    },
+    "164": {
+      "name": "SAHARA",
+      "type": "Desert",
+      "de": "Grösste Wüste der Welt. Auf der Route über Niger (Agadez) nach Libyen fahren Menschen tagelang auf überladenen Pick-ups; bei Pannen drohen Verdursten und Hitzetod.",
+      "fr": "Plus grand désert du monde. Sur la route du Niger (Agadez) vers la Libye, on voyage des jours sur des pick-up surchargés ; une panne peut signifier la mort de soif ou de chaleur.",
+      "it": "Il deserto più grande del mondo. Sulla rotta dal Niger (Agadez) alla Libia si viaggia per giorni su pick-up sovraccarichi; un guasto può significare morire di sete o di caldo.",
+      "en": "The largest desert in the world. On the route via Niger (Agadez) to Libya, people travel for days on overloaded pickups; a breakdown can mean dying of thirst or heat."
+    },
+    "165": {
+      "name": "Kaspisches Meer",
+      "type": "Meer",
+      "de": "Binnenmeer zwischen Europa und Asien. Für die Fluchtrouten nach Europa spielt es kaum eine Rolle.",
+      "fr": "Mer intérieure entre l'Europe et l'Asie. Elle ne joue guère de rôle pour les routes migratoires vers l'Europe.",
+      "it": "Mare interno tra Europa e Asia. Ha un ruolo marginale per le rotte migratorie verso l'Europa.",
+      "en": "Inland sea between Europe and Asia. It plays hardly any role for the migration routes into Europe."
+    },
+    "166": {
+      "name": "Mittelmeer",
+      "type": "Meer",
+      "de": "Die zentrale Mittelmeerroute gilt als eine der tödlichsten Fluchtrouten der Welt: überfüllte, seeuntaugliche Boote, Kentern, Ertrinken und Rückführungen nach Libyen.",
+      "fr": "La route de la Méditerranée centrale est l'une des routes migratoires les plus meurtrières au monde : bateaux surchargés et en mauvais état, naufrages, noyades et renvois vers la Libye.",
+      "it": "La rotta del Mediterraneo centrale è una delle rotte migratorie più mortali al mondo: barche sovraffollate e inadatte, naufragi, annegamenti e respingimenti verso la Libia.",
+      "en": "The Central Mediterranean route is one of the deadliest migration routes in the world: overcrowded, unseaworthy boats, capsizing, drowning and returns to Libya."
+    },
+    "178": {
+      "name": "Pushbacks Kroatien → Bosnien und Herzegowina",
+      "type": "Grenze",
+      "de": "BVMN: 183 Zeugenaussagen (2022–2026) zu Zurückweisungen von Kroatien nach Bosnien und Herzegowina, rund 2083 Menschen. Gewalt in 89 % der Berichte. Handys/Geld abgenommen oder zerstört in 67 %. Asylgesuch in 59 %.",
+      "fr": "BVMN : 183 témoignages (2022–2026) de refoulements de Croatie vers la Bosnie-Herzégovine, environ 2083 personnes. Violence dans 89 % des récits. Téléphones/argent confisqués ou détruits dans 67 %. Demande d'asile dans 59 %.",
+      "it": "BVMN: 183 testimonianze (2022–2026) di respingimenti dalla Croazia verso la Bosnia ed Erzegovina, circa 2083 persone. Violenza nel 89 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 67 %. Richiesta d'asilo nel 59 %.",
+      "en": "BVMN: 183 testimonies (2022–2026) of pushbacks from Croatia to Bosnia and Herzegovina, about 2083 people. Violence in 89 % of reports. Phones/money taken or destroyed in 67 %. Asylum requested in 59 %."
+    },
+    "179": {
+      "name": "Pushbacks Ungarn → Serbien",
+      "type": "Grenze",
+      "de": "BVMN: 119 Zeugenaussagen (2022–2026) zu Zurückweisungen von Ungarn nach Serbien, rund 2023 Menschen. Gewalt in 95 % der Berichte. Handys/Geld abgenommen oder zerstört in 58 %. Asylgesuch in 13 %.",
+      "fr": "BVMN : 119 témoignages (2022–2026) de refoulements d'Hongrie vers la Serbie, environ 2023 personnes. Violence dans 95 % des récits. Téléphones/argent confisqués ou détruits dans 58 %. Demande d'asile dans 13 %.",
+      "it": "BVMN: 119 testimonianze (2022–2026) di respingimenti dall'Ungheria verso la Serbia, circa 2023 persone. Violenza nel 95 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 58 %. Richiesta d'asilo nel 13 %.",
+      "en": "BVMN: 119 testimonies (2022–2026) of pushbacks from Hungary to Serbia, about 2023 people. Violence in 95 % of reports. Phones/money taken or destroyed in 58 %. Asylum requested in 13 %."
+    },
+    "180": {
+      "name": "Pushbacks Griechenland → Türkei",
+      "type": "Grenze",
+      "de": "BVMN: 49 Zeugenaussagen (2022–2024) zu Zurückweisungen von Griechenland in die Türkei, rund 3217 Menschen. Gewalt in 100 % der Berichte. Handys/Geld abgenommen oder zerstört in 94 %. Asylgesuch in 40 %.",
+      "fr": "BVMN : 49 témoignages (2022–2024) de refoulements de Grèce vers la Turquie, environ 3217 personnes. Violence dans 100 % des récits. Téléphones/argent confisqués ou détruits dans 94 %. Demande d'asile dans 40 %.",
+      "it": "BVMN: 49 testimonianze (2022–2024) di respingimenti dalla Grecia verso la Turchia, circa 3217 persone. Violenza nel 100 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 94 %. Richiesta d'asilo nel 40 %.",
+      "en": "BVMN: 49 testimonies (2022–2024) of pushbacks from Greece to Türkiye, about 3217 people. Violence in 100 % of reports. Phones/money taken or destroyed in 94 %. Asylum requested in 40 %."
+    },
+    "181": {
+      "name": "Pushbacks Bulgarien → Türkei",
+      "type": "Grenze",
+      "de": "BVMN: 48 Zeugenaussagen (2022–2025) zu Zurückweisungen von Bulgarien in die Türkei, rund 589 Menschen. Gewalt in 100 % der Berichte. Handys/Geld abgenommen oder zerstört in 96 %. Asylgesuch in 39 %.",
+      "fr": "BVMN : 48 témoignages (2022–2025) de refoulements de Bulgarie vers la Turquie, environ 589 personnes. Violence dans 100 % des récits. Téléphones/argent confisqués ou détruits dans 96 %. Demande d'asile dans 39 %.",
+      "it": "BVMN: 48 testimonianze (2022–2025) di respingimenti dalla Bulgaria verso la Turchia, circa 589 persone. Violenza nel 100 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 96 %. Richiesta d'asilo nel 39 %.",
+      "en": "BVMN: 48 testimonies (2022–2025) of pushbacks from Bulgaria to Türkiye, about 589 people. Violence in 100 % of reports. Phones/money taken or destroyed in 96 %. Asylum requested in 39 %."
+    },
+    "182": {
+      "name": "Pushbacks Nordmazedonien → Griechenland",
+      "type": "Grenze",
+      "de": "BVMN: 17 Zeugenaussagen (2022–2023) zu Zurückweisungen von Nordmazedonien nach Griechenland, rund 117 Menschen. Gewalt in 71 % der Berichte. Handys/Geld abgenommen oder zerstört in 12 %. Asylgesuch in 47 %.",
+      "fr": "BVMN : 17 témoignages (2022–2023) de refoulements de Macédoine du Nord vers la Grèce, environ 117 personnes. Violence dans 71 % des récits. Téléphones/argent confisqués ou détruits dans 12 %. Demande d'asile dans 47 %.",
+      "it": "BVMN: 17 testimonianze (2022–2023) di respingimenti dalla Macedonia del Nord verso la Grecia, circa 117 persone. Violenza nel 71 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 12 %. Richiesta d'asilo nel 47 %.",
+      "en": "BVMN: 17 testimonies (2022–2023) of pushbacks from North Macedonia to Greece, about 117 people. Violence in 71 % of reports. Phones/money taken or destroyed in 12 %. Asylum requested in 47 %."
+    },
+    "183": {
+      "name": "Pushbacks Rumänien → Serbien",
+      "type": "Grenze",
+      "de": "BVMN: 16 Zeugenaussagen (2022) zu Zurückweisungen von Rumänien nach Serbien, rund 122 Menschen. Gewalt in 94 % der Berichte. Handys/Geld abgenommen oder zerstört in 56 %. Asylgesuch in 31 %.",
+      "fr": "BVMN : 16 témoignages (2022) de refoulements de Roumanie vers la Serbie, environ 122 personnes. Violence dans 94 % des récits. Téléphones/argent confisqués ou détruits dans 56 %. Demande d'asile dans 31 %.",
+      "it": "BVMN: 16 testimonianze (2022) di respingimenti dalla Romania verso la Serbia, circa 122 persone. Violenza nel 94 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 56 %. Richiesta d'asilo nel 31 %.",
+      "en": "BVMN: 16 testimonies (2022) of pushbacks from Romania to Serbia, about 122 people. Violence in 94 % of reports. Phones/money taken or destroyed in 56 %. Asylum requested in 31 %."
+    },
+    "184": {
+      "name": "Pushbacks Kroatien → Serbien",
+      "type": "Grenze",
+      "de": "BVMN: 15 Zeugenaussagen (2022–2023) zu Zurückweisungen von Kroatien nach Serbien, rund 72 Menschen. Gewalt in 73 % der Berichte. Handys/Geld abgenommen oder zerstört in 67 %. Asylgesuch in 54 %.",
+      "fr": "BVMN : 15 témoignages (2022–2023) de refoulements de Croatie vers la Serbie, environ 72 personnes. Violence dans 73 % des récits. Téléphones/argent confisqués ou détruits dans 67 %. Demande d'asile dans 54 %.",
+      "it": "BVMN: 15 testimonianze (2022–2023) di respingimenti dalla Croazia verso la Serbia, circa 72 persone. Violenza nel 73 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 67 %. Richiesta d'asilo nel 54 %.",
+      "en": "BVMN: 15 testimonies (2022–2023) of pushbacks from Croatia to Serbia, about 72 people. Violence in 73 % of reports. Phones/money taken or destroyed in 67 %. Asylum requested in 54 %."
+    },
+    "185": {
+      "name": "Pushbacks Griechenland → Türkei (auf See)",
+      "type": "Grenze",
+      "de": "BVMN: 9 Zeugenaussagen (2022–2025) zu Zurückweisungen auf See von Griechenland Richtung Türkei, rund 315 Menschen. Gewalt in 100 % der Berichte. Handys/Geld abgenommen oder zerstört in 78 %. Asylgesuch in 50 %.",
+      "fr": "BVMN : 9 témoignages (2022–2025) de refoulements en mer de Grèce vers la Turquie, environ 315 personnes. Violence dans 100 % des récits. Téléphones/argent confisqués ou détruits dans 78 %. Demande d'asile dans 50 %.",
+      "it": "BVMN: 9 testimonianze (2022–2025) di respingimenti in mare dalla Grecia verso la Turchia, circa 315 persone. Violenza nel 100 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 78 %. Richiesta d'asilo nel 50 %.",
+      "en": "BVMN: 9 testimonies (2022–2025) of pushbacks at sea from Greece to Türkiye, about 315 people. Violence in 100 % of reports. Phones/money taken or destroyed in 78 %. Asylum requested in 50 %."
+    },
+    "186": {
+      "name": "Pushbacks Bosnien und Herzegowina → Serbien",
+      "type": "Grenze",
+      "de": "BVMN: 6 Zeugenaussagen (2023–2024) zu Zurückweisungen von Bosnien und Herzegowina nach Serbien, rund 44 Menschen. Gewalt in 100 % der Berichte. Handys/Geld abgenommen oder zerstört in 50 %. Asylgesuch in 25 %.",
+      "fr": "BVMN : 6 témoignages (2023–2024) de refoulements de Bosnie-Herzégovine vers la Serbie, environ 44 personnes. Violence dans 100 % des récits. Téléphones/argent confisqués ou détruits dans 50 %. Demande d'asile dans 25 %.",
+      "it": "BVMN: 6 testimonianze (2023–2024) di respingimenti dalla Bosnia ed Erzegovina verso la Serbia, circa 44 persone. Violenza nel 100 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 50 %. Richiesta d'asilo nel 25 %.",
+      "en": "BVMN: 6 testimonies (2023–2024) of pushbacks from Bosnia and Herzegovina to Serbia, about 44 people. Violence in 100 % of reports. Phones/money taken or destroyed in 50 %. Asylum requested in 25 %."
+    },
+    "187": {
+      "name": "Pushbacks Deutschland → Österreich",
+      "type": "Grenze",
+      "de": "BVMN: 6 Zeugenaussagen (2022) zu Zurückweisungen von Deutschland nach Österreich, rund 17 Menschen. Gewalt in 17 % der Berichte. Asylgesuch in 100 %.",
+      "fr": "BVMN : 6 témoignages (2022) de refoulements d'Allemagne vers l'Autriche, environ 17 personnes. Violence dans 17 % des récits. Demande d'asile dans 100 %.",
+      "it": "BVMN: 6 testimonianze (2022) di respingimenti dalla Germania verso l'Austria, circa 17 persone. Violenza nel 17 % dei racconti. Richiesta d'asilo nel 100 %.",
+      "en": "BVMN: 6 testimonies (2022) of pushbacks from Germany to Austria, about 17 people. Violence in 17 % of reports. Asylum requested in 100 %."
+    },
+    "188": {
+      "name": "Pushbacks Italien → Griechenland (auf See)",
+      "type": "Grenze",
+      "de": "BVMN: 5 Zeugenaussagen (2022) zu Zurückweisungen auf See von Italien Richtung Griechenland, rund 5 Menschen. Gewalt in 80 % der Berichte. Handys/Geld abgenommen oder zerstört in 20 %. Asylgesuch in 50 %.",
+      "fr": "BVMN : 5 témoignages (2022) de refoulements en mer d'Italie vers la Grèce, environ 5 personnes. Violence dans 80 % des récits. Téléphones/argent confisqués ou détruits dans 20 %. Demande d'asile dans 50 %.",
+      "it": "BVMN: 5 testimonianze (2022) di respingimenti in mare dall'Italia verso la Grecia, circa 5 persone. Violenza nel 80 % dei racconti. Telefoni/denaro sequestrati o distrutti nel 20 %. Richiesta d'asilo nel 50 %.",
+      "en": "BVMN: 5 testimonies (2022) of pushbacks at sea from Italy to Greece, about 5 people. Violence in 80 % of reports. Phones/money taken or destroyed in 20 %. Asylum requested in 50 %."
+    }
+  }
+}

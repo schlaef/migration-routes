@@ -19,8 +19,7 @@ categories are listed in [section F](#f-data-sources-for-new-obstacle-categories
 
 | # | Priority | Issue | Proposed fix |
 |---|----------|-------|--------------|
-| D1 | High | `Weight` is `1` for all 99 obstacles, so the analysis cannot distinguish routes. | Assign severity weights 1–10 per obstacle (e.g. open sea crossings 9–10, Sahara transit 8–9, high mountain passes 5–7). |
-| D2 | High | `Description` is empty for all 99 obstacles; the obstacle list shows titles only. | Write a short, sourced description per obstacle (what the danger is and who is affected). |
+| D2 | High | `Description` is empty for all 99 obstacles, so no danger in the list can be expanded. | Write a short, sourced description per obstacle (what the danger is and who is affected). |
 | D3 | High | Only `Gebirge`, `Desert` and `Meer` exist. No border, detention, exploitation, health or terrain obstacles, so those categories, their images and reflection prompts never appear. | **Border:** pushback zones per border can be generated with `scripts/build_pushback_zones.py` (BVMN data) and appended. Still missing: border fences (Evros/Meriç, Hungary–Serbia), Libyan detention centres, smuggling hubs (Agadez), border rivers (Evros, Drina, Una). See section F. |
 | D4 | Medium | The 66 `Gebirge` polygons are a worldwide copy of World Mountain Ranges (Antarctica, Australia, Siberia, …), unrelated to routes into Europe. | Delete polygons outside the study area (roughly Sahel → Middle East → Europe); keep e.g. Alps, Pyrenees, Carpathians, Caucasus, Taurus, Zagros, Hindu Kush, Balkan ranges. |
 | D5 | Medium | 8 `Desert` polygons, including the most route-relevant ones, have no `Name`; they appear as "Obstacle". | Fill in `Name` for all polygons (e.g. "Sahara – Niger transit corridor"). |
@@ -33,7 +32,6 @@ categories are listed in [section F](#f-data-sources-for-new-obstacle-categories
 
 | # | Priority | Issue | Proposed fix |
 |---|----------|-------|--------------|
-| C1 | High | `src/analyzer.js` (~lines 362–375): the `hasMaritime` / `hasBorder` / `hasDetention` / `hasTerrain` checks for the narrative texts only match English keywords, so the German categories `Meer` and `Gebirge` never trigger them (`Desert` does). | Reuse `getCategoryDescriptionKey()`, which already handles German names; add tests with German category names. |
 | C2 | Low | `src/config.js` sets `titleField: "Title"`, but the layer's field is `Name`. It works only through a fallback. | Change the default to `titleField: "Name"`. |
 | C4 | Low | Production build emits a chunk > 2 MB (mostly ArcGIS SDK). | Code-split via dynamic `import()` or configure chunking. |
 
