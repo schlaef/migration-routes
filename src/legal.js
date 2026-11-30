@@ -104,7 +104,7 @@ export const SOFTWARE = [
 /**
  * All embedded videos (category videos and film/literature videos), for the source list.
  * Each entry: { video, context } where context names the category or work.
- * categoryVideos: the content of src/assets/categories/videos.json.
+ * categoryVideos: the content of src/assets/media/videos.json.
  */
 export function getEmbeddedVideos(categoryVideos = {}) {
   const fromCategories = Object.entries(categoryVideos).flatMap(([category, entries]) =>

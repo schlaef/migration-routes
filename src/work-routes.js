@@ -13,7 +13,7 @@ import { normalizeVideo } from "./category-videos.js";
  * with the student's own analysis.
  *
  * `videos` (on a route, e.g. a trailer, or on a station, e.g. a scene) use the
- * same fields as src/assets/categories/videos.json: videoId, start, end, kind,
+ * same fields as src/assets/media/videos.json: videoId, start, end, kind,
  * source, sourceUrl, contentWarning. Title and guiding question come from the
  * locale files: workRoutes.<routeId>.videos.<videoKey>.title / .note for route
  * videos and workRoutes.<routeId>.stations.<stationId>.videos.<videoKey>.* for

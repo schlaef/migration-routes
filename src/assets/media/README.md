@@ -1,5 +1,9 @@
 # Category Images and Videos
 
+**Do not add image or video files to the repository; all media are linked.** Images are referenced by their
+https address at the source (e.g. Wikimedia Commons) in `manifest.json`, videos by their YouTube ID in
+`videos.json`. The tests fail if an image entry points to a local file.
+
 ## Images (`manifest.json`)
 
 Images are **only linked, never copied** into the repository. Each entry points to the image file at its

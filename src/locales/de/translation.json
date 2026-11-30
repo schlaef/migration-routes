@@ -349,7 +349,6 @@
     "analyzeDisabledTooltip": "Zeichne zuerst eine Route auf der Karte",
     "clear": "Löschen",
     "clearTooltip": "Alle Routen und die Analyse löschen",
-    "settings": "Einstellungen",
     "guide": "Lernleitfaden",
     "collapsePanel": "Analysefenster einklappen",
     "expandPanel": "Analysefenster ausklappen",
@@ -364,26 +363,6 @@
     "bufferFailed": "Der Korridor der Route konnte nicht berechnet werden ({{detail}}).",
     "queryFailed": "Der Hindernis-Layer konnte nicht abgefragt werden ({{detail}}).",
     "analysisFailed": "Die Route konnte nicht analysiert werden."
-  },
-  "settings": {
-    "title": "Einstellungen für Simulation und Analyse",
-    "description": "Lege die ArcGIS-Online-WebMap, die Breite des Korridors um die Route und die Felder des Hindernis-Layers fest. Die Einstellungen werden in diesem Browser gespeichert.",
-    "webmapId": "Element-ID der ArcGIS-Online-WebMap",
-    "bufferDistance": "Breite des Korridors",
-    "bufferUnit": "Einheit",
-    "units": {
-      "kilometers": "Kilometer (km)",
-      "miles": "Meilen (mi)",
-      "meters": "Meter (m)",
-      "nautical-miles": "Seemeilen (sm)"
-    },
-    "obstacleLayerTitle": "Titel des Hindernis-Layers (in der WebMap)",
-    "obstacleLayerNote": "Dieser Layer bleibt immer unsichtbar, damit die Hindernisse beim Zeichnen nicht zu sehen sind.",
-    "weightField": "Feld für die Gewichtung",
-    "descriptionField": "Feld für die Beschreibung",
-    "reset": "Standardwerte",
-    "cancel": "Abbrechen",
-    "save": "Speichern"
   },
   "phone": {
     "heading": "Das Handy hier",
@@ -465,7 +444,7 @@
         "Analyse: Für die Analyse wird die gezeichnete Route als Geometrie an den Kartendienst von Esri gesendet, ohne Bezug zu einer Person.",
         "Bilder werden nicht in der App gespeichert, sondern direkt von ihrer Quelle geladen (z. B. Wikimedia Commons). Der jeweilige Server erhält dabei technische Daten wie die IP-Adresse.",
         "Videos: Eingebundene Videos werden erst nach einem Klick über youtube-nocookie.com von YouTube (Google) geladen. Erst dann erhält YouTube Daten wie die IP-Adresse.",
-        "Im Browser gespeichert werden nur die gewählte Sprache und die Einstellungen (localStorage) sowie die Adresse für den Zurück-Knopf, nur für diesen Browser-Tab (sessionStorage). Diese Angaben verlassen den Browser nicht.",
+        "Im Browser gespeichert werden nur die gewählte Sprache (localStorage) und die Adresse für den Zurück-Knopf, nur für diesen Browser-Tab (sessionStorage). Diese Angaben verlassen den Browser nicht.",
         "Die App selbst setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und verlangt keine Anmeldung. Schüler:innen geben keine persönlichen Daten ein."
       ]
     }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { CODE_LICENCE, CONTENT_LICENCE, DATA_SOURCES, SOFTWARE, getEmbeddedVideos } from "../legal.js";
 import LicenceNotice from "./LicenceNotice.jsx";
-import categoryVideos from "../assets/categories/videos.json";
+import categoryVideos from "../assets/media/videos.json";
 
 const sectionStyle = { margin: "0 0 1.25rem" };
 const headingStyle = { fontSize: "0.95rem", margin: "0 0 0.5rem" };

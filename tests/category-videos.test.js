@@ -67,7 +67,7 @@ test("videos can be switched off via URL", () => {
 
 test("bundled video manifest only contains embeddable entries", () => {
   const manifest = JSON.parse(
-    readFileSync(new URL("../src/assets/categories/videos.json", import.meta.url), "utf8")
+    readFileSync(new URL("../src/assets/media/videos.json", import.meta.url), "utf8")
   );
   for (const [category, entries] of Object.entries(manifest)) {
     assert.ok(Array.isArray(entries), `${category} must be an array`);

@@ -349,7 +349,6 @@
     "analyzeDisabledTooltip": "Dessine d'abord un itinéraire sur la carte",
     "clear": "Effacer",
     "clearTooltip": "Supprimer tous les itinéraires et l'analyse",
-    "settings": "Paramètres",
     "guide": "Guide pédagogique",
     "collapsePanel": "Réduire le panneau d'analyse",
     "expandPanel": "Développer le panneau d'analyse",
@@ -364,26 +363,6 @@
     "bufferFailed": "Le corridor de l'itinéraire n'a pas pu être calculé ({{detail}}).",
     "queryFailed": "La couche des obstacles n'a pas pu être interrogée ({{detail}}).",
     "analysisFailed": "L'itinéraire n'a pas pu être analysé."
-  },
-  "settings": {
-    "title": "Paramètres de simulation et d'analyse",
-    "description": "Configure la WebMap ArcGIS Online, la largeur du corridor autour de l'itinéraire et les champs de la couche des obstacles. Les paramètres sont enregistrés dans ce navigateur.",
-    "webmapId": "ID de l'élément WebMap ArcGIS Online",
-    "bufferDistance": "Largeur du corridor",
-    "bufferUnit": "Unité",
-    "units": {
-      "kilometers": "Kilomètres (km)",
-      "miles": "Miles (mi)",
-      "meters": "Mètres (m)",
-      "nautical-miles": "Milles nautiques (NM)"
-    },
-    "obstacleLayerTitle": "Titre de la couche des obstacles (dans la WebMap)",
-    "obstacleLayerNote": "Cette couche reste toujours invisible pour que les obstacles ne soient pas visibles pendant le dessin.",
-    "weightField": "Champ du poids",
-    "descriptionField": "Champ de la description",
-    "reset": "Valeurs par défaut",
-    "cancel": "Annuler",
-    "save": "Enregistrer"
   },
   "phone": {
     "heading": "Le téléphone ici",
@@ -465,7 +444,7 @@
         "Analyse : pour l'analyse, l'itinéraire dessiné est envoyé sous forme de géométrie au service cartographique d'Esri, sans lien avec une personne.",
         "Les images ne sont pas stockées dans l'application, mais chargées directement depuis leur source (par exemple Wikimedia Commons). Le serveur concerné reçoit des données techniques comme l'adresse IP.",
         "Vidéos : les vidéos intégrées ne sont chargées depuis YouTube (Google) via youtube-nocookie.com qu'après un clic. Ce n'est qu'alors que YouTube reçoit des données comme l'adresse IP.",
-        "Seuls la langue choisie et les paramètres (localStorage) ainsi que l'adresse du bouton de retour, uniquement pour cet onglet du navigateur (sessionStorage), sont enregistrés dans le navigateur. Ces données ne quittent pas le navigateur.",
+        "Seules la langue choisie (localStorage) et l'adresse du bouton de retour, uniquement pour cet onglet du navigateur (sessionStorage), sont enregistrées dans le navigateur. Ces données ne quittent pas le navigateur.",
         "L'application elle-même ne dépose aucun cookie, n'utilise aucun service d'analyse ou de suivi et ne demande aucune connexion. Les élèves ne saisissent aucune donnée personnelle."
       ]
     }
