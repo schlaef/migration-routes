@@ -45,7 +45,28 @@
     ],
     "mountain": [],
     "detention": [],
-    "border": [],
+    "border": [
+        {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Refugees_waiting_at_Greek-Turkish_Border.jpg/960px-Refugees_waiting_at_Greek-Turkish_Border.jpg",
+            "title": "Refugees waiting at Greek-Turkish Border",
+            "author": "Charismaniac",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Refugees_waiting_at_Greek-Turkish_Border.jpg",
+            "caption": {
+                "de": "Geflüchtete warten vor einer geschlossenen Grenze. Viele harren tagelang im Freien aus, ohne zu wissen, ob sie weiterkommen.",
+                "fr": "Des réfugié·e·s attendent devant une frontière fermée. Beaucoup restent des jours dehors sans savoir s'ils pourront passer.",
+                "it": "Rifugiati attendono davanti a un confine chiuso. Molti restano per giorni all'aperto senza sapere se potranno passare.",
+                "en": "Refugees wait at a closed border. Many stay outdoors for days without knowing whether they will get through."
+            },
+            "alt": {
+                "de": "Eine Menschenmenge wartet im Freien an einem Grenzübergang",
+                "fr": "Une foule attend en plein air à un poste-frontière",
+                "it": "Una folla attende all'aperto a un valico di frontiera",
+                "en": "A crowd of people waiting outdoors at a border crossing"
+            }
+        }
+    ],
     "exploitation": [],
     "health": [],
     "terrain": [],
