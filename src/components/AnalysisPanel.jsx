@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import categoryImages from "../assets/categories/manifest.json";
+import categoryImages from "../assets/media/manifest.json";
 import { getCategoryImages } from "../category-images.js";
-import categoryVideos from "../assets/categories/videos.json";
+import categoryVideos from "../assets/media/videos.json";
 import { getCategoryVideos, localizeText } from "../category-videos.js";
 import LicenceNotice from "./LicenceNotice.jsx";
 import CategoryVideo from "./CategoryVideo.jsx";

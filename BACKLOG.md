@@ -41,11 +41,11 @@ categories are listed in [section F](#f-data-sources-for-new-obstacle-categories
 
 | # | Priority | Issue | Proposed fix |
 |---|----------|-------|--------------|
-| K1 | Medium | `src/assets/categories/videos.json` is empty, so the categories show no videos yet. | Select documentary clips per category (e.g. smugglers' prices for the sea crossing), published by the rights holder (SRF, ARTE, DW, …), with start/end time and guiding question. |
+| K1 | Medium | `src/assets/media/videos.json` is empty, so the categories show no videos yet. | Select documentary clips per category (e.g. smugglers' prices for the sea crossing), published by the rights holder (SRF, ARTE, DW, …), with start/end time and guiding question. |
 | K2 | Medium | Station texts and coordinates of the film and literature routes were written from memory and kept general. | Have a teacher check them against *Io Capitano* and *Nel mare ci sono i coccodrilli*; also check the French titles. |
 | K3 | Medium | Italian and French translations have not been proofread by native speakers. | Review by the language teachers. |
 | K4 | Low | The trailer of *Nel mare ci sono i coccodrilli* was uploaded by a trailer channel (MovieDigger), not the rights holder; it may disappear. | Replace with an official upload if available (`src/work-routes.js`). |
-| K5 | Low | Images exist only for sea, desert and border. | Add images for mountain, detention, exploitation, health and terrain, with source and licence in `manifest.json`. |
+| K5 | Low | Only the sea category has an image (linked from Wikimedia Commons). | Find freely licensed images (e.g. Wikimedia Commons) for desert, mountain, border, detention, exploitation, health and terrain and add them as links with licence notice in `src/assets/media/manifest.json`. |
 | K6 | Low | Some existing German texts use "ß" (e.g. "anschließend"), unusual for Swiss schools. | Replace with "ss" in `src/locales/de/translation.json`. |
 
 ## D. Enhancements

@@ -1,5 +1,5 @@
 /**
- * Images per danger category, listed in src/assets/categories/manifest.json.
+ * Images per danger category, listed in src/assets/media/manifest.json.
  *
  * Images are only linked, never copied into the repository: each entry needs "url", the https
  * address of the image file at its source (the image is loaded from that server, which receives the

@@ -38,7 +38,7 @@ test("images are only linked over https and need a full licence notice", () => {
 });
 
 test("the bundled manifest only contains linked images with licence notices", () => {
-  const manifest = JSON.parse(readFileSync(new URL("../src/assets/categories/manifest.json", import.meta.url), "utf8"));
+  const manifest = JSON.parse(readFileSync(new URL("../src/assets/media/manifest.json", import.meta.url), "utf8"));
   for (const [category, entries] of Object.entries(manifest)) {
     for (const entry of entries) {
       assert.ok(entry.url && !entry.filename, `${category}: images must be linked by url, not stored as files`);
