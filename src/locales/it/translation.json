@@ -349,7 +349,6 @@
     "analyzeDisabledTooltip": "Disegna prima un percorso sulla mappa",
     "clear": "Cancella",
     "clearTooltip": "Elimina tutti i percorsi e l'analisi",
-    "settings": "Impostazioni",
     "guide": "Guida didattica",
     "collapsePanel": "Comprimi il pannello di analisi",
     "expandPanel": "Espandi il pannello di analisi",
@@ -364,26 +363,6 @@
     "bufferFailed": "Non è stato possibile calcolare il corridoio del percorso ({{detail}}).",
     "queryFailed": "Non è stato possibile interrogare il livello degli ostacoli ({{detail}}).",
     "analysisFailed": "Non è stato possibile analizzare il percorso."
-  },
-  "settings": {
-    "title": "Impostazioni di simulazione e analisi",
-    "description": "Configura la WebMap di ArcGIS Online, la larghezza del corridoio intorno al percorso e i campi del livello degli ostacoli. Le impostazioni vengono salvate in questo browser.",
-    "webmapId": "ID dell'elemento WebMap di ArcGIS Online",
-    "bufferDistance": "Larghezza del corridoio",
-    "bufferUnit": "Unità",
-    "units": {
-      "kilometers": "Chilometri (km)",
-      "miles": "Miglia (mi)",
-      "meters": "Metri (m)",
-      "nautical-miles": "Miglia nautiche (NM)"
-    },
-    "obstacleLayerTitle": "Titolo del livello degli ostacoli (nella WebMap)",
-    "obstacleLayerNote": "Questo livello resta sempre invisibile, così gli ostacoli non si vedono durante il disegno.",
-    "weightField": "Campo del peso",
-    "descriptionField": "Campo della descrizione",
-    "reset": "Ripristina i valori predefiniti",
-    "cancel": "Annulla",
-    "save": "Salva"
   },
   "phone": {
     "heading": "Il telefono qui",
@@ -465,7 +444,7 @@
         "Analisi: per l'analisi il percorso disegnato viene inviato come geometria al servizio cartografico di Esri, senza alcun legame con una persona.",
         "Le immagini non sono salvate nell'app, ma caricate direttamente dalla loro fonte (ad esempio Wikimedia Commons). Il server della fonte riceve dati tecnici come l'indirizzo IP.",
         "Video: i video incorporati vengono caricati da YouTube (Google) tramite youtube-nocookie.com solo dopo un clic. Solo allora YouTube riceve dati come l'indirizzo IP.",
-        "Nel browser vengono salvati solo la lingua scelta e le impostazioni (localStorage) e l'indirizzo per il pulsante «indietro», solo per questa scheda del browser (sessionStorage). Questi dati non lasciano il browser.",
+        "Nel browser vengono salvati solo la lingua scelta (localStorage) e l'indirizzo per il pulsante «indietro», solo per questa scheda del browser (sessionStorage). Questi dati non lasciano il browser.",
         "L'app stessa non imposta cookie, non usa servizi di analisi o tracciamento e non richiede alcun accesso. Gli allievi non inseriscono dati personali."
       ]
     }

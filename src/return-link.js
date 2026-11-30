@@ -7,7 +7,7 @@
  * are accepted, so a crafted link cannot run code (e.g. "javascript:").
  *
  * The link is remembered for the browser tab (sessionStorage), so it survives reloads,
- * but it is never written to the saved settings.
+ * but it is not stored beyond the tab.
  */
 
 const STORAGE_KEY = "migration_routes_return_link";

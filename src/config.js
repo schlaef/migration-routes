@@ -1,8 +1,7 @@
 /**
  * Configuration module for Refugee Migration Routes Analyzer
- * All non-static values are configurable here and can be overridden via:
- * 1. URL query parameters (e.g., ?webmap=ID&buffer=50&unit=kilometers&layer=route-obstacles)
- * 2. User Settings dialog in the UI (stored in localStorage)
+ * All non-static values are configurable here and can be overridden via URL query parameters
+ * (e.g., ?webmap=ID&buffer=50&unit=kilometers&layer=route-obstacles).
  */
 
 export const DEFAULT_CONFIG = {
@@ -152,72 +151,36 @@ export function parseUrlParams(searchString = "") {
 }
 
 /**
- * Retrieves saved configuration from localStorage if available.
+ * Removes settings saved by the former settings dialog. They would otherwise keep
+ * overriding the defaults without any way to see or reset them.
  */
-export function getSavedConfig() {
-  if (typeof window === "undefined" || !window.localStorage) return {};
+export function clearSavedConfig(storage = typeof window !== "undefined" ? window.localStorage : null) {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : {};
-  } catch (e) {
-    console.warn("Could not read config from localStorage:", e);
-    return {};
+    storage?.removeItem(STORAGE_KEY);
+  } catch {
+    // Storage may be unavailable (private mode); nothing to clean up then.
   }
 }
 
 /**
- * Saves configuration to localStorage.
- */
-export function saveConfig(newConfig) {
-  if (typeof window === "undefined" || !window.localStorage) return false;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(newConfig));
-    return true;
-  } catch (e) {
-    console.error("Could not save config to localStorage:", e);
-    return false;
-  }
-}
-
-/**
- * Clears saved configuration from localStorage.
- */
-export function clearSavedConfig() {
-  if (typeof window === "undefined" || !window.localStorage) return;
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-  } catch (e) {
-    console.warn("Could not clear saved config:", e);
-  }
-}
-
-export const resetConfig = clearSavedConfig;
-
-/**
- * Returns the effective consolidated configuration by merging:
- * 1. DEFAULT_CONFIG
- * 2. Saved localStorage settings
- * 3. URL query parameters (highest precedence)
+ * Returns the effective configuration: DEFAULT_CONFIG, overridden by URL query parameters.
  */
 export function getConfig(searchString = "") {
   const urlOverrides = parseUrlParams(
     searchString || (typeof window !== "undefined" && window.location ? window.location.search : "")
   );
-  const savedOverrides = getSavedConfig();
+  clearSavedConfig();
 
   return {
     ...DEFAULT_CONFIG,
-    ...savedOverrides,
     ...urlOverrides,
     // Ensure nested objects remain safely merged
     riskThresholds: {
       ...DEFAULT_CONFIG.riskThresholds,
-      ...(savedOverrides.riskThresholds || {}),
       ...(urlOverrides.riskThresholds || {})
     },
     colors: {
       ...DEFAULT_CONFIG.colors,
-      ...(savedOverrides.colors || {}),
       ...(urlOverrides.colors || {})
     }
   };
@@ -228,9 +191,6 @@ if (typeof window !== "undefined") {
   window.AppConfig = {
     DEFAULT_CONFIG,
     parseUrlParams,
-    getSavedConfig,
-    saveConfig,
-    clearSavedConfig,
     getConfig
   };
 }

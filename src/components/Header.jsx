@@ -7,7 +7,6 @@ export default function Header({
   analyzing,
   onAnalyze,
   onClear,
-  onOpenSettings,
   onOpenGuide,
   onOpenLegal,
   panelOpen,
@@ -65,14 +64,6 @@ export default function Header({
         >
           {t("header.clear")}
         </calcite-button>
-
-        <calcite-action
-          text={t("header.settings")}
-          icon="gear"
-          text-enabled={false}
-          onClick={onOpenSettings}
-          title={t("header.settings")}
-        />
 
         <calcite-action
           text={t("header.guide")}

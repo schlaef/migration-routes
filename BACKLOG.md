@@ -35,7 +35,6 @@ categories are listed in [section F](#f-data-sources-for-new-obstacle-categories
 |---|----------|-------|--------------|
 | C1 | High | `src/analyzer.js` (~lines 362–375): the `hasMaritime` / `hasBorder` / `hasDetention` / `hasTerrain` checks for the narrative texts only match English keywords, so the German categories `Meer` and `Gebirge` never trigger them (`Desert` does). | Reuse `getCategoryDescriptionKey()`, which already handles German names; add tests with German category names. |
 | C2 | Low | `src/config.js` sets `titleField: "Title"`, but the layer's field is `Name`. It works only through a fallback. | Change the default to `titleField: "Name"`. |
-| C3 | Low | `src/app.js` (1,011 lines) is not imported anywhere; a leftover of an earlier version. | Delete it. |
 | C4 | Low | Production build emits a chunk > 2 MB (mostly ArcGIS SDK). | Code-split via dynamic `import()` or configure chunking. |
 
 ## C. Content and review
@@ -55,7 +54,7 @@ categories are listed in [section F](#f-data-sources-for-new-obstacle-categories
 |---|----------|------|
 | E1 | Low | Compare several sketched routes side by side (countries crossed, categories, obstacles). |
 | E2 | Low | Teacher "scenario" mode: fixed start and destination via URL parameters, with a set task. |
-| E3 | Low | Data-quality check at startup (all weights equal, empty descriptions, missing names) with a notice in the settings dialog, for teachers who bring their own WebMap. |
+| E3 | Low | Data-quality check at startup (all weights equal, empty descriptions, missing names) with a notice in the app, for teachers who bring their own WebMap. |
 | E4 | Low | Category notes pointing to matching scenes in the works, e.g. "This danger is also shown in *Io Capitano* (station Sahara)" with a link to the "Film & literature" tab, without embedding the video twice. |
 | E5 | Medium | **Works per language in the "Film & literature" tab:** a mapping from each supported locale (`de`, `fr`, `it`, `en`) to the works shown in the tab. When students switch to Italian, Italian films and literature appear (e.g. *Io Capitano*, *Nel mare ci sono i coccodrilli*); in French, French works; in German, German-language works. Supports foreign-language classes working with works in the target language. Implementation idea: a `languages` list per work in `src/work-routes.js` (or a separate locale → work IDs mapping), filtered by the active language, with a fallback when a language has no works yet (show all works, or the English selection). Optionally `?werke=<id>,<id>` lets teachers choose the works explicitly. The works per language should be chosen by the language teachers; each needs stations, coordinates, texts in all four languages and optionally a trailer. |
 

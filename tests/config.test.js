@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_CONFIG, parseUrlParams, getConfig } from "../src/config.js";
+import { DEFAULT_CONFIG, parseUrlParams, getConfig, clearSavedConfig } from "../src/config.js";
 
 test("DEFAULT_CONFIG has required non-static properties", () => {
   assert.equal(typeof DEFAULT_CONFIG.webmapId, "string");
@@ -41,4 +41,13 @@ test("getConfig merges defaults with query parameters", () => {
   assert.equal(config.bufferDistance, 45);
   assert.equal(config.bufferUnit, "kilometers");
   assert.equal(config.obstacleLayerTitle, "Routenschwierigkeiten");
+});
+
+test("settings saved by the former settings dialog are removed and ignored", () => {
+  const data = new Map([["migration_routes_analyzer_config", JSON.stringify({ bufferDistance: 99 })]]);
+  const storage = { removeItem: (key) => data.delete(key) };
+  clearSavedConfig(storage);
+  assert.equal(data.size, 0);
+  assert.doesNotThrow(() => clearSavedConfig({ removeItem: () => { throw new Error("blocked"); } }));
+  assert.equal(getConfig("?lang=de").bufferDistance, DEFAULT_CONFIG.bufferDistance);
 });

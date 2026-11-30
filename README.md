@@ -62,7 +62,6 @@ The report records which help stage was used, so teachers can take it into accou
 
 **For teachers**
 - **Links with parameters** to prepare an assignment (see [Teaching parameters](#teaching-parameters)).
-- **Settings dialog** (gear icon) for WebMap, corridor width and obstacle fields; saved in the browser.
 - **WebGL2 check:** the map needs WebGL2. If the browser cannot provide it (e.g. hardware acceleration off,
   a blocking extension, an outdated browser), the app shows an explanation instead of an empty map, with fixes
   for Chrome, Edge, Firefox and Safari; the section for the current browser is opened first.
@@ -118,23 +117,23 @@ Examples:
 
 ## ⚙️ Configuration
 
-Defaults are in `src/config.js`. They can be overridden in the **Settings dialog** (stored in `localStorage`)
-and by **URL parameters** (highest priority).
+Defaults are in `src/config.js`. They can be overridden by **URL parameters**, e.g. in a link prepared
+by the teacher. Nothing is saved in the browser except the chosen language.
 
-| Setting | Default | URL parameter | In settings dialog |
-|---------|---------|---------------|:-:|
-| `webmapId` | `5688732d6f59462c842d450b5c9bb584` | `webmap` | ✓ |
-| `bufferDistance` | `30` | `buffer` | ✓ |
-| `bufferUnit` | `kilometers` | `unit` | ✓ |
-| `obstacleLayerTitle` | `Routenschwierigkeiten` | `layer` | ✓ |
-| `weightField` | `Weight` | `weightField` | ✓ |
-| `descriptionField` | `Description` | `descField` | ✓ |
-| `titleField` | `Title` (falls back to `Name`) | `titleField` | |
-| `categoryField` | `ObstacleType` | `categoryField` | |
-| `helpLevel` | `2` | `hilfen` / `help` | |
-| `showWorkRoutes` | `true` | `werke` / `works` | |
-| `showVideos` | `true` | `videos` | |
-| `portalUrl` | `https://www.arcgis.com` | `portalUrl` | |
+| Setting | Default | URL parameter |
+|---------|---------|---------------|
+| `webmapId` | `5688732d6f59462c842d450b5c9bb584` | `webmap` |
+| `bufferDistance` | `30` | `buffer` |
+| `bufferUnit` | `kilometers` | `unit` |
+| `obstacleLayerTitle` | `Routenschwierigkeiten` | `layer` |
+| `weightField` | `Weight` | `weightField` |
+| `descriptionField` | `Description` | `descField` |
+| `titleField` | `Title` (falls back to `Name`) | `titleField` |
+| `categoryField` | `ObstacleType` | `categoryField` |
+| `helpLevel` | `2` | `hilfen` / `help` |
+| `showWorkRoutes` | `true` | `werke` / `works` |
+| `showVideos` | `true` | `videos` |
+| `portalUrl` | `https://www.arcgis.com` | `portalUrl` |
 
 ---
 
@@ -243,7 +242,7 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. After a 
 │   ├── main.jsx                 # React root, Calcite/ArcGIS component registration
 │   ├── App.jsx                  # App shell and state (help stages, analysis)
 │   ├── i18n.js                  # Languages (de, fr, it, en) and ?lang= detection
-│   ├── config.js                # Defaults, URL parameters, saved settings
+│   ├── config.js                # Defaults and URL parameters
 │   ├── return-link.js           # Back button to a calling app (?back=, ?backLabel=)
 │   ├── webgl.js                 # WebGL2 check and browser detection for the WebGL notice
 │   ├── analyzer.js              # Corridor buffer, intersection, categories, feedback
@@ -257,13 +256,12 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. After a 
 │   ├── assets/categories/       # Images, manifest.json, videos.json
 │   ├── locales/{de,fr,it,en}/   # Translations
 │   └── components/
-│       ├── Header.jsx           # Top bar (analyze, clear, settings, guide)
+│       ├── Header.jsx           # Top bar (back, analyze, clear, guide, licences)
 │       ├── MapContainer.jsx     # Map, drawing, analysis, highlights, work route display
 │       ├── AnalysisPanel.jsx    # Side panel with metrics and tabs
 │       ├── RouteHelp.jsx        # Starting point and help stages
 │       ├── CategoryVideo.jsx    # Click-to-load video with content warning
 │       ├── WorkRoutes.jsx       # "Film & literature" tab
-│       ├── SettingsModal.jsx    # Settings dialog
 │       └── GuideModal.jsx       # Educational guide
 └── tests/                       # Node test runner (npm test)
 ```
@@ -278,7 +276,6 @@ Open points are tracked in [`BACKLOG.md`](BACKLOG.md). The most relevant ones:
 - **Film & literature:** station texts and coordinates are simplified and should be checked against the works
   before use in class.
 - **Videos:** `videos.json` is still empty; videos have to be selected and added.
-- `src/app.js` is an unused leftover of an earlier version.
 
 ---
 

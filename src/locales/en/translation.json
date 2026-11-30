@@ -349,7 +349,6 @@
     "analyzeDisabledTooltip": "Draw a route on the map first",
     "clear": "Clear",
     "clearTooltip": "Delete all routes and the analysis",
-    "settings": "Settings",
     "guide": "Educational guide",
     "collapsePanel": "Collapse analysis panel",
     "expandPanel": "Expand analysis panel",
@@ -364,26 +363,6 @@
     "bufferFailed": "The route corridor could not be calculated ({{detail}}).",
     "queryFailed": "The obstacle layer could not be queried ({{detail}}).",
     "analysisFailed": "The route could not be analyzed."
-  },
-  "settings": {
-    "title": "Simulation and analysis settings",
-    "description": "Configure the ArcGIS Online WebMap, the width of the route corridor and the fields of the obstacle layer. Settings are saved in this browser.",
-    "webmapId": "ArcGIS Online WebMap item ID",
-    "bufferDistance": "Corridor width",
-    "bufferUnit": "Unit",
-    "units": {
-      "kilometers": "Kilometers (km)",
-      "miles": "Miles (mi)",
-      "meters": "Meters (m)",
-      "nautical-miles": "Nautical miles (NM)"
-    },
-    "obstacleLayerTitle": "Title of the obstacle layer (in the WebMap)",
-    "obstacleLayerNote": "This layer is always kept invisible so students cannot see the obstacles while drawing.",
-    "weightField": "Weight field",
-    "descriptionField": "Description field",
-    "reset": "Reset to defaults",
-    "cancel": "Cancel",
-    "save": "Save"
   },
   "phone": {
     "heading": "The phone here",
@@ -465,7 +444,7 @@
         "Analysis: for the analysis, the drawn route is sent as a geometry to Esri's map service, without any link to a person.",
         "Images are not stored in the app but loaded directly from their source (e.g. Wikimedia Commons). The respective server receives technical data such as the IP address.",
         "Videos: embedded videos are only loaded from YouTube (Google) via youtube-nocookie.com after a click. Only then does YouTube receive data such as the IP address.",
-        "Stored in the browser are only the chosen language and the settings (localStorage) and the address for the back button, for this browser tab only (sessionStorage). This information does not leave the browser.",
+        "Stored in the browser are only the chosen language (localStorage) and the address for the back button, for this browser tab only (sessionStorage). This information does not leave the browser.",
         "The app itself sets no cookies, uses no analytics or tracking services and requires no login. Students do not enter any personal data."
       ]
     }

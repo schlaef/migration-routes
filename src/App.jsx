@@ -2,7 +2,6 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 import Header from "./components/Header.jsx";
 import MapContainer from "./components/MapContainer.jsx";
 import AnalysisPanel from "./components/AnalysisPanel.jsx";
-import SettingsModal from "./components/SettingsModal.jsx";
 import GuideModal from "./components/GuideModal.jsx";
 import LegalModal from "./components/LegalModal.jsx";
 import WebGLNotice from "./components/WebGLNotice.jsx";
@@ -20,7 +19,7 @@ import {
 
 export default function App() {
   const { t } = useTranslation();
-  const [config, setConfig] = useState(() => getConfig());
+  const [config] = useState(() => getConfig());
   // Optional link back to the calling app (?back=<url>&backLabel=<text>)
   const [returnLink] = useState(() => getReturnLink());
   // The map needs WebGL2; without it, show fixes instead of an empty map.
@@ -32,7 +31,6 @@ export default function App() {
   const [statusMessage, setStatusMessage] = useState(null);
 
   const [panelOpen, setPanelOpen] = useState(true);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
   const [referenceLayers, setReferenceLayers] = useState(INITIAL_REFERENCE_LAYERS);
@@ -98,14 +96,6 @@ export default function App() {
     setErrorMessage(null);
   };
 
-  const handleConfigSave = (updatedConfig) => {
-    setConfig(updatedConfig);
-  };
-
-  const handleConfigReset = (defaultConfig) => {
-    setConfig(defaultConfig);
-  };
-
   const handleShowWorkRoute = useCallback((route, labels) => {
     mapContainerRef.current?.showWorkRoute(route, labels);
   }, []);
@@ -127,7 +117,6 @@ export default function App() {
         analyzing={analyzing}
         onAnalyze={handleAnalyze}
         onClear={handleClear}
-        onOpenSettings={() => setSettingsOpen(true)}
         onOpenGuide={() => setGuideOpen(true)}
         onOpenLegal={() => setLegalOpen(true)}
         panelOpen={panelOpen}
@@ -200,14 +189,6 @@ export default function App() {
           />
         )}
       </div>
-
-      <SettingsModal
-        open={settingsOpen}
-        config={config}
-        onSave={handleConfigSave}
-        onReset={handleConfigReset}
-        onClose={() => setSettingsOpen(false)}
-      />
 
       <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} imprint={config.imprint} />
 
