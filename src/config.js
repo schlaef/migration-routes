@@ -8,6 +8,10 @@ export const DEFAULT_CONFIG = {
   // ArcGIS Online WebMap Item ID
   // Can be configured to any webmap containing the route-obstacles layer
   webmapId: "5688732d6f59462c842d450b5c9bb584",
+  // Thumbnail for the WebMap's basemap (Charted Territory), shown by the basemap toggle when the
+  // satellite basemap is active. Public item, so no token is needed. Only used if the basemap has none.
+  basemapThumbnailUrl:
+    "https://www.arcgis.com/sharing/rest/content/items/769a0b99ce9d4fd5bbc8a6a0c1231c1f/info/thumbnail/Charted_Territory.jpeg",
 
   // Portal URL for ArcGIS Online or ArcGIS Enterprise
   portalUrl: "https://www.arcgis.com",

@@ -357,6 +357,11 @@ const MapContainer = forwardRef(function MapContainer(
         console.warn("Could not load the WebMap:", loadErr);
       }
       if (destroyed || view.map !== map) return;
+      // The WebMap's basemap has no thumbnail of its own; give it one so the basemap toggle
+      // shows a picture when switching back from satellite.
+      if (map.basemap && !map.basemap.thumbnailUrl && config.basemapThumbnailUrl) {
+        map.basemap.thumbnailUrl = config.basemapThumbnailUrl;
+      }
       onReferenceLayerAvailabilityChange?.(syncReferenceLayers(map, referenceLayersRef.current));
 
       // Only wait for the obstacle layer, not for every layer in the WebMap:
