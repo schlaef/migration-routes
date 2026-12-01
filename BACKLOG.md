@@ -196,7 +196,7 @@ to unauthorised copies; descriptions in their own words; no personal data about 
 who shares the link is responsible for its content.
 
 **Deliverables.** Encoder/decoder module with tests (round trip, version, size, corrupt input,
-validation, check code), builder UI (form, map stations, preview, link and check code), display in the
+validation, check code), builder UI (form, map stations, built-in works as starting point, preview, link and check code), display in the
 works tab with origin notice and check code, teacher guide (short, German first; in the app's guide and
 README), README update for `werkliste-erstellen`, `werkliste-modus` and the fragment format.
 
@@ -205,7 +205,14 @@ README), README update for `werkliste-erstellen`, `werkliste-modus` and the frag
 - No filtering by app language: the teacher decides which works to offer. The `Sprache` field is only
   shown as information (E5 concerns the built-in works only).
 
-**Open point.** Whether the builder also offers the built-in works as a starting point.
+- **Built-in works as a starting point:** the builder offers the app's works (e.g. *Io Capitano*,
+  *Nel mare ci sono i coccodrilli*) to add to the list.
+  - **Unchanged** works are stored only as a reference (e.g. `{"ref":"ioCapitano"}`): the link stays
+    short, and the work keeps its translations, stations and embedded official trailer from the app.
+  - **"Anpassen"** copies the work into the list in the current app language (texts, stations); from
+    then on it is the teacher's own entry and follows the rules for lists (trailer only as a link,
+    length limits, origin notice).
+  - References to unknown IDs (e.g. a work removed from the app later) are skipped with a notice.
 
 ## H. Licences and legal requirements
 
