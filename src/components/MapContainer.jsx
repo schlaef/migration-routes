@@ -562,51 +562,47 @@ const MapContainer = forwardRef(function MapContainer(
         <arcgis-zoom slot="top-left" />
         <arcgis-basemap-toggle slot="bottom-right" next-basemap="satellite" />
         <arcgis-scale-bar slot="bottom-left" />
+        {/* Toolbar for drawing the route & corridor width, in the map's top-right slot */}
+        {drawingEnabled && (
+        <div
+          slot="top-right"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            backgroundColor: "rgba(255, 255, 255, 0.95)",
+            padding: "6px 12px",
+            borderRadius: "4px",
+            boxShadow: "0 1px 2px rgba(0,0,0,0.3)"
+          }}
+        >
+          <calcite-button
+            appearance="outline"
+            kind="brand"
+            scale="s"
+            icon-start="pencil"
+            disabled={sketching ? true : undefined}
+            onClick={startSketch}
+            title={t("drawing.drawTooltip")}
+          >
+            {t("drawing.draw")}
+          </calcite-button>
+
+          <calcite-chip id="corridor-chip" scale="s" value="buffer-info" icon="extent" tabIndex={0}>
+            {t("drawing.corridor", { distance: config.bufferDistance * 2, unit: t(`drawing.unitsShort.${config.bufferUnit}`) })}
+          </calcite-chip>
+          {/* The buffer is applied on each side of the route, so the corridor is twice as wide. */}
+          <calcite-tooltip reference-element="corridor-chip" placement="bottom">
+            {t("drawing.corridorTooltip", {
+              width: config.bufferDistance * 2,
+              distance: config.bufferDistance,
+              unit: t(`drawing.unitsShort.${config.bufferUnit}`)
+            })}
+          </calcite-tooltip>
+        </div>
+        )}
       </arcgis-map>
 
-      {/* Floating on-map toolbar for quick sketching & buffer indicator */}
-      {drawingEnabled && (
-      <div
-        style={{
-          position: "absolute",
-          top: "15px",
-          left: "60px",
-          zIndex: 10,
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          backgroundColor: "rgba(255, 255, 255, 0.95)",
-          padding: "6px 12px",
-          borderRadius: "8px",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-          backdropFilter: "blur(4px)"
-        }}
-      >
-        <calcite-button
-          appearance="outline"
-          kind="brand"
-          scale="s"
-          icon-start="pencil"
-          disabled={sketching ? true : undefined}
-          onClick={startSketch}
-          title={t("drawing.drawTooltip")}
-        >
-          {t("drawing.draw")}
-        </calcite-button>
-
-        <calcite-chip id="corridor-chip" scale="s" value="buffer-info" icon="extent" tabIndex={0}>
-          {t("drawing.corridor", { distance: config.bufferDistance * 2, unit: t(`drawing.unitsShort.${config.bufferUnit}`) })}
-        </calcite-chip>
-        {/* The buffer is applied on each side of the route, so the corridor is twice as wide. */}
-        <calcite-tooltip reference-element="corridor-chip" placement="bottom">
-          {t("drawing.corridorTooltip", {
-            width: config.bufferDistance * 2,
-            distance: config.bufferDistance,
-            unit: t(`drawing.unitsShort.${config.bufferUnit}`)
-          })}
-        </calcite-tooltip>
-      </div>
-      )}
 
       {picking && (
         <div role="status" style={statusBoxStyle}>
@@ -632,9 +628,10 @@ const MapContainer = forwardRef(function MapContainer(
 
 // Status box on the map while drawing a route or picking a point.
 const statusBoxStyle = {
+  // Below the drawing toolbar in the map's top-right slot.
   position: "absolute",
-  top: "70px",
-  left: "16px",
+  top: "64px",
+  right: "15px",
   zIndex: 10,
   display: "flex",
   alignItems: "center",
