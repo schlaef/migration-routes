@@ -18,6 +18,8 @@ import {
   loadWorkLists,
   parseYouTubeId
 } from "../work-lists.js";
+import { findProfanity } from "../profanity.js";
+import { getBlockedLinkReason } from "../link-filter.js";
 
 const DRAFT_KEY = "migration_routes_work_list_draft";
 const hint = { display: "block", marginTop: "0.2rem", fontSize: "0.75rem", lineHeight: "1.4", color: "var(--calcite-color-text-3)" };
@@ -81,11 +83,33 @@ function writeDraft(works) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Filters (swear words, blocked platforms): shown as errors, a link can only be created without them
+// ---------------------------------------------------------------------------------------------
+
+const textsOf = (work) =>
+  work.ref ? [] : [work.title, work.author, work.language, work.age, work.description, ...work.stations.flatMap((s) => [s.name, s.text])];
+
+function blockedLink(link) {
+  const url = cleanHttpsUrl(link);
+  return url ? getBlockedLinkReason(url) : "";
+}
+
+export function countFilterProblems(works) {
+  return works.reduce(
+    (sum, work) => sum + textsOf(work).reduce((n, text) => n + findProfanity(text).length, 0) + (work.ref ? 0 : blockedLink(work.link) ? 1 : 0),
+    0
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
 // Form fields (Calcite inputs; their events need addEventListener)
 // ---------------------------------------------------------------------------------------------
 
-function TextField({ label, value, onChange, maxLength, placeholder, multiline = false, note, error }) {
+function TextField({ label, value, onChange, maxLength, placeholder, multiline = false, note, error, checkWords = false }) {
+  const { t } = useTranslation();
   const ref = useRef(null);
+  const badWords = checkWords ? findProfanity(value) : [];
+  if (!error && badWords.length) error = t("workLists.builder.profanity", { words: badWords.join(", ") });
   useCalciteEvent(ref, multiline ? "calciteTextAreaInput" : "calciteInputTextInput", (event) =>
     onChange(event.target.value)
   );
@@ -348,6 +372,7 @@ export default function WorkListBuilder({ initialLists = [], mapRef, onClose }) 
   const builtInOptions = WORK_ROUTES.map((route) => ({ value: route.id, label: t(`workRoutes.${route.id}.title`) }));
   const tooLong = result?.link && result.link.length > WORK_LIST_LIMITS.recommendedLinkLength;
   const invalidTitles = works.filter((work) => !work.ref && !work.title.trim()).length;
+  const filterProblems = countFilterProblems(works);
 
   const workTitle = (work) =>
     work.ref ? t(`workRoutes.${work.ref}.title`) : work.title.trim() || t("workLists.builder.untitled");
@@ -475,8 +500,9 @@ export default function WorkListBuilder({ initialLists = [], mapRef, onClose }) 
         <calcite-block data-section="link" heading={t("workLists.builder.linkHeading")} description={t("workLists.builder.linkDescription")} expanded>
           <calcite-icon slot="icon" icon="link" scale="s" />
           {invalidTitles > 0 && <span style={warning}>{t("workLists.builder.missingTitles", { count: invalidTitles })}</span>}
+          {filterProblems > 0 && <span style={warning}>{t("workLists.builder.filterProblems", { count: filterProblems })}</span>}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.25rem" }}>
-            <calcite-button scale="s" icon-start="link" disabled={cleaned.works.length ? undefined : true} onClick={createLink}>
+            <calcite-button scale="s" icon-start="link" disabled={cleaned.works.length && !filterProblems ? undefined : true} onClick={createLink}>
               {t("workLists.builder.createLink")}
             </calcite-button>
             <calcite-button scale="s" appearance="outline" kind="neutral" icon-start="reset" disabled={works.length ? undefined : true} onClick={startOver}>
@@ -551,7 +577,13 @@ export default function WorkListBuilder({ initialLists = [], mapRef, onClose }) 
  */
 function WorkForm({ work, kindOptions, categoryOptions, pickingStation, onChange, onStationChange, onStationMove, onStationRemove, onPick, onCancelPick }) {
   const { t } = useTranslation();
-  const linkError = work.link.trim() && !cleanHttpsUrl(work.link) ? t("workLists.builder.linkInvalid") : "";
+  const linkError = !work.link.trim()
+    ? ""
+    : !cleanHttpsUrl(work.link)
+      ? t("workLists.builder.linkInvalid")
+      : blockedLink(work.link)
+        ? t("workLists.builder.linkBlocked")
+        : "";
   const trailerError = work.trailer.trim() && !parseYouTubeId(work.trailer) ? t("workLists.builder.trailerInvalid") : "";
   const yearError = work.year.trim() && !/^\d{4}$/.test(work.year.trim()) ? t("workLists.builder.yearInvalid") : "";
   const canAddStation = work.stations.length < WORK_LIST_LIMITS.stations;
@@ -560,26 +592,26 @@ function WorkForm({ work, kindOptions, categoryOptions, pickingStation, onChange
     <div>
       <SelectField label={t("workLists.fields.kind")} value={work.kind} options={kindOptions} onChange={(kind) => onChange({ kind })} />
       <TextField
-        label={t("workLists.fields.title")}
+        checkWords label={t("workLists.fields.title")}
         value={work.title}
         onChange={(title) => onChange({ title })}
         maxLength={WORK_LIST_LIMITS.title}
         error={work.title.trim() ? "" : t("workLists.builder.titleRequired")}
       />
-      <TextField label={t("workLists.fields.author")} value={work.author} onChange={(author) => onChange({ author })} maxLength={WORK_LIST_LIMITS.author} />
+      <TextField checkWords label={t("workLists.fields.author")} value={work.author} onChange={(author) => onChange({ author })} maxLength={WORK_LIST_LIMITS.author} />
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 5rem" }}>
           <TextField label={t("workLists.fields.year")} value={work.year} onChange={(year) => onChange({ year })} maxLength={4} error={yearError} />
         </div>
         <div style={{ flex: "2 1 8rem" }}>
-          <TextField label={t("workLists.fields.language")} value={work.language} onChange={(language) => onChange({ language })} maxLength={WORK_LIST_LIMITS.language} />
+          <TextField checkWords label={t("workLists.fields.language")} value={work.language} onChange={(language) => onChange({ language })} maxLength={WORK_LIST_LIMITS.language} />
         </div>
         <div style={{ flex: "1 1 5rem" }}>
-          <TextField label={t("workLists.fields.age")} value={work.age} onChange={(age) => onChange({ age })} maxLength={WORK_LIST_LIMITS.age} placeholder="12+" />
+          <TextField checkWords label={t("workLists.fields.age")} value={work.age} onChange={(age) => onChange({ age })} maxLength={WORK_LIST_LIMITS.age} placeholder="12+" />
         </div>
       </div>
       <TextField
-        label={t("workLists.fields.description")}
+        checkWords label={t("workLists.fields.description")}
         value={work.description}
         onChange={(description) => onChange({ description })}
         maxLength={WORK_LIST_LIMITS.description}
@@ -625,9 +657,9 @@ function WorkForm({ work, kindOptions, categoryOptions, pickingStation, onChange
             <calcite-action icon="arrow-down" scale="s" text={t("workLists.builder.moveDown")} title={t("workLists.builder.moveDown")} disabled={index === work.stations.length - 1 ? true : undefined} onClick={() => onStationMove(index, 1)} />
             <calcite-action icon="trash" scale="s" text={t("workLists.builder.remove")} title={t("workLists.builder.remove")} onClick={() => onStationRemove(station.id)} />
           </div>
-          <TextField label={t("workLists.fields.stationName")} value={station.name} onChange={(name) => onStationChange(station.id, { name })} maxLength={WORK_LIST_LIMITS.stationName} />
+          <TextField checkWords label={t("workLists.fields.stationName")} value={station.name} onChange={(name) => onStationChange(station.id, { name })} maxLength={WORK_LIST_LIMITS.stationName} />
           <SelectField label={t("workLists.fields.category")} value={station.category} options={categoryOptions} onChange={(category) => onStationChange(station.id, { category })} />
-          <TextField label={t("workLists.fields.stationText")} value={station.text} onChange={(text) => onStationChange(station.id, { text })} maxLength={WORK_LIST_LIMITS.stationText} multiline />
+          <TextField checkWords label={t("workLists.fields.stationText")} value={station.text} onChange={(text) => onStationChange(station.id, { text })} maxLength={WORK_LIST_LIMITS.stationText} multiline />
         </div>
       ))}
       <calcite-button

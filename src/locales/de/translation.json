@@ -576,7 +576,9 @@
       "age": "Empfohlen ab {{age}}",
       "trailerLink": "Trailer ansehen (externes Video, öffnet YouTube)",
       "moreInfo": "Mehr zum Werk ({{domain}})",
-      "stationNumber": "Station"
+      "stationNumber": "Station",
+      "masked_one": "{{count}} beleidigendes Wort wurde ausgeblendet (***).",
+      "masked_other": "{{count}} beleidigende Wörter wurden ausgeblendet (***)."
     },
     "errors": {
       "corrupt": "Der Link ist unvollständig oder beschädigt. Bitte den ganzen Link nochmals kopieren.",
@@ -603,7 +605,8 @@
         "Nur Angaben zum Werk und Links auf offizielle Seiten (Verlag, Verleih, offizieller Trailer). Keine Links auf unerlaubte Kopien.",
         "Beschreibungen in eigenen Worten, keine längeren Zitate.",
         "Keine Angaben über Schülerinnen und Schüler.",
-        "Für den Inhalt der Liste ist verantwortlich, wer den Link erstellt und weitergibt."
+        "Für den Inhalt der Liste ist verantwortlich, wer den Link erstellt und weitergibt.",
+        "Beleidigende Wörter und Links auf ungeeignete Plattformen werden blockiert."
       ],
       "loadHeading": "Bestehenden Link laden",
       "loadDescription": "Eine früher erstellte Liste ansehen, ändern oder ergänzen",
@@ -659,7 +662,11 @@
       "stationNumber": "Station {{number}}",
       "moveStation": "Ort auf der Karte neu setzen",
       "picking": "Klicke auf die Karte … (abbrechen)",
-      "addStation": "Station auf der Karte setzen"
+      "addStation": "Station auf der Karte setzen",
+      "profanity": "Bitte keine beleidigenden Wörter: {{words}}",
+      "linkBlocked": "Links auf diese Plattform sind nicht erlaubt (z. B. Seiten für Erwachsene, Gewaltvideos, illegale Streams oder Kurzlinks). Bitte die offizielle Seite angeben.",
+      "filterProblems_one": "{{count}} markierte Stelle muss noch korrigiert werden, bevor der Link erstellt werden kann.",
+      "filterProblems_other": "{{count}} markierte Stellen müssen noch korrigiert werden, bevor der Link erstellt werden kann."
     }
   }
 }

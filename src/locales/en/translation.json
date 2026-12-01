@@ -576,7 +576,9 @@
       "age": "Recommended from {{age}}",
       "trailerLink": "Watch the trailer (external video, opens YouTube)",
       "moreInfo": "More about the work ({{domain}})",
-      "stationNumber": "Station"
+      "stationNumber": "Station",
+      "masked_one": "{{count}} offensive word was hidden (***).",
+      "masked_other": "{{count}} offensive words were hidden (***)."
     },
     "errors": {
       "corrupt": "The link is incomplete or damaged. Please copy the whole link again.",
@@ -603,7 +605,8 @@
         "Only information about the work and links to official pages (publisher, distributor, official trailer). No links to unauthorised copies.",
         "Descriptions in your own words, no long quotations.",
         "No information about students.",
-        "Whoever creates and shares the link is responsible for the content of the list."
+        "Whoever creates and shares the link is responsible for the content of the list.",
+        "Offensive words and links to unsuitable platforms are blocked."
       ],
       "loadHeading": "Load an existing link",
       "loadDescription": "View, change or extend a list created earlier",
@@ -659,7 +662,11 @@
       "stationNumber": "Station {{number}}",
       "moveStation": "Place again on the map",
       "picking": "Click on the map … (cancel)",
-      "addStation": "Place a station on the map"
+      "addStation": "Place a station on the map",
+      "profanity": "Please no offensive words: {{words}}",
+      "linkBlocked": "Links to this platform are not allowed (e.g. adult sites, violent videos, illegal streams or link shorteners). Please give the official page.",
+      "filterProblems_one": "{{count}} marked item must be corrected before the link can be created.",
+      "filterProblems_other": "{{count}} marked items must be corrected before the link can be created."
     }
   }
 }

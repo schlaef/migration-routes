@@ -11,6 +11,8 @@
  * trailers must be valid YouTube IDs, coordinates must be valid. Invalid entries are skipped.
  */
 
+import { isAllowedLink } from "./link-filter.js";
+
 export const WORK_LIST_PARAM = "werkliste";
 export const WORK_LIST_VERSION = "v1";
 export const WORK_LIST_KINDS = ["film", "literature", "comic", "documentary", "other"];
@@ -176,7 +178,8 @@ export function cleanWork(work, builtInIds = []) {
     language: cleanText(work.language, WORK_LIST_LIMITS.language),
     age: cleanText(work.age, WORK_LIST_LIMITS.age),
     description: cleanText(work.description, WORK_LIST_LIMITS.description, { multiline: true }),
-    link: cleanHttpsUrl(work.link),
+    // Links to platforms with inappropriate content are dropped (src/link-filter.js).
+    link: isAllowedLink(cleanHttpsUrl(work.link)) ? cleanHttpsUrl(work.link) : "",
     trailer: parseYouTubeId(work.trailer),
     stations
   };

@@ -576,7 +576,9 @@
       "age": "Consigliato da {{age}}",
       "trailerLink": "Guarda il trailer (video esterno, apre YouTube)",
       "moreInfo": "Di più sull'opera ({{domain}})",
-      "stationNumber": "Tappa"
+      "stationNumber": "Tappa",
+      "masked_one": "{{count}} parola offensiva è stata nascosta (***).",
+      "masked_other": "{{count}} parole offensive sono state nascoste (***)."
     },
     "errors": {
       "corrupt": "Il link è incompleto o danneggiato. Copia di nuovo il link intero.",
@@ -603,7 +605,8 @@
         "Solo informazioni sull'opera e link a pagine ufficiali (editore, distributore, trailer ufficiale). Nessun link a copie non autorizzate.",
         "Descrizioni con parole tue, niente citazioni lunghe.",
         "Nessuna informazione sulle allieve e sugli allievi.",
-        "Chi crea e condivide il link è responsabile del contenuto dell'elenco."
+        "Chi crea e condivide il link è responsabile del contenuto dell'elenco.",
+        "Le parole offensive e i link a piattaforme inadatte vengono bloccati."
       ],
       "loadHeading": "Carica un link esistente",
       "loadDescription": "Vedere, modificare o completare un elenco creato prima",
@@ -659,7 +662,11 @@
       "stationNumber": "Tappa {{number}}",
       "moveStation": "Riposiziona sulla carta",
       "picking": "Clicca sulla carta … (annulla)",
-      "addStation": "Posa una tappa sulla carta"
+      "addStation": "Posa una tappa sulla carta",
+      "profanity": "Per favore niente parole offensive: {{words}}",
+      "linkBlocked": "I link a questa piattaforma non sono permessi (p. es. siti per adulti, video violenti, stream illegali o link abbreviati). Indica la pagina ufficiale.",
+      "filterProblems_one": "{{count}} punto segnalato deve ancora essere corretto prima di poter creare il link.",
+      "filterProblems_other": "{{count}} punti segnalati devono ancora essere corretti prima di poter creare il link."
     }
   }
 }

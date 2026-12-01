@@ -1,6 +1,7 @@
 import { WORK_ROUTES, getWorkRouteVideos } from "./work-routes.js";
 import { buildWatchUrl } from "./category-videos.js";
 import { getLinkDomain } from "./work-lists.js";
+import { maskProfanity } from "./profanity.js";
 
 /**
  * One display model for the "Film & literature" tab, for the app's own works and for works from
@@ -57,15 +58,22 @@ export function getBuiltInWorkView(route, t, keyPrefix = "app") {
 }
 
 export function getListWorkView(work, key) {
-  return {
+  // Swear words are masked with "***" (src/profanity.js); `masked` counts them for a notice.
+  let masked = 0;
+  const clean = (text) => {
+    const result = maskProfanity(text || "");
+    masked += result.count;
+    return result.text;
+  };
+  const view = {
     key,
     source: "list",
     kind: work.kind,
-    title: work.title,
-    meta: [work.author, work.year].filter(Boolean).join(", "),
-    summary: work.description || "",
-    language: work.language || "",
-    age: work.age || "",
+    title: clean(work.title),
+    meta: clean([work.author, work.year].filter(Boolean).join(", ")),
+    summary: clean(work.description),
+    language: clean(work.language),
+    age: clean(work.age),
     link: work.link || "",
     linkDomain: work.link ? getLinkDomain(work.link) : "",
     // Never embedded: a list could point to any video, so it is only offered as an external link.
@@ -74,13 +82,15 @@ export function getListWorkView(work, key) {
     questions: [],
     stations: (work.stations || []).map((station, index) => ({
       key: String(index),
-      name: station.name,
-      text: station.text,
+      name: clean(station.name),
+      text: clean(station.text),
       category: station.category,
       coordinates: station.coordinates,
       videos: []
     }))
   };
+  view.masked = masked;
+  return view;
 }
 
 /**
@@ -121,6 +131,7 @@ export function buildWorkGroups({ lists = [], mode = "ergaenzen", t }) {
       skipped: list.skipped || 0,
       error: list.error || null,
       refsInApp,
+      masked: works.reduce((sum, work) => sum + (work.masked || 0), 0),
       works
     });
   });

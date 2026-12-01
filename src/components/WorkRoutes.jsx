@@ -61,6 +61,9 @@ function ListHeader({ group }) {
         {group.refsInApp > 0 && (
           <p style={{ margin: "0.35rem 0 0" }}>{t("workLists.view.refsInApp", { count: group.refsInApp })}</p>
         )}
+        {group.masked > 0 && (
+          <p style={{ margin: "0.35rem 0 0" }}>{t("workLists.view.masked", { count: group.masked })}</p>
+        )}
         {group.skipped > 0 && (
           <p style={{ margin: "0.35rem 0 0" }}>{t("workLists.view.skipped", { count: group.skipped })}</p>
         )}

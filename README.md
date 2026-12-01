@@ -151,6 +151,11 @@ How it works:
   from a teacher … whoever created the list is responsible"); the check code changes with any change
   to the list; trailers from lists are only linked, never embedded; no images; texts are shown as plain
   text; only https links, shown with their domain.
+- **Filters** (only a hurdle, no list is complete): crude swear words and slurs in de/fr/it/en
+  (`src/profanity.js`, also with simple disguises like `sch31sse`) and links to platforms with
+  inappropriate content – adult, gore/shock, piracy streaming, anonymous image boards, link shorteners,
+  bare IP addresses (`src/link-filter.js`). In the builder they are marked and block the link; in a
+  list opened by the class, swear words are shown as `***` and blocked links are removed.
 - Rules for teachers (shown in the builder): only facts and links to official pages, descriptions in
   their own words, no data about students. Whoever shares the link is responsible for the list.
 

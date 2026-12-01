@@ -181,7 +181,11 @@ identities; the goal is that forged links reach nobody and are easy to spot.
   - Short texts: title ≤ 80 characters, descriptions and station texts ≤ 300 characters.
   - Links only `https`, shown with their domain (e.g. "→ www.verleih.ch").
   - All texts as plain text (never HTML); invalid entries are skipped.
-  - Optional simple filter for crude swear words in de/fr/it/en (only a hurdle, not a protection) – not implemented yet.
+  - Simple filter for crude swear words in de/fr/it/en (`src/profanity.js`, only a hurdle, not a
+    protection): marked in the builder (no link while present), masked as `***` in the class view.
+  - Filter for links to platforms with inappropriate content (`src/link-filter.js`: adult, gore/shock,
+    piracy, anonymous image boards, link shorteners, IP addresses): marked in the builder, removed when
+    a list is opened. YouTube trailers cannot be checked for content; they are only linked, never embedded.
 - **If proof of origin is ever needed:** only possible with accounts, e.g. a Survey123 form in the
   school's own ArcGIS Online organisation (school manages who may enter works; the app shows the school
   organisation). Possible later extension, not part of T6.

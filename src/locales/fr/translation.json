@@ -576,7 +576,9 @@
       "age": "Recommandé dès {{age}}",
       "trailerLink": "Voir la bande-annonce (vidéo externe, ouvre YouTube)",
       "moreInfo": "En savoir plus sur l'œuvre ({{domain}})",
-      "stationNumber": "Étape"
+      "stationNumber": "Étape",
+      "masked_one": "{{count}} mot injurieux a été masqué (***).",
+      "masked_other": "{{count}} mots injurieux ont été masqués (***)."
     },
     "errors": {
       "corrupt": "Le lien est incomplet ou endommagé. Copie à nouveau le lien en entier.",
@@ -603,7 +605,8 @@
         "Uniquement des informations sur l'œuvre et des liens vers des pages officielles (éditeur, distributeur, bande-annonce officielle). Pas de liens vers des copies non autorisées.",
         "Descriptions avec tes propres mots, pas de longues citations.",
         "Aucune information sur les élèves.",
-        "La personne qui crée et partage le lien est responsable du contenu de la liste."
+        "La personne qui crée et partage le lien est responsable du contenu de la liste.",
+        "Les mots injurieux et les liens vers des plateformes inappropriées sont bloqués."
       ],
       "loadHeading": "Charger un lien existant",
       "loadDescription": "Voir, modifier ou compléter une liste créée auparavant",
@@ -659,7 +662,11 @@
       "stationNumber": "Étape {{number}}",
       "moveStation": "Replacer sur la carte",
       "picking": "Clique sur la carte … (annuler)",
-      "addStation": "Placer une étape sur la carte"
+      "addStation": "Placer une étape sur la carte",
+      "profanity": "Pas de mots injurieux, s'il te plaît : {{words}}",
+      "linkBlocked": "Les liens vers cette plateforme ne sont pas autorisés (p. ex. sites pour adultes, vidéos violentes, streams illégaux ou liens raccourcis). Indique la page officielle.",
+      "filterProblems_one": "{{count}} passage signalé doit encore être corrigé avant de pouvoir créer le lien.",
+      "filterProblems_other": "{{count}} passages signalés doivent encore être corrigés avant de pouvoir créer le lien."
     }
   }
 }

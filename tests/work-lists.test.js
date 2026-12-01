@@ -195,3 +195,17 @@ test("loadWorkLists returns one entry per token, with check code or error code",
   assert.equal(broken.error, "corrupt");
   assert.deepEqual(broken.works, []);
 });
+
+test("filters: blocked platforms are dropped on load, swear words masked in the class view", async () => {
+  const token = await encodeWorkList(
+    [{ kind: "film", title: "Scheisse Film", link: "https://kinox.to/x", stations: [{ coordinates: [1, 1], name: "fuck" }] }],
+    BUILT_IN
+  );
+  const { works } = await decodeWorkList(token, BUILT_IN);
+  assert.equal(works[0].link, "", "piracy link removed");
+  const groups = buildWorkGroups({ lists: [{ works, skipped: 0 }], t: fakeT });
+  const view = groups[1].works[0];
+  assert.equal(view.title, "*** Film");
+  assert.equal(view.stations[0].name, "***");
+  assert.equal(groups[1].masked, 2);
+});
