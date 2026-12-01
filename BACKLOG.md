@@ -138,8 +138,8 @@ Rules for all options:
 3. Add stations by clicking on the map in order (reusing the app's map and sketch behaviour); per station
    a name, a short text and a danger category from a list. Stations can be moved, reordered and deleted.
 4. Preview the tab as students will see it.
-5. "Create link": the app shows the link, a copy button, a QR code and the list's **check code**
-   (see below). The teacher shares the link (learning platform, chat, QR code) and tells the class the
+5. "Create link": the app shows the link, a copy button and the list's **check code** (see below).
+   The teacher shares the link (learning platform, chat) and tells the class the
    check code.
 6. To change the list: open the link with `?werkliste-erstellen` (button "Diese Liste bearbeiten" in the
    builder or "Liste laden" by pasting a link), edit, create a new link. The list exists only in the
@@ -196,12 +196,16 @@ to unauthorised copies; descriptions in their own words; no personal data about 
 who shares the link is responsible for its content.
 
 **Deliverables.** Encoder/decoder module with tests (round trip, version, size, corrupt input,
-validation, check code), builder UI (form, map stations, preview, link/QR/check code), display in the
+validation, check code), builder UI (form, map stations, preview, link and check code), display in the
 works tab with origin notice and check code, teacher guide (short, German first; in the app's guide and
 README), README update for `werkliste-erstellen`, `werkliste-modus` and the fragment format.
 
-**Open points.** QR code library (small, licence-compatible) or none; whether the builder also offers
-the built-in works as a starting point; whether `Sprache` filters the list by app language (E5).
+**Decisions.**
+- No QR code for now (could be added later).
+- No filtering by app language: the teacher decides which works to offer. The `Sprache` field is only
+  shown as information (E5 concerns the built-in works only).
+
+**Open point.** Whether the builder also offers the built-in works as a starting point.
 
 ## H. Licences and legal requirements
 
