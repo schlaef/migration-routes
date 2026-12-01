@@ -5,6 +5,9 @@ import AnalysisPanel from "./components/AnalysisPanel.jsx";
 import GuideModal from "./components/GuideModal.jsx";
 import LegalModal from "./components/LegalModal.jsx";
 import WebGLNotice from "./components/WebGLNotice.jsx";
+import WorkListBuilder from "./components/WorkListBuilder.jsx";
+import { loadWorkLists, readWorkListTokens } from "./work-lists.js";
+import { BUILT_IN_WORK_IDS } from "./work-views.js";
 import { supportsWebGL2 } from "./webgl.js";
 import { useTranslation } from "react-i18next";
 import { getConfig } from "./config.js";
@@ -38,6 +41,23 @@ export default function App() {
   const [referenceLayerAvailability, setReferenceLayerAvailability] = useState(null);
   const [usedHelp, setUsedHelp] = useState({});
   const helpLevel = config.helpLevel ?? 2;
+  const builderMode = config.workListBuilder === true;
+
+  // Teachers' film and literature lists from the link (#werkliste=…, backlog T6).
+  const [workLists, setWorkLists] = useState([]);
+  useEffect(() => {
+    let current = true;
+    const load = async () => {
+      const lists = await loadWorkLists(readWorkListTokens(window.location.hash), BUILT_IN_WORK_IDS);
+      if (current) setWorkLists(lists);
+    };
+    load();
+    window.addEventListener("hashchange", load);
+    return () => {
+      current = false;
+      window.removeEventListener("hashchange", load);
+    };
+  }, []);
 
   // Switch off help layers that the configured help level no longer allows.
   useEffect(() => {
@@ -113,6 +133,7 @@ export default function App() {
   return (
     <calcite-shell style={{ width: "100vw", height: "100vh", display: "flex", flexDirection: "column" }}>
       <Header
+        builderMode={builderMode}
         returnLink={returnLink}
         routeCount={routeCount}
         analyzing={analyzing}
@@ -134,7 +155,15 @@ export default function App() {
         width-scale="l"
         collapsed={!panelOpen ? true : undefined}
       >
+        {builderMode ? (
+          <WorkListBuilder
+            initialLists={workLists}
+            mapRef={mapContainerRef}
+            onClose={closePanel}
+          />
+        ) : (
         <AnalysisPanel
+          workLists={workLists}
           analysis={analysisResult}
           analyzing={analyzing}
           config={config}
@@ -154,6 +183,7 @@ export default function App() {
           onReferenceLayerChange={handleReferenceLayerChange}
           onShowWorkRoute={handleShowWorkRoute}
         />
+        )}
       </calcite-shell-panel>
 
       <div style={{ position: "relative", width: "100%", height: "100%" }}>
@@ -188,6 +218,7 @@ export default function App() {
           <MapContainer
             ref={mapContainerRef}
             config={config}
+            drawingEnabled={!builderMode}
             onRouteChange={handleRouteChange}
             onStatusUpdate={(msg) => setStatusMessage(msg)}
             referenceLayers={referenceLayers}

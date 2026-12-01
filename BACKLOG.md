@@ -99,12 +99,9 @@ point datasets need to be turned into polygons (e.g. buffers) for the obstacle l
 Today videos, works and texts live in code files (`videos.json`, `work-routes.js`, locale files), so only
 people who can edit the repository can add material. Goal: teachers can contribute without code changes.
 
-Recommended start: **T1** (media table with a Survey123 form and approval). It is the smallest step and
-fills the still-empty category videos (K1). If it works well, follow with **T2** (film and literature
-routes in ArcGIS Online), which fits **E5** (works per language).
-
-For works suggested by teachers, **T6** (own tables in the teachers' ArcGIS Online accounts, loaded by URL
-parameter) is preferred: it needs no central approval, and each teacher is responsible for their own list.
+**Decided for film and literature: T6** (teachers create lists in the app and share them as a link, see
+"T6 specification" below the table).
+T1/T2 remain ideas for category media and are not planned, since they need someone to approve entries.
 
 | # | Priority | Idea | Notes |
 |---|----------|------|-------|
@@ -112,7 +109,7 @@ parameter) is preferred: it needs no central approval, and each teacher is respo
 | T2 | Medium | **Film and literature routes in ArcGIS Online:** a point layer "Work stations" (WorkId, Order, Name, Text, Category, Language) and a table "Works" (title, author, year, kind, trailer, languages). The app draws the route from the ordered stations instead of `src/work-routes.js`. | Teachers can place stations on the map in the Map Viewer. Combine with E5 (works per language). |
 | T3 | Low | **Teacher-specific versions via `?webmap=`:** a teacher copies the WebMap (and, with T1/T2, its tables) and shares a class link with their own obstacles, media and works. | Already possible for obstacles today; needs a short guide for teachers. |
 | T4 | Low | **Content file by link:** `?content=<URL>` loads a JSON file with media and works hosted by the teacher (school server, GitHub). | Simple without ArcGIS Online, but error-prone for non-technical users; the server must allow cross-site loading (CORS). |
-| T6 | Medium | **Teachers' own work lists via URL parameter (decentralised, no approval):** each teacher creates a hosted table in **their own** ArcGIS Online account (from a CSV/Excel template provided in the repo), shares it publicly and passes its item ID to the app, e.g. `?werkliste=<itemId>` (new parameter; `werke` is already used), optionally `&werkliste-modus=ersetzen\|ergaenzen` to replace or extend the app's works. Template columns: kind, title, author/director, year, language, region or route (origin and destination country or coordinates, so the work appears on the map), age recommendation, link, trailer (YouTube ID), short description. Teacher workflow: download template → fill in → upload to ArcGIS Online as hosted table → share publicly → append the item ID to the app link and give the link to the class. Guide for teachers in the README. | **Preferred over T1/T2 for works**, because nobody has to approve content: the teacher publishes the list on their own platform and is responsible for it (copyright, data protection); the app only displays it. Requirements for the app: (1) accept only ArcGIS Online item IDs, no arbitrary URLs; (2) show the origin clearly above the works, e.g. "Work list by [owner/organisation] – not part of this app, the publisher is responsible", owner read from the item; (3) safe rendering as in the rules below (plain text, https links only, embed only validated YouTube IDs, otherwise link); (4) understandable message if the table is private, missing or has wrong fields, while the app's own works stay visible. Rights rules for teachers: only facts and links to official pages (publisher, distributor, official trailer channel), no uploaded covers, stills or trailer copies, descriptions in their own words. |
+| T6 | **Done** | **Teachers' own film and literature lists, created in the app and shared as a link:** `?werkliste-erstellen` opens a form with an interactive map; the finished list is encoded in the link (`#werkliste=…`). No ArcGIS Online, no accounts, nothing hosted. | Full specification in "T6 specification" below. Replaces T1/T2 for works. |
 | T5 | Low | **In-app editor with own backend:** teachers log in and edit content directly in the app. | Most convenient, but needs hosting, accounts, data protection (Swiss DSG) and moderation. Only worth it if many schools use the app. |
 
 Rules for all options:
@@ -120,6 +117,110 @@ Rules for all options:
 - **Languages:** contributions are often in one language only. Show them in their original language when no translation exists, with a note on the language.
 - **Safety:** show submitted texts as plain text (never HTML) and accept only validated YouTube IDs and http(s) links, as the video player and back button already do.
 - **No student data:** teachers add materials only; nothing about students is stored.
+
+### T6 specification: teachers' own film and literature lists
+
+**Status: implemented** (`src/work-lists.js`, `src/work-views.js`, `WorkListBuilder.jsx`, `WorkRoutes.jsx`;
+see README "Teachers' own film and literature lists").
+
+**Goal.** Teachers fill the "Film & literature" tab with their own works.
+1. **No administration by the app author:** no approval, no central list, no accounts, nothing hosted
+   (neither in the author's nor in the school's ArcGIS Online organisation).
+2. **Very simple for teachers without GIS knowledge** (e.g. language teachers): a form in the app, no
+   ArcGIS Online, no Excel, no coordinates.
+3. **Students cannot change what their class sees**, and forged lists are easy to recognise.
+
+**Scope.** Only works for the "Film & literature" tab. Category images and videos stay in the repository.
+
+**Teacher workflow.**
+1. Open the app with `?werkliste-erstellen` (link in the teachers' part of the guide, not in the normal
+   student interface).
+2. Per work, fill in a form: kind (film, book, comic, documentary, other), title, author/director, year,
+   language, age recommendation, short description, official link, trailer (paste a YouTube link; the
+   app extracts the ID).
+3. Add stations by clicking on the map in order (reusing the app's map and sketch behaviour); per station
+   a name, a short text and a danger category from a list. Stations can be moved, reordered and deleted.
+4. Preview the tab as students will see it.
+5. "Create link": the app shows the link, a copy button and the list's **check code** (see below).
+   The teacher shares the link (learning platform, chat) and tells the class the
+   check code.
+6. To change the list: paste an existing link under "Bestehenden Link laden" in the builder (or open
+   the link with `&werkliste-erstellen`). All works of the list are loaded and can be viewed, changed
+   and extended; then create a new link. The list exists only in the link – the teacher must keep it
+   (the builder says so clearly).
+
+**How the link carries the list.**
+- The list is put in the **URL fragment** (after `#`), not in a query parameter:
+  `https://schlaef.github.io/migration-routes/?lang=it#werkliste=v1.<data>`
+  - The browser does not send the fragment to the server: GitHub Pages never receives or logs the list,
+    and nothing is stored anywhere. The app reads it with JavaScript after loading.
+  - Normal parameters (`lang`, `hilfen`, `back`, …) stay in the query part and keep working.
+- `<data>` = list as compact JSON (short keys) → compressed with `deflate-raw` (built-in
+  `CompressionStream`, no library) → base64url. `v1.` is a format version, so later formats stay readable.
+- Size: aim for links under about 4,000 characters, because some learning platforms and chat apps cut
+  longer links; the builder shows the remaining space and warns before the limit. Roughly 10–15 works
+  with short texts and a few stations each fit.
+- Several lists can be combined: `#werkliste=v1.<a>&werkliste=v1.<b>` (e.g. lists of two teachers).
+- `werkliste-modus=ergaenzen` (default: after the app's works) or `ersetzen` (only the list), as query
+  parameter. `werke` stays the on/off switch for the tab.
+
+**Protection against misuse by students.** Forging cannot be prevented without someone administering
+identities; the goal is that forged links reach nobody and are easy to spot.
+- **Reach:** a link changes nothing in the app or for the class; it only works for people who receive
+  it – like a message in a class chat.
+- **Origin notice:** above the list, clearly highlighted: "Diese Werkliste stammt von der Person, die dir
+  den Link gegeben hat. Sie ist nicht Teil der App." The list never looks like built-in content.
+- **Check code:** the app derives a short code from the list content (SHA-256 via Web Crypto → six
+  characters without easily confused letters, e.g. "9D0-Q76") and shows it prominently. The code is the
+  same in every app language, so it also works when the class uses another language than the teacher. The teacher tells the class their code; any change to the list gives a different
+  code, so a modified link is recognised at once. Students can make their own lists, but cannot imitate
+  the teacher's code.
+- **Limit what a link can do:**
+  - **No embedded videos** from lists: trailers only as a link with "Externes Video – öffnet YouTube".
+  - No images.
+  - Short texts: title ≤ 80 characters, descriptions and station texts ≤ 300 characters.
+  - Links only `https`, shown with their domain (e.g. "→ www.verleih.ch").
+  - All texts as plain text (never HTML); invalid entries are skipped.
+  - Simple filter for crude swear words in de/fr/it/en (`src/profanity.js`, only a hurdle, not a
+    protection): marked in the builder (no link while present), masked as `***` in the class view.
+  - Filter for links to platforms with inappropriate content (`src/link-filter.js`: adult, gore/shock,
+    piracy, anonymous image boards, link shorteners, IP addresses): marked in the builder, removed when
+    a list is opened. YouTube trailers cannot be checked for content; they are only linked, never embedded.
+- **If proof of origin is ever needed:** only possible with accounts, e.g. a Survey123 form in the
+  school's own ArcGIS Online organisation (school manages who may enter works; the app shows the school
+  organisation). Possible later extension, not part of T6.
+
+**App behaviour when opening a list link.**
+1. Read and decode the fragment; on errors (corrupt or cut link, unknown version) show an
+   understandable notice ("Der Link ist unvollständig – bitte nochmals kopieren") in the tab; the app's
+   own works stay visible.
+2. Validate every entry (required fields, lengths, coordinates in range, category from the list,
+   https links, 11-character YouTube ID); skip invalid entries.
+3. Show the works like the built-in ones (route on the map, stations, category links), with origin
+   notice and check code, in the language the teacher wrote them in.
+
+**Rules for teachers** (in the builder and the guide): only facts and links to official pages; no links
+to unauthorised copies; descriptions in their own words; no personal data about students. The teacher
+who shares the link is responsible for its content.
+
+**Deliverables.** Encoder/decoder module with tests (round trip, version, size, corrupt input,
+validation, check code), builder UI (form, map stations, built-in works as starting point, preview, link and check code), display in the
+works tab with origin notice and check code, teacher guide (short, German first; in the app's guide and
+README), README update for `werkliste-erstellen`, `werkliste-modus` and the fragment format.
+
+**Decisions.**
+- No QR code for now (could be added later).
+- No filtering by app language: the teacher decides which works to offer. The `Sprache` field is only
+  shown as information (E5 concerns the built-in works only).
+
+- **Built-in works as a starting point:** the builder offers the app's works (e.g. *Io Capitano*,
+  *Nel mare ci sono i coccodrilli*) to add to the list.
+  - **Unchanged** works are stored only as a reference (e.g. `{"ref":"ioCapitano"}`): the link stays
+    short, and the work keeps its translations, stations and embedded official trailer from the app.
+  - **"Anpassen"** copies the work into the list in the current app language (texts, stations); from
+    then on it is the teacher's own entry and follows the rules for lists (trailer only as a link,
+    length limits, origin notice).
+  - References to unknown IDs (e.g. a work removed from the app later) are skipped with a notice.
 
 ## H. Licences and legal requirements
 

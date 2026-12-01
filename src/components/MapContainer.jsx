@@ -28,7 +28,15 @@ import {
 } from "../analyzer.js";
 
 const MapContainer = forwardRef(function MapContainer(
-  { config, onRouteChange, onAnalysisComplete, onStatusUpdate, referenceLayers, onReferenceLayerAvailabilityChange },
+  {
+    config,
+    drawingEnabled = true,
+    onRouteChange,
+    onAnalysisComplete,
+    onStatusUpdate,
+    referenceLayers,
+    onReferenceLayerAvailabilityChange
+  },
   ref
 ) {
   const { t } = useTranslation();
@@ -64,9 +72,55 @@ const MapContainer = forwardRef(function MapContainer(
     sketch.create("polyline", { mode: "click" });
   };
 
+  // Picking one point on the map (stations in the work list builder).
+  const [picking, setPicking] = useState(false);
+  const pickRef = useRef(null);
+  const finishPick = (result) => {
+    const pick = pickRef.current;
+    if (!pick) return;
+    pickRef.current = null;
+    pick.handles.forEach((handle) => handle.remove());
+    if (viewRef.current?.container) viewRef.current.container.style.cursor = "";
+    setPicking(false);
+    pick.resolve(result);
+  };
+  useEffect(() => () => finishPick(null), []);
+
   // Expose imperative methods to parent (App.jsx)
   useImperativeHandle(ref, () => ({
     startSketch,
+
+    /**
+     * Waits for one click on the map and resolves with [longitude, latitude] (WGS84),
+     * or null when cancelled (Escape, cancel button, or a new pick).
+     */
+    pickPoint() {
+      const view = viewRef.current;
+      if (!view) return Promise.resolve(null);
+      finishPick(null);
+      return new Promise((resolve) => {
+        const handles = [
+          view.on("click", (event) => {
+            event.stopPropagation();
+            const point = event.mapPoint;
+            if (!point) return;
+            const lon = point.longitude ?? point.x;
+            const lat = point.latitude ?? point.y;
+            finishPick(Number.isFinite(lon) && Number.isFinite(lat) ? [lon, lat] : null);
+          }),
+          view.on("key-down", (event) => {
+            if (event.key === "Escape") finishPick(null);
+          })
+        ];
+        pickRef.current = { resolve, handles };
+        if (view.container) view.container.style.cursor = "crosshair";
+        setPicking(true);
+      });
+    },
+
+    cancelPick() {
+      finishPick(null);
+    },
 
     goToStartingPoint(id) {
       focusStartingPoint(viewRef.current, id)?.catch((error) => {
@@ -78,7 +132,7 @@ const MapContainer = forwardRef(function MapContainer(
      * Shows a route from film or literature (or hides it when route is null).
      * stationLabels: translated station names in station order.
      */
-    showWorkRoute(route, stationLabels = []) {
+    showWorkRoute(route, stationLabels = [], { zoom = true } = {}) {
       const view = viewRef.current;
       if (!view?.map) return;
 
@@ -144,7 +198,9 @@ const MapContainer = forwardRef(function MapContainer(
       });
       layer.addMany([line, ...stations]);
       labelLayer.addMany(labels);
-      view.goTo(line.geometry.extent.clone().expand(1.3), { duration: 800 }).catch((error) => {
+      if (!zoom) return;
+      const target = route.stations.length > 1 ? line.geometry.extent.clone().expand(1.3) : { target: stations[0], zoom: 6 };
+      view.goTo(target, { duration: 800 }).catch((error) => {
         if (error.name !== "AbortError") console.warn("Could not zoom to work route:", error);
       });
     },
@@ -509,6 +565,7 @@ const MapContainer = forwardRef(function MapContainer(
       </arcgis-map>
 
       {/* Floating on-map toolbar for quick sketching & buffer indicator */}
+      {drawingEnabled && (
       <div
         style={{
           position: "absolute",
@@ -549,28 +606,17 @@ const MapContainer = forwardRef(function MapContainer(
           })}
         </calcite-tooltip>
       </div>
+      )}
+
+      {picking && (
+        <div role="status" style={statusBoxStyle}>
+          <span>{t("workLists.builder.pickInstruction")}</span>
+          <calcite-action icon="x" text={t("drawing.cancel")} title={t("drawing.cancel")} onClick={() => finishPick(null)} />
+        </div>
+      )}
 
       {sketching && (
-        <div
-          role="status"
-          style={{
-            position: "absolute",
-            top: "70px",
-            left: "16px",
-            zIndex: 10,
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            width: "max-content",
-            maxWidth: "min(360px, calc(100% - 32px))",
-            padding: "0.4rem 0.5rem 0.4rem 0.75rem",
-            backgroundColor: "var(--calcite-color-foreground-1, #fff)",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-            borderRadius: "4px",
-            fontSize: "0.85rem",
-            lineHeight: "1.4"
-          }}
-        >
+        <div role="status" style={statusBoxStyle}>
           <span>{t("drawing.instructions")}</span>
           <calcite-action
             icon="x"
@@ -583,5 +629,24 @@ const MapContainer = forwardRef(function MapContainer(
     </div>
   );
 });
+
+// Status box on the map while drawing a route or picking a point.
+const statusBoxStyle = {
+  position: "absolute",
+  top: "70px",
+  left: "16px",
+  zIndex: 10,
+  display: "flex",
+  alignItems: "center",
+  gap: "0.5rem",
+  width: "max-content",
+  maxWidth: "min(360px, calc(100% - 32px))",
+  padding: "0.4rem 0.5rem 0.4rem 0.75rem",
+  backgroundColor: "var(--calcite-color-foreground-1, #fff)",
+  boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+  borderRadius: "4px",
+  fontSize: "0.85rem",
+  lineHeight: "1.4"
+};
 
 export default MapContainer;

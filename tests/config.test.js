@@ -51,3 +51,13 @@ test("settings saved by the former settings dialog are removed and ignored", () 
   assert.doesNotThrow(() => clearSavedConfig({ removeItem: () => { throw new Error("blocked"); } }));
   assert.equal(getConfig("?lang=de").bufferDistance, DEFAULT_CONFIG.bufferDistance);
 });
+
+test("work list parameters: mode and builder", async () => {
+  const { parseUrlParams, getConfig } = await import("../src/config.js");
+  assert.equal(getConfig("?lang=de").workListMode, "ergaenzen");
+  assert.equal(parseUrlParams("?werkliste-modus=ersetzen").workListMode, "ersetzen");
+  assert.equal(parseUrlParams("?werkliste-modus=Ergänzen").workListMode, "ergaenzen");
+  assert.equal(parseUrlParams("?werkliste-modus=x").workListMode, undefined);
+  assert.equal(parseUrlParams("?werkliste-erstellen").workListBuilder, true);
+  assert.equal(getConfig("?lang=de").workListBuilder, false);
+});

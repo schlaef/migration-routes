@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 export default function Header({
+  builderMode = false,
   returnLink,
   routeCount,
   analyzing,
@@ -20,7 +21,7 @@ export default function Header({
       <calcite-navigation-logo
         slot="logo"
         heading={t("header.title")}
-        description={t("header.subtitle")}
+        description={builderMode ? t("workLists.builder.headerSubtitle") : t("header.subtitle")}
         icon="compass"
       />
 
@@ -42,28 +43,32 @@ export default function Header({
         slot="content-end"
         style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
       >
-        <calcite-button
-          appearance="solid"
-          kind="brand"
-          icon-start="analysis"
-          loading={analyzing ? true : undefined}
-          disabled={routeCount === 0 || analyzing ? true : undefined}
-          onClick={onAnalyze}
-          title={routeCount === 0 ? t("header.analyzeDisabledTooltip") : t("header.analyzeTooltip")}
-        >
-          {analyzing ? t("header.analyzing") : t("header.analyze")}
-        </calcite-button>
+        {!builderMode && (
+          <>
+            <calcite-button
+              appearance="solid"
+              kind="brand"
+              icon-start="analysis"
+              loading={analyzing ? true : undefined}
+              disabled={routeCount === 0 || analyzing ? true : undefined}
+              onClick={onAnalyze}
+              title={routeCount === 0 ? t("header.analyzeDisabledTooltip") : t("header.analyzeTooltip")}
+            >
+              {analyzing ? t("header.analyzing") : t("header.analyze")}
+            </calcite-button>
 
-        <calcite-button
-          appearance="outline"
-          kind="neutral"
-          icon-start="trash"
-          disabled={routeCount === 0 || analyzing ? true : undefined}
-          onClick={onClear}
-          title={t("header.clearTooltip")}
-        >
-          {t("header.clear")}
-        </calcite-button>
+            <calcite-button
+              appearance="outline"
+              kind="neutral"
+              icon-start="trash"
+              disabled={routeCount === 0 || analyzing ? true : undefined}
+              onClick={onClear}
+              title={t("header.clearTooltip")}
+            >
+              {t("header.clear")}
+            </calcite-button>
+          </>
+        )}
 
         <calcite-action
           text={t("header.guide")}
