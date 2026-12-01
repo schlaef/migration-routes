@@ -110,6 +110,8 @@ Append these to the app URL to prepare a link for a class:
 | `lang` | `de`, `fr`, `it`, `en` | Interface language (e.g. for foreign-language classes) |
 | `hilfen` / `help` | `0`, `1`, `2` (default `2`) | Help while drawing: none, stage 1 only, or stages 1 and 2 |
 | `werke` / `works` | `on` / `off` | Show the "Film & literature" tab |
+| `werkliste-erstellen` | (no value) | Opens the builder for a teacher's own film and literature list (see below) |
+| `werkliste-modus` | `ergaenzen` (default) / `ersetzen` | A teacher's list from the link extends the app's works or replaces them |
 | `videos` | `on` / `off` | Show videos in the categories tab (e.g. where YouTube is blocked) |
 | `back` | URL-encoded http(s) address | Shows a back button in the header that leads to the calling app (e.g. a learning platform). Remembered for the browser tab, never saved in the settings. |
 | `backLabel` | text (max. 40 characters) | Label of the back button (default: "Back" in the current language) |
@@ -121,6 +123,39 @@ Examples:
 - Assessment without any help and without videos: `?hilfen=0&videos=off`
 - Linked from the Kompetenzpfad, with a button back to it:
   `https://schlaef.github.io/migration-routes/?lang=de&back=https%3A%2F%2Fwww.kompetenzpfad.ch%2Fdashboard%2Fcompetencies%2Fmigrationsrouten&backLabel=Kompetenzpfad`
+
+### Teachers' own film and literature lists
+
+Teachers can fill the "Film & literature" tab with their own works – without ArcGIS Online, without an
+account and without anything being hosted:
+
+1. Open the app with `?werkliste-erstellen` (or via the guide (i) → "Create a work list").
+2. Add works: own works (kind, title, author/director, year, language, age, short description,
+   official link, YouTube trailer link) or works from the app. App works can be kept as they are
+   (texts in all languages, embedded official trailer) or adapted.
+3. Place stations on the map by clicking, in the order of the story, with a name, a short text and a
+   danger category.
+4. "Create link" shows the link and a **check code** (e.g. `9D0-Q76`). The teacher gives the link to the
+   class and tells them the check code.
+5. To change the list later, paste the link under "Load an existing link" in the builder (or open it
+   with `&werkliste-erstellen`).
+
+How it works:
+- The list is stored **only in the link**, in the URL fragment: `…/?lang=it#werkliste=v1.<data>`.
+  The browser never sends the part after `#` to the server, so nothing is stored or logged.
+  `<data>` is compact JSON, compressed with `deflate-raw` and encoded as base64url; `v1.` is the format
+  version. Several lists can be combined: `#werkliste=v1.<a>&werkliste=v1.<b>`.
+- Keep links under about 4,000 characters (some learning platforms cut longer links); the builder shows
+  the length. Limits: 20 works per list, 30 stations per work, short texts.
+- **Protection against forged lists:** the list is clearly marked as not part of the app ("Work list
+  from a teacher … whoever created the list is responsible"); the check code changes with any change
+  to the list; trailers from lists are only linked, never embedded; no images; texts are shown as plain
+  text; only https links, shown with their domain.
+- Rules for teachers (shown in the builder): only facts and links to official pages, descriptions in
+  their own words, no data about students. Whoever shares the link is responsible for the list.
+
+Code: `src/work-lists.js` (encoding, validation, check code), `src/work-views.js` (display model for app
+and list works), `src/components/WorkListBuilder.jsx` (builder), `src/components/WorkRoutes.jsx` (tab).
 
 ---
 
@@ -141,6 +176,8 @@ by the teacher. Nothing is saved in the browser except the chosen language.
 | `categoryField` | `ObstacleType` | `categoryField` |
 | `helpLevel` | `2` | `hilfen` / `help` |
 | `showWorkRoutes` | `true` | `werke` / `works` |
+| `workListMode` | `ergaenzen` | `werkliste-modus` |
+| `workListBuilder` | `false` | `werkliste-erstellen` |
 | `showVideos` | `true` | `videos` |
 | `portalUrl` | `https://www.arcgis.com` | `portalUrl` |
 
@@ -260,6 +297,8 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. After a 
 │   ├── starting-points.js       # Starting point chooser
 │   ├── route-drawing.js         # Route symbol and route count for the SketchViewModel
 │   ├── work-routes.js           # Routes from film and literature, comparison
+│   ├── work-lists.js            # Teachers' own lists in the link: encoding, validation, check code
+│   ├── work-views.js            # Display model for app works and list works
 │   ├── category-images.js       # Images per category
 │   ├── category-videos.js       # Videos per category (embed URLs, validation)
 │   ├── sample-obstacles.js      # Fallback obstacles when the WebMap layer is missing
@@ -274,7 +313,9 @@ Pages must be set to **Settings → Pages → Source: GitHub Actions**. After a 
 │       ├── ProgressSteps.jsx    # Step indicator (calcite-stepper) following the app state
 │       ├── ObstacleList.jsx     # Compact obstacle list (calcite-list), expandable, map highlight on hover
 │       ├── useCalciteEvent.js   # Hook for Calcite custom events (calciteSelectChange, …)
-│       ├── WorkRoutes.jsx       # "Film & literature" tab
+│       ├── WorkRoutes.jsx       # "Film & literature" tab (app works and teachers' lists)
+│       ├── WorkListBuilder.jsx  # Builder for teachers' lists (?werkliste-erstellen)
+│       ├── LanguageSelect.jsx   # Language selector in the panel headers
 │       └── GuideModal.jsx       # Educational guide
 └── tests/                       # Node test runner (npm test)
 ```

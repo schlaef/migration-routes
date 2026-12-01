@@ -109,7 +109,7 @@ T1/T2 remain ideas for category media and are not planned, since they need someo
 | T2 | Medium | **Film and literature routes in ArcGIS Online:** a point layer "Work stations" (WorkId, Order, Name, Text, Category, Language) and a table "Works" (title, author, year, kind, trailer, languages). The app draws the route from the ordered stations instead of `src/work-routes.js`. | Teachers can place stations on the map in the Map Viewer. Combine with E5 (works per language). |
 | T3 | Low | **Teacher-specific versions via `?webmap=`:** a teacher copies the WebMap (and, with T1/T2, its tables) and shares a class link with their own obstacles, media and works. | Already possible for obstacles today; needs a short guide for teachers. |
 | T4 | Low | **Content file by link:** `?content=<URL>` loads a JSON file with media and works hosted by the teacher (school server, GitHub). | Simple without ArcGIS Online, but error-prone for non-technical users; the server must allow cross-site loading (CORS). |
-| T6 | **High – decided** | **Teachers' own film and literature lists, created in the app and shared as a link:** `?werkliste-erstellen` opens a form with an interactive map; the finished list is encoded in the link (`#werkliste=…`). No ArcGIS Online, no accounts, nothing hosted. | Full specification in "T6 specification" below. Replaces T1/T2 for works. |
+| T6 | **Done** | **Teachers' own film and literature lists, created in the app and shared as a link:** `?werkliste-erstellen` opens a form with an interactive map; the finished list is encoded in the link (`#werkliste=…`). No ArcGIS Online, no accounts, nothing hosted. | Full specification in "T6 specification" below. Replaces T1/T2 for works. |
 | T5 | Low | **In-app editor with own backend:** teachers log in and edit content directly in the app. | Most convenient, but needs hosting, accounts, data protection (Swiss DSG) and moderation. Only worth it if many schools use the app. |
 
 Rules for all options:
@@ -119,6 +119,9 @@ Rules for all options:
 - **No student data:** teachers add materials only; nothing about students is stored.
 
 ### T6 specification: teachers' own film and literature lists
+
+**Status: implemented** (`src/work-lists.js`, `src/work-views.js`, `WorkListBuilder.jsx`, `WorkRoutes.jsx`;
+see README "Teachers' own film and literature lists").
 
 **Goal.** Teachers fill the "Film & literature" tab with their own works.
 1. **No administration by the app author:** no approval, no central list, no accounts, nothing hosted
@@ -141,9 +144,10 @@ Rules for all options:
 5. "Create link": the app shows the link, a copy button and the list's **check code** (see below).
    The teacher shares the link (learning platform, chat) and tells the class the
    check code.
-6. To change the list: open the link with `?werkliste-erstellen` (button "Diese Liste bearbeiten" in the
-   builder or "Liste laden" by pasting a link), edit, create a new link. The list exists only in the
-   link – the teacher must keep it (the builder says so clearly).
+6. To change the list: paste an existing link under "Bestehenden Link laden" in the builder (or open
+   the link with `&werkliste-erstellen`). All works of the list are loaded and can be viewed, changed
+   and extended; then create a new link. The list exists only in the link – the teacher must keep it
+   (the builder says so clearly).
 
 **How the link carries the list.**
 - The list is put in the **URL fragment** (after `#`), not in a query parameter:
@@ -166,9 +170,9 @@ identities; the goal is that forged links reach nobody and are easy to spot.
   it – like a message in a class chat.
 - **Origin notice:** above the list, clearly highlighted: "Diese Werkliste stammt von der Person, die dir
   den Link gegeben hat. Sie ist nicht Teil der App." The list never looks like built-in content.
-- **Check code:** the app derives a short code from the list content (SHA-256 via Web Crypto → three
-  words from a fixed word list + two digits, e.g. "Fuchs · Brücke · 47", word list per language) and
-  shows it prominently. The teacher tells the class their code; any change to the list gives a different
+- **Check code:** the app derives a short code from the list content (SHA-256 via Web Crypto → six
+  characters without easily confused letters, e.g. "9D0-Q76") and shows it prominently. The code is the
+  same in every app language, so it also works when the class uses another language than the teacher. The teacher tells the class their code; any change to the list gives a different
   code, so a modified link is recognised at once. Students can make their own lists, but cannot imitate
   the teacher's code.
 - **Limit what a link can do:**
@@ -177,7 +181,7 @@ identities; the goal is that forged links reach nobody and are easy to spot.
   - Short texts: title ≤ 80 characters, descriptions and station texts ≤ 300 characters.
   - Links only `https`, shown with their domain (e.g. "→ www.verleih.ch").
   - All texts as plain text (never HTML); invalid entries are skipped.
-  - Optional simple filter for crude swear words in de/fr/it/en (only a hurdle, not a protection).
+  - Optional simple filter for crude swear words in de/fr/it/en (only a hurdle, not a protection) – not implemented yet.
 - **If proof of origin is ever needed:** only possible with accounts, e.g. a Survey123 form in the
   school's own ArcGIS Online organisation (school manages who may enter works; the app shows the school
   organisation). Possible later extension, not part of T6.

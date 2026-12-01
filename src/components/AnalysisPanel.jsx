@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import categoryImages from "../assets/media/manifest.json";
 import { getCategoryImages } from "../category-images.js";
@@ -10,7 +10,8 @@ import WorkRoutes from "./WorkRoutes.jsx";
 import ProgressSteps from "./ProgressSteps.jsx";
 import PhoneNote, { getPhoneCategory } from "./PhoneNote.jsx";
 import ObstacleList from "./ObstacleList.jsx";
-import { getWorkRoute } from "../work-routes.js";
+import LanguageSelect from "./LanguageSelect.jsx";
+import { buildWorkGroups, findWorkView } from "../work-views.js";
 import RouteHelp from "./RouteHelp.jsx";
 import { HELP_STAGES, getHighestHelpStage } from "../reference-layers.js";
 
@@ -28,6 +29,7 @@ export default function AnalysisPanel({
   onReferenceLayerChange,
   onStartingPointChange,
   onShowWorkRoute,
+  workLists = [],
   routeCount = 0,
   startingPointId = null
 }) {
@@ -40,28 +42,19 @@ export default function AnalysisPanel({
     if (!analysis || !showWorkRoutes) setWorkRouteId(null);
   }, [analysis, showWorkRoutes]);
 
+  // The app's works and the teachers' lists from the link (backlog T6).
+  const workGroups = useMemo(
+    () => buildWorkGroups({ lists: workLists, mode: config.workListMode, t }),
+    // i18n.resolvedLanguage: rebuild the translated texts when the language changes.
+    [workLists, config.workListMode, t, i18n.resolvedLanguage]
+  );
+
   // Draw (or remove) the selected work route; redraw labels when the language changes.
   useEffect(() => {
-    const route = getWorkRoute(workRouteId);
-    const labels = route
-      ? route.stations.map((station) => t(`workRoutes.${route.id}.stations.${station.id}.name`))
-      : [];
-    onShowWorkRoute?.(route, labels);
-  }, [workRouteId, i18n.resolvedLanguage, onShowWorkRoute, t]);
-  const languageSelectRef = useRef(null);
-
-  useEffect(() => {
-    const languageSelect = languageSelectRef.current;
-    if (!languageSelect) return;
-
-    const handleLanguageChange = (event) => {
-      i18n.changeLanguage(event.target.value);
-    };
-
-    languageSelect.addEventListener("calciteSelectChange", handleLanguageChange);
-    return () => languageSelect.removeEventListener("calciteSelectChange", handleLanguageChange);
-  }, [i18n]);
-
+    const route = findWorkView(workGroups, workRouteId);
+    const labels = route ? route.stations.map((station) => station.name) : [];
+    onShowWorkRoute?.(route?.stations.length ? route : null, labels);
+  }, [workRouteId, workGroups, onShowWorkRoute]);
   const feedback = analysis?.perspectiveFeedback;
   const genericQuestions = (
     feedback?.reflectionQuestionKeys || feedback?.reflectionQuestions || []
@@ -103,18 +96,7 @@ export default function AnalysisPanel({
       style={{ height: "100%", display: "flex", flexDirection: "column" }}
     >
       <div slot="header-actions-end">
-        <calcite-select
-          ref={languageSelectRef}
-          scale="s"
-          value={i18n.resolvedLanguage || "en"}
-          aria-label={t("analysis.language")}
-          title={t("analysis.language")}
-        >
-          <calcite-option value="de" selected={i18n.resolvedLanguage === "de" ? true : undefined}>Deutsch</calcite-option>
-          <calcite-option value="fr" selected={i18n.resolvedLanguage === "fr" ? true : undefined}>Français</calcite-option>
-          <calcite-option value="it" selected={i18n.resolvedLanguage === "it" ? true : undefined}>Italiano</calcite-option>
-          <calcite-option value="en" selected={i18n.resolvedLanguage === "en" ? true : undefined}>English</calcite-option>
-        </calcite-select>
+        <LanguageSelect />
         {onClose && (
           <calcite-action
             text={t("analysis.closePanel")}
@@ -312,8 +294,9 @@ export default function AnalysisPanel({
               <calcite-tab tab="works">
                 <div style={{ paddingTop: "0.75rem" }}>
                   <WorkRoutes
+                    groups={workGroups}
                     analysis={analysis}
-                    selectedId={workRouteId}
+                    selectedKey={workRouteId}
                     onSelect={setWorkRouteId}
                     showVideos={config.showVideos !== false}
                   />

@@ -105,6 +105,17 @@ export default function GuideModal({ open, onClose, onOpenLegal }) {
             <li>{t("guideModal.discussionQuestion3")}</li>
           </ul>
         </div>
+
+        {/* For teachers: own film and literature lists (backlog T6) */}
+        <calcite-notice open icon="book" kind="info" width="full">
+          <div slot="title">{t("guideModal.workListHeading")}</div>
+          <div slot="message">
+            <p style={{ margin: "0 0 0.5rem" }}>{t("guideModal.workListDescription")}</p>
+            <calcite-button scale="s" appearance="outline" icon-start="pencil" href={getBuilderUrl()}>
+              {t("guideModal.workListButton")}
+            </calcite-button>
+          </div>
+        </calcite-notice>
       </div>
 
       {onOpenLegal && (
@@ -121,4 +132,14 @@ export default function GuideModal({ open, onClose, onOpenLegal }) {
       </div>
     </calcite-dialog>
   );
+}
+
+// The current app address with ?werkliste-erstellen (language and other parameters kept, list removed).
+function getBuilderUrl() {
+  if (typeof window === "undefined") return "?werkliste-erstellen";
+  const url = new URL(window.location.href);
+  url.hash = "";
+  url.searchParams.delete("werkliste-erstellen");
+  url.search = url.search ? `${url.search}&werkliste-erstellen` : "?werkliste-erstellen";
+  return url.href;
 }

@@ -48,6 +48,10 @@ export const DEFAULT_CONFIG = {
 
   // Offer the comparison with routes from film and literature after the analysis
   showWorkRoutes: true,
+  // Teachers' lists from the link: "ergaenzen" (after the app's works) or "ersetzen" (only the lists).
+  workListMode: "ergaenzen",
+  // true with ?werkliste-erstellen: the panel shows the builder for teachers' lists.
+  workListBuilder: false,
 
   // Initial map center [longitude, latitude] focusing on Mediterranean, Middle East, North Africa, Europe
   defaultCenter: [18.0, 34.0],
@@ -94,6 +98,9 @@ const STORAGE_KEY = "migration_routes_analyzer_config";
  * - videos (on/off, true/false, 1/0)
  * - hilfen / help / helpLevel (0, 1 or 2)
  * - werke / works (on/off)
+ * - werkliste-modus (ergaenzen | ersetzen): teachers' lists from the link extend or replace the app's works
+ * - werkliste-erstellen (no value): opens the builder for teachers' lists
+ * Teachers' lists themselves are read from the URL fragment (#werkliste=…), see src/work-lists.js.
  */
 export function parseUrlParams(searchString = "") {
   const overrides = {};
@@ -142,6 +149,11 @@ export function parseUrlParams(searchString = "") {
   const worksValue = (params.get("werke") ?? params.get("works"))?.toLowerCase();
   if (["off", "false", "0", "no", "nein", "aus"].includes(worksValue)) overrides.showWorkRoutes = false;
   if (["on", "true", "1", "yes", "ja", "ein"].includes(worksValue)) overrides.showWorkRoutes = true;
+
+  const listMode = (params.get("werkliste-modus") ?? "").trim().toLowerCase();
+  if (["ergaenzen", "ergänzen", "add"].includes(listMode)) overrides.workListMode = "ergaenzen";
+  if (["ersetzen", "replace"].includes(listMode)) overrides.workListMode = "ersetzen";
+  if (params.has("werkliste-erstellen")) overrides.workListBuilder = true;
 
   if (params.has("videos")) {
     const value = params.get("videos").toLowerCase();
