@@ -99,12 +99,8 @@ point datasets need to be turned into polygons (e.g. buffers) for the obstacle l
 Today videos, works and texts live in code files (`videos.json`, `work-routes.js`, locale files), so only
 people who can edit the repository can add material. Goal: teachers can contribute without code changes.
 
-Recommended start: **T1** (media table with a Survey123 form and approval). It is the smallest step and
-fills the still-empty category videos (K1). If it works well, follow with **T2** (film and literature
-routes in ArcGIS Online), which fits **E5** (works per language).
-
-For works suggested by teachers, **T6** (own tables in the teachers' ArcGIS Online accounts, loaded by URL
-parameter) is preferred: it needs no central approval, and each teacher is responsible for their own list.
+**Decided for film and literature: T6** (teachers' own lists, see "T6 specification" below the table).
+T1/T2 remain ideas for category media and are not planned, since they need someone to approve entries.
 
 | # | Priority | Idea | Notes |
 |---|----------|------|-------|
@@ -112,7 +108,7 @@ parameter) is preferred: it needs no central approval, and each teacher is respo
 | T2 | Medium | **Film and literature routes in ArcGIS Online:** a point layer "Work stations" (WorkId, Order, Name, Text, Category, Language) and a table "Works" (title, author, year, kind, trailer, languages). The app draws the route from the ordered stations instead of `src/work-routes.js`. | Teachers can place stations on the map in the Map Viewer. Combine with E5 (works per language). |
 | T3 | Low | **Teacher-specific versions via `?webmap=`:** a teacher copies the WebMap (and, with T1/T2, its tables) and shares a class link with their own obstacles, media and works. | Already possible for obstacles today; needs a short guide for teachers. |
 | T4 | Low | **Content file by link:** `?content=<URL>` loads a JSON file with media and works hosted by the teacher (school server, GitHub). | Simple without ArcGIS Online, but error-prone for non-technical users; the server must allow cross-site loading (CORS). |
-| T6 | Medium | **Teachers' own work lists via URL parameter (decentralised, no approval):** each teacher creates a hosted table in **their own** ArcGIS Online account (from a CSV/Excel template provided in the repo), shares it publicly and passes its item ID to the app, e.g. `?werkliste=<itemId>` (new parameter; `werke` is already used), optionally `&werkliste-modus=ersetzen\|ergaenzen` to replace or extend the app's works. Template columns: kind, title, author/director, year, language, region or route (origin and destination country or coordinates, so the work appears on the map), age recommendation, link, trailer (YouTube ID), short description. Teacher workflow: download template → fill in → upload to ArcGIS Online as hosted table → share publicly → append the item ID to the app link and give the link to the class. Guide for teachers in the README. | **Preferred over T1/T2 for works**, because nobody has to approve content: the teacher publishes the list on their own platform and is responsible for it (copyright, data protection); the app only displays it. Requirements for the app: (1) accept only ArcGIS Online item IDs, no arbitrary URLs; (2) show the origin clearly above the works, e.g. "Work list by [owner/organisation] – not part of this app, the publisher is responsible", owner read from the item; (3) safe rendering as in the rules below (plain text, https links only, embed only validated YouTube IDs, otherwise link); (4) understandable message if the table is private, missing or has wrong fields, while the app's own works stay visible. Rights rules for teachers: only facts and links to official pages (publisher, distributor, official trailer channel), no uploaded covers, stills or trailer copies, descriptions in their own words. |
+| T6 | **High – decided** | **Teachers' own film and literature lists via URL parameter:** public hosted feature tables in the teachers' own ArcGIS Online accounts, loaded with `?werkliste=<itemId>`. | Full specification in "T6 specification" below. Replaces T1/T2 for works. |
 | T5 | Low | **In-app editor with own backend:** teachers log in and edit content directly in the app. | Most convenient, but needs hosting, accounts, data protection (Swiss DSG) and moderation. Only worth it if many schools use the app. |
 
 Rules for all options:
@@ -120,6 +116,82 @@ Rules for all options:
 - **Languages:** contributions are often in one language only. Show them in their original language when no translation exists, with a note on the language.
 - **Safety:** show submitted texts as plain text (never HTML) and accept only validated YouTube IDs and http(s) links, as the video player and back button already do.
 - **No student data:** teachers add materials only; nothing about students is stored.
+
+### T6 specification: teachers' own film and literature lists
+
+**Goal.** Teachers fill the "Film & literature" tab with their own works. Two conditions:
+1. **No administration by the app author:** no approval, no central list, no account management.
+2. **Only teachers add works:** students cannot change what their class sees.
+
+**Scope.** Only works for the "Film & literature" tab (films, books, comics, documentaries, …).
+Category images and videos stay in the repository.
+
+**How the conditions are met.**
+- Each teacher creates a hosted feature layer **with tables only** in **their own** ArcGIS Online account,
+  from our template, and shares it publicly. The teacher publishes and is responsible for the content
+  (copyright, data protection); the app only displays it. Nothing is stored or approved centrally.
+- A list only appears for people who open a link containing its item ID. There is no central directory,
+  so the teacher controls who sees which list by giving the link to the class. Anyone with an ArcGIS
+  account could build their own list and link, but it would only show up for them – it never reaches
+  another class. This is the "only teachers" guarantee; there is no way to verify a person's role
+  without someone administering it.
+- Only the owner (and their organisation's admins) can edit the table; the public share is read-only.
+  The template must have editing **disabled**, so a public share never allows anonymous edits.
+
+**Data model** (one item, two tables; names fixed so the app can find them):
+- Table **Werke** (one row per work): `WerkId` (text, unique), `Art` (film, buch, comic, doku, andere),
+  `Titel`, `AutorRegie`, `Jahr`, `Sprache` (de, fr, it, en, …; used for E5), `Altersempfehlung`,
+  `Beschreibung` (max. 500 characters, own words), `Link` (official page: publisher, distributor),
+  `TrailerYouTubeId` (only official channels), `Quelle` (e.g. "Verleih X, YouTube").
+- Table **Stationen** (one row per station, optional – without stations the work is listed without a
+  route on the map): `WerkId`, `Reihenfolge` (1, 2, 3 …), `Name`, `Text`, `Laengengrad`, `Breitengrad`,
+  `Kategorie` (one of the app's danger categories: sea, desert, mountain, border, detention,
+  exploitation, health, terrain, general).
+- Tables instead of a point layer, so teachers can fill everything in a spreadsheet; the app draws
+  the route from the ordered coordinates, like `src/work-routes.js` today.
+
+**Template.**
+- A public template item (empty feature layer with both tables, editing off) in the app's ArcGIS
+  Online account. Teachers create their own layer from it ("New item → Feature layer → use an existing
+  feature layer", which copies the schema) – to be confirmed in ArcGIS Online during implementation.
+- Alternative for spreadsheet users: an Excel template with both sheets in the repository; whether
+  ArcGIS Online publishes both sheets as tables in one item must be tested.
+- Documented example list (e.g. *Io Capitano*) so teachers see a filled template.
+
+**URL parameters.**
+- `werkliste=<itemId>` (32 hex characters; everything else is ignored). `werke` stays the on/off switch.
+- `werkliste-modus=ergaenzen` (default: own works after the app's works) or `ersetzen` (only the list).
+- Works with the existing parameters, e.g. `?werkliste=…&lang=it&hilfen=…`.
+
+**App behaviour.**
+1. Read the item from ArcGIS Online (`/sharing/rest/content/items/<id>`): must be public and a
+   feature service; read the owner and the organisation name.
+2. Find the tables **Werke** and **Stationen** by name, query all rows (anonymous, read-only).
+3. Validate each row: required fields (`WerkId`, `Art`, `Titel`), coordinates in range, `Reihenfolge`
+   numeric, `Kategorie` from the list (otherwise "general"), `Link` only `https`, `TrailerYouTubeId`
+   only a valid 11-character ID. Invalid rows are skipped and counted.
+4. Show the works in the tab like the built-in ones (route on the map, stations, trailer as
+   youtube-nocookie embed), all texts as plain text, in the language the teacher wrote them in.
+5. Show the origin above the list: "Werkliste von [owner] ([organisation]) – nicht Teil dieser App,
+   verantwortlich ist die Herausgeberin/der Herausgeber", with a link to the item page.
+6. Errors (item private, deleted, wrong tables or fields, network): an understandable notice in the
+   tab, e.g. "Die Werkliste konnte nicht geladen werden: …"; the app's own works stay visible.
+7. Limits: at most e.g. 50 works and 30 stations per work, to keep the app fast.
+
+**Rules for teachers** (in the guide and in the template description):
+- Only facts and links to official pages; no uploaded covers, film stills or trailer copies; no links
+  to unauthorised copies.
+- Descriptions in their own words; no personal data about students.
+- Responsibility for the content lies with the teacher who publishes the list.
+
+**Deliverables.** Template item (+ Excel template), loader module with tests (validation, YouTube IDs,
+https links, missing tables), UI integration in the works tab with origin notice and error notice,
+teacher guide (German, short; in README and as a page in the app's guide), README update for the new
+URL parameters.
+
+**Open points.** Name of the template item and its owner account; whether to also allow a list of
+several item IDs (e.g. a department list plus a personal list); whether `Sprache` should filter the
+list by app language (E5).
 
 ## H. Licences and legal requirements
 
